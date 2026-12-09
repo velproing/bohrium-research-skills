@@ -1,19 +1,29 @@
 ---
-name: editable-relationship-schematic
-description: Create or edit an evidence-linked scientific relation schematic from supplied sources and deliver editable SVG, actual PDF and PNG, source maps, and a case-specific result.
+name: source-bound-schematic
+description: Create or edit a scientifically faithful editable editable_relationship_schematic using original source materials, data and requested export constraints.
 ---
 
 ## Workflow
-1. Open `/input/case.json`, `/input/task.md`, all referenced attachments, and `artifacts/figure-workorder.json` if present. Read actual source pages/tables and review original figures. Match the audience, size, DPI, language, requested edits and output_contract. Work in /app/work and save actual final files under /app/output.
-2. Identify originals, changes requested, locators, contradictions and missing material. Write case_id, input status and an incomplete result before interpretation; then update it incrementally. Do not use a demonstration as case input.
-3. Rank entities by upstream/downstream order, draw edges with typed endpoints, preserve explicit group bands and attach exact source passages to entity and edge IDs. Use sequence for a temporal link, associate or bind for an undirected association and inhibit for a T-shaped terminal. Supply named zones to show supported group membership. For feedback mark the returning edge feedback=true or supply explicit ranks. Omit unsupported causes.
-4. For a new drawing, create a normalized spec in /app/work by following EXAMPLE.md and demo.py. Match exact source passages to text lines or PDF pages. Pass the original directory containing the actual sources as the input case directory. Run `python3 /skills/weekly-skill/run.py --case /input/case.json --spec /app/work/spec.json --out /app/output --dpi 300` using the required resolution. A matching source-derived model embedded in a workorder may be used directly.
-5. For edits, inspect labeled elements and choose precise targets in the supplied editable source. Use `svg_edit.py` on a copy with exact old/new values, review the audit, then use run.py with --edited-svg and --audit to render the edited source. Preserve untouched layers, names, styles and geometry. Reconstructing a supplied diagram wholesale can destroy edit history.
-6. If a source format or graphical requirement is outside the helper's scope, inspect the native file and use appropriate installed tools to satisfy the actual workorder. Match numbers to original values and units. For realistic images and PDF figures, crop or reference the original, keeping page and panel locators. Do not fabricate a diagram to cover unavailable input.
-7. Inspect the real exported PNG and PDF. Compare critical branches, labels, legends, fonts, alignment, overlap, margins, source fidelity, contrast and print dimensions. Run the reproducibility/edit check on a copy. Fix errors before marking the case complete. Persist actual files at contract-specified names.
-8. Finalize result.json with the exact types and all fields from the original output_contract; the helper provides candidate paths and checks, plus an incomplete review state. Link editable sources, actual exports, locators, source hashes/versions when available, changes, limitations and missing information. Mark complete only after all mandatory requirements are genuinely fulfilled.
+1. Read /input/case.json, /input/task.md and every actual relevant attachment. Inspect PDF pages or native editable assets; do not infer contents from filenames. Check environment/resources.yaml for available tools. Work under /app/work; save deliverables under /app/output.
+2. Save /app/output/result.json early with the actual case_id and all output_contract fields. Separate input parsing from task completion. Fill contract fields with actual valid values; never copy schema descriptions as answers.
+3. Build a source ledger with exact file, page/table/sheet/row/column and quote or value for each entity, relation, visual mark, label, unit and quantitative statement. Record ambiguity rather than inventing facts. Model entities and directed relationships, distinguish activation, inhibition and binding, and retain group hierarchy.
+4. Inspect existing source files before editing; preserve originals, unrelated layers, labels and geometry. Produce a change log with before/after and source. For a new drawing, make a semantic layout plan. Separate visual appearance from evidence. Do not misstate correlation as causation.
+5. Produce an editable SVG (text as text, named elements and layers) or the requested native format. Make a real rendered PDF and PNG preview. Use tools available in the environment. For simple drawings an optional helper is supplied: read EXAMPLE.md then run python /skills/weekly-skill/run.py --case /input/case.json --spec /app/work/spec.json --out /app/output. It supports only small positive bar charts and simple diagrams. It is not a full scientific renderer; use custom code when its limits or the source require another technique.
+6. Independently inspect rendered output for truncation, overlap, direction, sequence, units, fonts, and requested size/resolution. Verify a sample of marks against source by re-reading it; compare actual and requested export formats. Do not call nonexistent tools or claim checks that were not performed.
+7. Finish result.json according to the actual output_contract with output paths, source/evidence mapping, version/change records, verification, uncertainty and honest status. A helper-generated result is deliberately incomplete: update only after genuine review and fulfillment of all requirements. If data, software, or a format is unavailable, preserve partial work and report the specific missing information.
 
-## Failure handling and budget
-- Unavailable text extraction, missing pages, contradictory relationships or ambiguous units need an explicit exception and source location. A verified quote verifies the locator; review its scientific interpretation independently.
-- A missing renderer or unreadable projection leaves the case incomplete. Explicitly distinguish an actual render from checking that a file exists.
-- Allow up to 900 seconds and 64 model calls per case. Save early and use the remaining budget to inspect, fix and rerender.
+## Task-specific deliverables
+- Create entities.json and relations.json with source locations and evidence; validate each edge endpoint and direction. Choose edge shapes that distinguish activation, inhibition, binding, modification, containment and sequence; do not invent missing semantics.
+- Preserve original editable layers for edit requests; map every changed element to its requested revision and source. Independently check editable text and grouped element IDs.
+
+## Editing an existing SVG
+- For narrowly scoped label or style edits, prepare JSON operations with exact element IDs, old values, new values and source evidence locators, then run `python /skills/weekly-skill/svg_edit.py --source original.svg --changes changes.json --out edited.svg --audit edit_audit.json`. See EXAMPLE.md. The tool rejects missing IDs, mismatched old values and unsupported operations; it never overwrites the source. It checks that restoring changed nodes reproduces the original DOM and records source/output hashes. Evidence locators and scientific meaning remain the agent's responsibility.
+- Render the edited file and inspect pixels; use a different method for unsupported edits, complex text nodes, or a non-SVG source. Record unverified requirements honestly.
+
+## Validation and failure handling
+- Scientific judgment, source mapping, relationship direction and consistency are mandatory, not established by a successful export.
+- Keep labels and source values faithful; record units, changes, inferred choices and contradictions.
+- Record font availability or substitution and export failures. Never claim font embedding, clipping, resolution or color-space compliance without checking.
+- Reopen the editable source and inspect real previews; confirm all output paths exist. Adjust overlaps or switch renderer rather than ship an unreadable image.
+- Do not make up unavailable source data, formal cases, claims, results or benchmark improvements. Mark blocked/incomplete when required material or export is missing.
+- Budget: 900 seconds and 64 model calls per case. Save work incrementally.

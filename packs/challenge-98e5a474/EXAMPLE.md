@@ -1,22 +1,10 @@
-# Scientific relation schematic
+# Minimal example (illustrative only, not an official test case)
 
-**Illustrative example only.** The bundled demo creates a small, invented input directory for testing the interface:
-
-```sh
-python3 demo.py /tmp/figure-demo
-python3 run.py --case /tmp/figure-demo/case.json --spec /tmp/figure-demo/spec.json --out /tmp/figure-demo/out --dpi 200
+Create `case.json` containing `{ "case_id": "demo", "output_contract": {} }`.
+Create `spec.json` containing:
+```json
+{"kind":"diagram","nodes":[{"id":"a","label":"A","source":"example.txt:1","evidence":"A activates B"},{"id":"b","label":"B","source":"example.txt:1","evidence":"A activates B"}],"edges":[{"from":"a","to":"b","type":"activate","source":"example.txt:1","evidence":"A activates B"}]}
 ```
-The example outputs source_map.json, the per-type layout/relationship tables, figure.svg, figure.pdf, figure.png and result.json. Enter a new directory name for the next demonstration. The status is initially `incomplete` pending inspection of real source material and any additional runtime contract fields. File names and actual value types in the official workorder take precedence.
+Run `python run.py --case case.json --spec spec.json --out out`. `out/figure.svg`, `data_map.json` and an honest incomplete `result.json` are expected. PDF/PNG require CairoSVG and its native libraries, or PyMuPDF; if unavailable, result reports the limitation. For a simple positive bar chart use `{"kind":"bar","csv":"data.csv","label_column":"category","value_column":"value","y_label":"Value (unit)"}`. The CSV path must exist and rows must contain the specified columns. Other charts, negative values, complex diagrams, and edit-preserving operations require a different implementation. This helper does not perform scientific extraction, verify source quotes, handle rich text, prevent overlaps, satisfy arbitrary output contracts; the agent must do those tasks and review the result.
 
-## Normalized input
-See the generated `spec.json` and `materials.txt` for concrete field names and values. `kind="editable_relationship_schematic"` selects this tool. Use alphanumeric ASCII ids beginning with a letter; display labels may use other scripts. Optional width_mm sets the printed width and preserves aspect ratio. Every evidence object includes a case-relative file and quote. For plain UTF-8 text provide 1-based line (end_line optional); for PDF use 1-based page. Text quotes are compared after whitespace normalization. For scanned pages inspect originals and OCR manually with page references; retain OCR as a derived source with map back to the original. The algorithm cannot verify a claim from its citation alone.
-
-Earlier normalized `kind=bar` and `kind=diagram` specs remain accepted by the same command. For a small single-series nonnegative data panel use a bar spec with keys `csv` (actual source file path), `label_column`, `value_column`, and `y_label` with the documented unit. Legacy marks record source rows and values. Inspect real previews and check labels, scale and statistics against the source; use a custom renderer for complex charts.
-
-Use sequence for a temporal link, associate or bind for an undirected association and inhibit for a T-shaped terminal. Supply named zones to show supported group membership. For feedback mark the returning edge feedback=true or supply explicit ranks. Omit unsupported causes.
-
-## Editable input
-Call `python3 svg_edit.py --source input.svg --changes changes.json --out edited.svg --audit audit.json`. A changes file holds `{"operations":[{"id":"label-example","op":"text","old":"Observed","new":"Measured","evidence":"input.txt line 4"}]}`. Substitute the real ID, exact text and locator. Scalar attribute edits use op=attribute and a permitted attribute name. The audit checks the original hash, changed fields and semantic equality after reversible restoration. Then run `python3 run.py --case case.json --edited-svg edited.svg --audit audit.json --out output`. Link remaining unmodified elements to their sources from the original as required by the workorder.
-
-## Dependencies and boundaries
-Use Python 3.10+; geometry and SVG editing use the standard library. Real previews use PyMuPDF (locally tested with 1.28.2) or CairoSVG + Pillow. Install only in an authorized environment, e.g. `python3 -m pip install PyMuPDF==1.28.2 Pillow`; in the hosted runner use preinstalled tools reported by environment/resources.yaml. Select and inspect installed fonts for the case language. Dense graphs or long labels may need manual repositioning or a split into panels; inspect actual renders. Use the requested native source format if SVG is insufficient.
+Example edit request (synthetic): `{"operations":[{"id":"label-a","op":"text","old":"A","new":"B","evidence":"source.txt:1"}]}`. An attribute edit uses `"op":"attribute","attribute":"fill","old":"red","new":"blue"`. The exact old value is mandatory; absent attributes use JSON null. Run `python svg_edit.py --source original.svg --changes changes.json --out edited.svg --audit edit_audit.json`. The output and audit paths must differ from the original and the request. Scientific evidence and output rendering must be checked separately.
