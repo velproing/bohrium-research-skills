@@ -1,0 +1,26 @@
+---
+name: academic-deck-revision
+description: Create and revise academic presentations from a real paper, workorder, template or starting deck. Preserve unaffected pages, notes and formatting and trace scientific claims back to sources. 学术PPT生成与编辑。
+---
+
+Before a numeric table edit, identify the actual row group, column metric and unit in the starting deck. Cite one direct source observation or one CSV data line with its original header. After export, run the review against the current evidence. It compares the corrected native cell with words in the same PDF cell and checks the visible row label and column header at their expected locations. See README.md for supported layouts and dependencies.
+
+For complete deck generation, use the `--story` route in STORY.md when the task needs native charts/tables, a result with interpretation and limits, paired comparisons or a method flow. Choose the real template's title/content placeholder indices. Build the story from the actual source, keep one supported claim per page, and allocate the requested time across the whole deck. Data components read the original CSV/TSV directly; never invent a series to fill a layout. Paraphrases are allowed with source evidence and independent scientific review.
+
+When a workorder explicitly calls for insertion/deletion as well as reordering, use `--sequence` with the actual starting deck hash and cited instruction, as described in STORY.md. It preserves original package parts and adds new pages through the same native components. Check any agenda, internal navigation and visible page numbers afterward. Existing text/table edits still use `--revision` and can precede sequence changes in a separate build directory.
+
+1. Read `/input/case.json`, `/input/task.md`, `material.json`, the actual workorder under `artifacts/` and the attachments named by those files. Determine mode, source priority, exact slide count, audience, time, permitted edits and template. Document conflicts.
+2. Make an evidence table for each page: one claim, its role, source filename, page/line/figure, exact quote or measured values, uncertainties and seconds. Confirm numbers and units in the original. Build notes as explanations and transitions. Use real figure crops only when permitted; cite page and figure and preserve aspect ratio.
+3. For **editing**, run `python3 /skills/weekly-skill/run.py --case /input/case.json --out /app/work/inventory --inventory <starting-deck>`. Read the returned slide/shape IDs, text and source hash. Translate the workorder into `revision.json` as documented in README. Base every edit on an actual old span. For compression, mark the quantitative result, unit and figure or group labels that must survive as protected spans. For factual table corrections, select the native table and exact row and column from the inventory and cite the source using the table_cell operation in README.md. Supply every original page's role, timed claim and evidence.
+4. Apply `python3 /skills/weekly-skill/run.py --case /input/case.json --out /app/output --edit-deck <original> --revision /app/work/revision.json`. Read the native deck, before/after hashes, order, changes and evidence checks. Where the workorder needs adding/removing pages, changing graphics or adopting a different master, use native OOXML or python-pptx against the original and compare unrelated parts. Avoid substituting a rebuilt deck when exact preservation is mandatory.
+5. For **generation**, inspect the real template using `--inspect-template <pptx>` in a fresh work directory. Construct pages.json with its actual layouts, textual placeholder indices, evidence, notes and any real images (see README). Run `--template <pptx> --pages <json>`. Check slide count, source anchoring and master/layout inheritance by reopening the result.
+6. Render presentation.pptx with LibreOffice and pdftoppm (the helper tries available tools). Inspect every visible page: compare figures, captions, fonts, clipping, and footers. Check the actual PDF page count against the native deck. Manually resolve unsupported source formats, report uncertain claims and keep a separate original.
+7. Finalize result.json with the exact case_id and the requested dynamic output contract. Replace incomplete state only after real content, notes, credible source/slide map, timed plan, original-preserving edit log where required, real PDF and verification pass. If an artifact is absent, identify it explicitly. Budget 900 seconds and 64 model calls per case.
+
+For a generated or revised deck, export the actual PPTX to presentation.pdf in the output folder. Inspect the published page order, figure labels and notes against the work order and original sources. Run the documented --review command to write a complete result after source, page count and rendered anchors reconcile. On rejection, retain the incomplete result and repair the named page. Use a separate fresh build directory when revising an accepted output.
+
+Read RUNTIME.md for supported dynamic contract forms, safe fresh build directories, review continuation, and final-version public-link requirements.
+
+## 本版本公开作品
+
+[本题 GitHub 公开作品](https://github.com/velproing/bohrium-research-skills/tree/zzu-p2-20261210-reviewed-nine/releases/zzu-p2-20261210-reviewed-nine/packs/ppt-6ad93034)。版本目录、验证范围和发布说明见 PUBLICATION.md；官方提交和得分以平台回执为准。

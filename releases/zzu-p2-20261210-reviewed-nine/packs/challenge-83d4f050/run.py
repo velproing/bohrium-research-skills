@@ -1,0 +1,144 @@
+"""Run one source-bound figure workorder. See SKILL.md and EXAMPLE.md."""
+import argparse
+import json
+import tempfile
+import math
+import shutil
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+from domain import make_scene, TASK
+from runtime_contract import fields
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+
+
+def save(path, value):
+    path.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+
+def render_file(svg, folder, dpi):
+    """Render the actual SVG and inspect actual exported pixels. Keep the aspect ratio."""
+    failures=[]
+    try:
+        import fitz
+        with fitz.open(str(svg)) as original:
+            pdf=original.convert_to_pdf()
+        with fitz.open('pdf',pdf) as exported:
+            if len(exported)!=1: raise ValueError('expected exactly one page')
+            pix=exported[0].get_pixmap(dpi=dpi,alpha=False)
+            if pix.is_monochrome: raise ValueError('empty or monochrome rendered image')
+            pix.save(str(folder/'figure.png'))
+            px=[pix.width,pix.height]
+            fonts=[row[3] for row in exported[0].get_fonts()]
+        (folder/'figure.pdf').write_bytes(pdf)
+        return {'renderer':'PyMuPDF','pixels':px,'dpi':dpi,'pdf_fonts':fonts,'pixel_check':'nonmonochrome'}
+    except Exception as e:
+        failures.append('PyMuPDF '+str(e))
+    try:
+        import cairosvg
+        from PIL import Image, ImageOps
+        cairosvg.svg2pdf(url=str(svg),write_to=str(folder/'figure.pdf'))
+        cairosvg.svg2png(url=str(svg),write_to=str(folder/'figure.png'),scale=dpi/96)
+        with Image.open(folder/'figure.png') as im:
+            lo,hi=ImageOps.grayscale(im).getextrema()
+            if hi-lo<5: raise ValueError('empty or low-contrast rendered image')
+            px=list(im.size)
+            im.load()
+            im.save(folder/'preview-with-dpi.png',dpi=(dpi,dpi))
+        (folder/'preview-with-dpi.png').replace(folder/'figure.png')
+        return {'renderer':'CairoSVG','pixels':px,'dpi':dpi,'pixel_check':'grayscale range','range':[lo,hi]}
+    except Exception as e:
+        failures.append('CairoSVG '+str(e))
+    raise RuntimeError('; '.join(failures))
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--case',required=True,type=Path)
+    parser.add_argument('--out',required=True,type=Path)
+    parser.add_argument('--spec',type=Path,help='agent-prepared model derived from case sources')
+    parser.add_argument('--edited-svg',type=Path,help='use source-preserving svg_edit.py result instead of drawing a new figure')
+    parser.add_argument('--audit',type=Path,help='svg_edit.py audit attached to an edited SVG')
+    parser.add_argument('--dpi',type=int,default=300)
+    a=parser.parse_args()
+    if any((a.out/name).exists() for name in ('result.json','figure.svg','figure.pdf','figure.png')):
+        parser.error('Output already contains a figure delivery; use a fresh output directory')
+    a.out.mkdir(parents=True,exist_ok=True)
+    result={'case_id':None,'parse':{'status':'failed'},'status':'blocked','case_status':'blocked','exceptions':[],
+            'editable_source':None,'export_artifact':[],'content_map':[],'compliance_checks':[],'change_log':[]}
+    try:
+        case=read(a.case)
+        result['case_id']=case['case_id']
+        if not result['case_id']: raise ValueError('missing case_id')
+        contract=case.get('output_contract',{})
+        keys=fields(contract)
+        for key in keys:
+            if isinstance(key,str): result.setdefault(key,None)
+        result['parse']['status']='ok'
+        save(a.out/'result.json',result)
+        if not 72<=a.dpi<=600: raise ValueError('choose a resolution from 72 to 600 dpi')
+        if a.edited_svg:
+            import hashlib
+            if not a.audit: raise ValueError('edited SVG requires the actual change audit')
+            audit=read(a.audit)
+            if hashlib.sha256(a.edited_svg.read_bytes()).hexdigest()!=audit.get('output_sha256'):
+                raise ValueError('edited source and audit hashes differ')
+            if not audit.get('unchanged_structure_after_reversal'): raise ValueError('edit preservation not verified')
+            if a.edited_svg.resolve() != (a.out/'figure.svg').resolve():
+                shutil.copyfile(a.edited_svg,a.out/'figure.svg')
+            result['change_log']=audit['edits']
+            result['content_map']=[{'id':e['id'],'evidence':e['evidence']} for e in audit['edits']]
+        else:
+            # Without --spec, accept a matching normalized workorder from the runtime inputs.
+            workorder=a.case.parent/'artifacts'/'figure-workorder.json'
+            spec=read(a.spec) if a.spec else (read(workorder) if workorder.exists() else case)
+            if 'model' in spec: spec=spec['model']
+            if a.spec and spec.get('kind') in ('diagram','bar'):
+                import sys, subprocess
+                return subprocess.run([sys.executable,str(Path(__file__).with_name('legacy.py')),
+                                      '--case',str(a.case),'--spec',str(a.spec),'--out',str(a.out)]).returncode
+            if spec.get('kind')!=TASK:
+                raise ValueError(f'Read task.md, materials and figure-workorder.json; prepare a source-derived --spec with kind={TASK}')
+            scene,mapping,tables,checks=make_scene(spec,a.case.parent)
+            if 'width_mm' in spec:
+                mm=float(spec['width_mm'])
+                if not math.isfinite(mm) or not 25<=mm<=500: raise ValueError('width_mm must be within [25,500]')
+                scene.svg.set('width',f'{mm}mm')
+                scene.svg.set('height',f'{mm*scene.height/scene.width}mm')
+            ET.ElementTree(scene.svg).write(a.out/'figure.svg',encoding='UTF-8',xml_declaration=True)
+            for name,rows in tables.items(): save(a.out/name,rows)
+            result['content_map']=mapping
+            result['compliance_checks'].extend(checks)
+            result['semantic_review_required']=tables.get('semantic_review_required.json',[])
+        result['editable_source']='figure.svg'
+        result['status']=result['case_status']='incomplete'
+        save(a.out/'source_map.json',result['content_map'])
+        save(a.out/'result.json',result)
+        with tempfile.TemporaryDirectory(dir=a.out) as tmp:
+            tmp=Path(tmp)
+            details=render_file(a.out/'figure.svg',tmp,a.dpi)
+            for name in ['figure.pdf','figure.png']:
+                (tmp/name).replace(a.out/name)
+        result['export_artifact']=['figure.pdf','figure.png']
+        result['compliance_checks'].append({'check':'rendered file and nonblank pixels','result':'pass','detail':details})
+        pic=a.out/'figure.png'
+        if TASK=='graphical_abstract':
+            try:
+                from PIL import Image, ImageOps
+                with Image.open(pic) as im: ImageOps.grayscale(im).save(a.out/'preview_gray.png',dpi=(a.dpi,a.dpi))
+            except ImportError:
+                result['exceptions'].append('Pillow unavailable for grayscale preview')
+        result['review_required']=['Inspect real pixels at target size, compare each claim and encoding to the original, and fulfill any remaining case-specific output_contract fields.']
+        if result.get('semantic_review_required'):
+            result['review_required'].append('Independently review the drawn interpretations in semantic_review_required.json against scientific source context; schema/position checks alone do not support complete status.')
+    except (Exception,UnicodeError) as error:
+        result['exceptions'].append(str(error))
+    save(a.out/'result.json',result)
+    return 0 if result['export_artifact'] else 2
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

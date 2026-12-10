@@ -19,3 +19,7 @@
 按表格打开作品，结合该目录的使用示例和真实工作单选择入口。评测环境在 `/input` 提供案例，在 `/app/output` 接收可编辑产物、实际导出件与 `result.json`。绘图时核对原始记录与图元，制作演示时核对页级主张、引用和演讲备注，并打开渲染页检查排版。
 
 第 2 题保留提交编号 152098 的四个作品文件。其余八题的本地测试使用合成材料。
+
+## 2026-12-10 九题新版本
+
+[查看本轮九题公开作品及题目目录](https://github.com/velproing/bohrium-research-skills/tree/zzu-p2-20261210-reviewed-nine/releases/zzu-p2-20261210-reviewed-nine)。各题链接固定本次版本，历史版本保留。
