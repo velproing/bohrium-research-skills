@@ -4,6 +4,8 @@ from pathlib import Path
 import json
 
 from quality import check_evidence
+from selection import integer, select_pages, speech_rates
+from decision_context import bind_context, missing_declaration
 
 ROLE_WEIGHTS = {
     "peers": {"context": 1, "question": 2, "method": 4, "result": 4, "limit": 2, "decision": 1},
@@ -12,19 +14,10 @@ ROLE_WEIGHTS = {
 }
 
 
-def integer(value, name, minimum):
-    if type(value) is not int or value < minimum:
-        raise ValueError(f"{name} must be an integer >= {minimum}")
-    return value
-
-
-def allocate(pages, seconds, weights):
+def allocate(pages, seconds, weights, timings):
     """Start at explicit per-page floors, then distribute by largest remainder."""
-    floors = [integer(p.get("min_seconds", 1), "min_seconds", 0) for p in pages]
+    floors = [timings[p["id"]]["floor_seconds"] for p in pages]
     fixed = [p.get("fixed_seconds") for p in pages]
-    for i, value in enumerate(fixed):
-        if value is not None:
-            floors[i] = integer(value, "fixed_seconds", floors[i])
     extra = seconds - sum(floors)
     free = [i for i, value in enumerate(fixed) if value is None]
     if extra < 0 or (extra and not free):
@@ -55,8 +48,14 @@ def prepare(case_path, spec, out):
     weights = spec.get("role_weights", ROLE_WEIGHTS.get(profile))
     if not isinstance(weights, dict) or not weights:
         raise ValueError("Custom audience profiles need explicit positive role_weights")
+    role_scores = {k:Fraction(str(v)) for k,v in weights.items()}
+    if any(value <= 0 for value in role_scores.values()):
+        raise ValueError("All audience role weights must be positive")
+    rates = speech_rates(spec)
     seconds = integer(spec["duration_seconds"], "duration_seconds", 1)
     reserve = integer(spec.get("qa_seconds", 0), "qa_seconds", 0)
+    if reserve > seconds:
+        raise ValueError("Q&A reserve exceeds total duration")
     count = integer(spec["slide_count"], "slide_count", 1)
     candidates = spec["candidates"]
     ids = [p["id"] for p in candidates]
@@ -65,7 +64,7 @@ def prepare(case_path, spec, out):
     if len(candidates) < count:
         raise ValueError("Too few source-backed candidates for requested slide count")
     for p in candidates:
-        if p["role"] not in weights or float(weights[p["role"]]) <= 0:
+        if p["role"] not in role_scores:
             raise ValueError(f"Missing positive duration weight for {p['role']}")
         for key in ("claim", "strength", "notes", "selection_reason", "evidence"):
             if not p.get(key):
@@ -76,14 +75,10 @@ def prepare(case_path, spec, out):
                    (e.get("page") or e.get("locator")) for e in p["evidence"]):
             raise ValueError("Every source needs a file, a quote, and a page or locator")
         integer(p.get("priority", 0), "priority", 0)
-    locks = [p for p in candidates if p.get("required")]
-    if len(locks) > count:
-        raise ValueError("Required pages exceed the supplied page limit")
-    ranked = sorted((p for p in candidates if not p.get("required")),
-                    key=lambda p: (-p.get("priority",0), -float(weights[p["role"]])))
-    kept = {p["id"] for p in locks + ranked[:count-len(locks)]}
-    pages = [p for p in candidates if p["id"] in kept]
-    times = allocate(pages, seconds-reserve, weights)
+    candidates, timings = bind_context(spec, candidates, Path(case_path).parent, rates)
+    pages, scores = select_pages(candidates, count, seconds-reserve, role_scores, timings)
+    kept = {p["id"] for p in pages}
+    times = allocate(pages, seconds-reserve, role_scores, timings)
     nums = {p["id"]:i for i,p in enumerate(pages,1)}
     qa, issues = [], []
     if not spec.get("qa"):
@@ -99,25 +94,51 @@ def prepare(case_path, spec, out):
         if not checks or any(c["result"] != "pass" for c in checks):
             issues.append(f"Check Q&A source for {sid}")
     current = 0
+    provided = {}
     outline, build = [], []
     for idx,(p,spent) in enumerate(zip(pages,times),1):
+        for item in p["_context_lines"]:
+            provided[item["id"]] = {"slide":idx, **item}
+        requirement_map = {key:provided[key] for key in p.get("requires_context",[])}
+        advisory = missing_declaration(p,candidates)
+        if advisory:
+            issues.append(advisory)
         checks = check_evidence(p["evidence"], Path(case_path).parent)
         if any(c["result"] != "pass" for c in checks):
             issues.append(f"Check slide {idx} source")
         words = [str(s).strip() for s in p["placeholders"].values() if str(s).strip()]
         if p["notes"].strip() in words:
             issues.append(f"Slide {idx}: notes repeat visible text")
+        timing = timings[p["id"]]
+        estimate = timing["estimated_seconds"]
+        if timing["unspoken"]:
+            timing_review = "Unspoken backup page"
+        elif timing["rehearsed_seconds"] is not None:
+            timing_review = "Slot covers supplied rehearsal time"
+        elif estimate is None:
+            timing_review = "Read aloud to check duration; language/notation outside token estimate"
+            issues.append(f"Slide {idx}: {timing_review}")
+        elif estimate > spent:
+            timing_review = f"Cues would need about {estimate}s if spoken in full; slot is {spent}s"
+            issues.append(f"Slide {idx}: {timing_review}. Rehearse or supply an evidence-checked shorter script.")
+        else:
+            timing_review = "Slot covers estimated reading time; confirm with rehearsal"
         outline.append({"slide":idx, **{k:p[k] for k in ("id","role","claim","strength","selection_reason","evidence")},
-                        "seconds":spent, "start_seconds":current, "end_seconds":current+spent, "source_checks":checks})
+                        "seconds":spent, "start_seconds":current, "end_seconds":current+spent, "source_checks":checks,
+                        "provided_context":p["_context_lines"],"required_context":requirement_map,
+                        "audience_score":float(scores[p["id"]]), "timing":{**timing, "review":timing_review}})
         refs = [f"{e['file']}, {e.get('page',e.get('locator',''))}" for e in p["evidence"]]
         notes = f"[{current // 60}:{current % 60:02d}–{(current+spent) // 60}:{(current+spent) % 60:02d}]\n{p['notes']}\n" + " / ".join(refs)
         build.append({**p, "notes":notes})
         current += spent
     cuts = [{"id":p["id"],"claim":p["claim"],"role":p["role"],"priority":p.get("priority",0),
-             "selection_reason":p["selection_reason"],"disposition":"retained for source reference; outside fixed page budget"}
+             "audience_score":float(scores[p["id"]]), "timing":timings[p["id"]], "evidence":p["evidence"],
+             "selection_reason":p["selection_reason"],"disposition":timings[p["id"]]["conflict"] or
+                 "Omitted in highest-scoring feasible agenda under duration, exact page count and required pages"}
             for p in candidates if p["id"] not in kept]
     save(out/"audience.json", {"audience":audience,"goal":goal,"profile":profile,"role_weights":weights,
                               "talk_seconds":seconds,"spoken_seconds":current,"qa_seconds":reserve,
+                              "reading_rates":rates, "selection_method":"Maximize sum of (priority + 1) × audience role weight; preserve narrative order",
                               "fixed_count":count,"checks":issues})
     save(out/"outline.json", outline)
     save(out/"qa.json", qa)

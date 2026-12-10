@@ -8,6 +8,7 @@ import tempfile
 import unicodedata
 from deck_io import (add_page, canvas_from_template, check_deck, external, locator,
                      number, picture, process, read, sha, slot, template_index, write)
+from quantities import audit_numbers, enclosing_context
 
 
 def pdf_pages(source):
@@ -33,7 +34,13 @@ def citation(entry,pages):
     quote=normalize(entry["quote"])
     if page>len(pages) or not quote or quote not in normalize(pages[page-1]):
         raise ValueError(f"Source quotation not found on physical PDF page {page}; inspect OCR or page index")
-    return {"page":page,"locator":entry.get("locator"),"quote":entry["quote"]}
+    ref = {"page":page,"locator":entry.get("locator"),"quote":entry["quote"],
+           "source_contexts":enclosing_context(normalize(pages[page-1]),quote)}
+    if "group" in entry:
+        if not isinstance(entry["group"],str) or not entry["group"].strip():
+            raise ValueError("Group labels must be nonempty strings from the original excerpt")
+        ref["group"] = entry["group"].strip()
+    return ref
 
 
 def crop(source,page,box):
@@ -90,6 +97,7 @@ def build(stage, case, args):
         evidence=[citation(e,pages) for e in item["evidence"]]
         if not evidence:
             raise ValueError(f"Slide {i} lacks a physical source location")
+        numeric_checks = audit_numbers(title, bullets, evidence, i, item.get("derived_review",[]))
         slide=add_page(prs,item); used=set()
         def take(key):
             idx=int(item[key])
@@ -117,7 +125,8 @@ def build(stage, case, args):
         slide.notes_slide.notes_text_frame.text=notes; expected.append(notes)
         layout_ids.append(str(slide.slide_layout.part.partname))
         ledger.append({"slide":i,"role":role,"claim":title,"points":bullets,"seconds":seconds,
-                       "source":source.name,"evidence":evidence,"figure":asset,"speaker_notes":notes,"layout":layout_ids[-1]})
+                       "source":source.name,"evidence":evidence,"numeric_checks":numeric_checks,
+                       "figure":asset,"speaker_notes":notes,"layout":layout_ids[-1]})
     if "time_limit_seconds" in spec and total>number(spec["time_limit_seconds"],"time limit"):
         raise ValueError(f"Scheduled {total} seconds exceeds audience time budget")
     deck=stage/"presentation.pptx"; prs.save(deck)

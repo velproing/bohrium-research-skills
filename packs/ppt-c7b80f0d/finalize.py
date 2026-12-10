@@ -24,6 +24,20 @@ def page_count(pdf):
         return int(match.group(1))
 
 
+def covers_statement(note, check, evidence):
+    if not isinstance(note,dict) or (note.get("field"),note.get("text"))!=(check["field"],check["text"]):
+        return False
+    indices = note.get("evidence_indices",[note.get("evidence_index")])
+    if not isinstance(indices,list) or not indices or any(type(i) is not int or not 1<=i<=len(evidence) for i in indices):
+        return False
+    candidates = set(check.get("evidence_indices",[]))
+    if "proposed_calculation" in check and not candidates.issubset(indices):
+        return False
+    if candidates and not candidates.intersection(indices):
+        return False
+    return isinstance(note.get("explanation"),str) and bool(note["explanation"].strip())
+
+
 def finish(case_file, root, review_file):
     from PIL import Image
     from pptx import Presentation
@@ -40,6 +54,13 @@ def finish(case_file, root, review_file):
     if slides!=page_count(pdf) or [p.get("slide") for p in pages]!=list(range(1,slides+1)):
         raise ValueError("PDF, PPTX and review page counts or ordering differ")
     for p in pages:
+        claims = result["content_map"][p["slide"]-1]
+        pending = [c for c in claims.get("numeric_checks",[]) if c["status"]=="editorial review required"]
+        notes = p.get("numeric_review",[])
+        for check in pending:
+            verified = any(covers_statement(n,check,claims["evidence"]) for n in notes)
+            if not verified:
+                raise ValueError(f"Page {p['slide']}: inspect and document numeric statement {check['text']}")
         png=within(root,p["preview"])
         with Image.open(png) as im:
             if im.format!="PNG" or im.convert("L").getextrema()[0]==im.convert("L").getextrema()[1]:
@@ -55,7 +76,7 @@ def finish(case_file, root, review_file):
     result["exceptions"]=[]
     contract=case["output_contract"]
     overrides=review.get("contract_values",{})
-    if set(overrides)-set(contract) or set(overrides)&{"case_id","status","case_status","exceptions","editable_source","export_artifact","compliance_checks"}:
+    if set(overrides)-set(contract) or set(overrides)&{"case_id","status","case_status","exceptions","editable_source","export_artifact","compliance_checks","content_map","render"}:
         raise ValueError("Unexpected or protected contract field in review")
     result.update(overrides)
     for k in contract:

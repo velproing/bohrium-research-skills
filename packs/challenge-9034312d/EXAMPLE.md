@@ -15,7 +15,26 @@ Earlier normalized `kind=bar` and `kind=diagram` specs remain accepted by the sa
 
 A pipe must terminate at real ports and link out→in or bidirectional ports. Distinguish information, energy and material. Encode return paths explicitly; omitted pipes cannot be inferred. Include a numbered methods-only route when no physical apparatus is requested.
 
+## Parallel stages and decision paths
+
+The optional `stage_links` array draws an editable workflow above the numbered step table. Supply the evidence-bearing `steps` with consecutive numbers and their original `stage`, `method` and `output`. Use the directed links for actual dependencies. For example, suppose line 4 of your text reads “Archive after both the timing check and the repeatability check.” Give the archive stage number 4 and set its `join` to `"all"`. Two entries of `stage_links` would look like this:
+
+```json
+[
+  {"id":"timing_archive","from":2,"to":4,"evidence":{"file":"protocol.txt","line":4,"quote":"Archive after both the timing check and the repeatability check."}},
+  {"id":"repeat_archive","from":3,"to":4,"evidence":{"file":"protocol.txt","line":4,"quote":"Archive after both the timing check and the repeatability check."}}
+]
+```
+
+Declare the links into stages 2 and 3 separately when supported by the source. The diagram labels an explicit `all` or `any` join. If the source leaves the rule open, omit `join` and record that uncertainty in the case review. Give a feedback connection `kind: "return"` and a `condition` copied from its evidence quotation. The return target must be the same or an upstream stage. A conditional forward link can describe a release or exit criterion with the same `condition` field. Read `stage_links.json` alongside the SVG and confirm the prerequisites and stop/return criteria against the protocol. A successful source match verifies the quoted location; a reader must still verify its interpretation.
+
+Use a short affirmative source clause for a join, with an explicit expression such as “after both”, “either”, “均完成” or “任一”. You may supply a separate locator and quote in the stage's `join_evidence`. The lexical check catches some conflicting or unsupported labels; complex negation and conditional scope need human review.
+
+## Verifying procedure order
+For stages named “Optical alignment” and “Reference measurement”, the clause “Complete optical alignment before starting the reference measurement” supports the former as the predecessor. Swapping the endpoints stops generation. Direct “after”, “before”, “requires”, “return from … to …” and selected Chinese expressions such as “先…再…” are checked against the source sentence. Stage `aliases` are optional, source-derived names. A locator by itself does not establish order. Less explicit wording, negation, unsupported constructions and ambiguous aliases leave the link in the source-order review ledger without a directional arrow.
+
 ## Editable input
+
 Call `python3 svg_edit.py --source input.svg --changes changes.json --out edited.svg --audit audit.json`. A changes file holds `{"operations":[{"id":"label-example","op":"text","old":"Observed","new":"Measured","evidence":"input.txt line 4"}]}`. Substitute the real ID, exact text and locator. Scalar attribute edits use op=attribute and a permitted attribute name. The audit checks the original hash, changed fields and semantic equality after reversible restoration. Then run `python3 run.py --case case.json --edited-svg edited.svg --audit audit.json --out output`. Link remaining unmodified elements to their sources from the original as required by the workorder.
 
 ## Dependencies and boundaries

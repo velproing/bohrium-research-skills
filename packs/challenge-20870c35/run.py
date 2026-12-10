@@ -105,8 +105,18 @@ def main():
                 for item in rec['placeholders']:
                     if 'idx' not in item: continue
                     if s.placeholders[item['idx']].text!=item['text']: raise ValueError('placeholder mismatch after save')
+                if a.talk:
+                    for ctx in pages[i]['_context_lines']:
+                        target=ctx['target']
+                        actual=(s.notes_slide.notes_text_frame.text if target=='notes'
+                                else s.placeholders[int(target)].text)
+                        if ctx['line'] not in actual.splitlines():
+                            raise ValueError(f"Slide {i+1}: decision context missing after save")
             result['artifacts'].update({'editable_source':'deck.pptx','layout_map':'layout_map.json','layout_used':'layout_used.json'})
             result['verification'].append({'check':'layout and placeholder text persisted','result':'pass','slides':len(check.slides)})
+            if a.talk and any(page['_context_lines'] for page in pages):
+                result['verification'].append({'check':'declared decision context present in saved placeholder or speaker notes by its dependent page',
+                                               'result':'pass','details':'outline.json'})
             result['verification'].append(compare_template(a.template,out/'presentation.pptx' if (out/'presentation.pptx').exists() else out/'deck.pptx'))
             text_audit=text_checks(check); save(out/'text_checks.json',text_audit)
             all_evidence=[e for page in pages for e in page.get('evidence',[]) if isinstance(e,dict)]

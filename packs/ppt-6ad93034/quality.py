@@ -88,7 +88,7 @@ def replace_across_runs(shape, old, new):
         runs[last].text=right
     return {'original':old,'replacement':new,'runs_touched':len(touched),'format_note':'replacement inherits first touched run formatting; unaffected runs retained'}
 
-def check_evidence(entries, base):
+def check_evidence(entries, base, *, include_context=False):
     checks=[]
     for e in entries:
         file=e.get('file') or e.get('source_file'); quote=e.get('quote'); page=e.get('page')
@@ -107,8 +107,10 @@ def check_evidence(entries, base):
                 q=subprocess.run([exe,'-f',str(int(page)),'-l',str(int(page)),'-layout',str(path),'-'],capture_output=True,timeout=30)
                 if q.returncode: row['reason']='PDF text extraction failed'; checks.append(row);continue
                 text=q.stdout.decode('utf-8',errors='replace')
+                source_text=text
             elif path.suffix.lower() in ('.txt','.md','.json','.csv'):
                 text=path.read_text(encoding='utf-8-sig')
+                source_text=text
                 locator=str(e.get('locator','')).strip()
                 row['locator']=locator
                 line_range=re.fullmatch(r'lines?\s+(\d+)(?:\s*[-–]\s*(\d+))?',locator,re.I)
@@ -123,6 +125,18 @@ def check_evidence(entries, base):
             else: row['reason']='source format requires manual verification'; checks.append(row);continue
             row['result']='pass' if ' '.join(quote.split()) in ' '.join(text.split()) else 'fail'
             row['method']='exact text match after whitespace normalization'
+            if include_context and row['result']=='pass' and path.suffix.lower()!='.csv':
+                complete=' '.join(source_text.split())
+                qtext=' '.join(quote.split())
+                ends=[m.end() for m in re.finditer(r'[。！？]|[!?](?=\s|$)|\.(?=\s|$)',complete)]
+                contexts=[]
+                for m in re.finditer(re.escape(qtext),complete):
+                    begin=max((n for n in ends if n<=m.start()),default=0)
+                    stop=next((n for n in ends if n>=m.end()),len(complete))
+                    ctx=complete[begin:stop].strip()
+                    if ctx not in contexts:
+                        contexts.append(ctx)
+                row['source_contexts']=contexts
         except Exception as ex: row['reason']=str(ex)
         checks.append(row)
     return checks

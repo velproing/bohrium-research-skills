@@ -3,12 +3,14 @@ import hashlib
 from copy import copy
 import json
 import os
+import re
 import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
 from lxml import etree as ET
 from pptx import Presentation
+from cell_evidence import check_table_binding, check_saved_value
 
 NS = {
     "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
@@ -34,6 +36,10 @@ def inventory(source):
             "title": slide.shapes.title.text if slide.shapes.title is not None else "",
             "shapes": [{"id": s.shape_id, "name": s.name, "text": s.text}
                        for s in slide.shapes if s.has_text_frame],
+            "tables": [{"id": s.shape_id, "name": s.name,
+                        "rows":len(s.table.rows),"columns":len(s.table.columns),
+                        "cells":[[c.text for c in row.cells] for row in s.table.rows]}
+                       for s in slide.shapes if s.has_table],
             "notes_part": str(slide.notes_slide.part.partname)[1:] if slide.has_notes_slide else None,
         }
         for i, slide in enumerate(deck.slides, 1)
@@ -68,9 +74,49 @@ def replace_span(scope, old, new):
     for run in runs:
         value = run.text or ""
         a, b = off, off + len(value)
-        off = b
         if a < end and b > start:
             run.text = (value[:start-a] + new if a <= start else "") + (value[end-a:] if b > end else "")
+        off = b
+
+
+def cell_body(slide_xml, op):
+    """Resolve an ordinary native table cell from the original graphic-frame ID."""
+    sid, row, column = op["shape_id"], op["row"], op["column"]
+    if any(type(v) is not int or v < 1 for v in (sid,row,column)):
+        raise ValueError("Use the inventoried shape ID and one-based positive table coordinates")
+    tables = slide_xml.xpath(".//p:graphicFrame[p:nvGraphicFramePr/p:cNvPr[@id=$sid]]/a:graphic/a:graphicData/a:tbl",
+                             namespaces=NS, sid=str(sid))
+    if len(tables) != 1:
+        raise ValueError("Target must be one native PowerPoint table")
+    rows = tables[0].findall("a:tr", NS)
+    if row > len(rows) or column > len(rows[row-1].findall("a:tc",NS)):
+        raise ValueError("Cell is outside the native table")
+    cell = rows[row-1].findall("a:tc", NS)[column-1]
+    if any(cell.get(k) in ("true","1") for k in ("hMerge","vMerge")) or any(
+            int(cell.get(k,"1")) > 1 for k in ("rowSpan","gridSpan")):
+        raise ValueError("Merged cell requires an explicit native merge-aware edit")
+    return cell.find("a:txBody",NS)
+
+
+def visible_text(body):
+    return "\n".join("".join(p.xpath(".//a:t/text()",namespaces=NS))
+                     for p in body.findall("a:p",NS))
+
+
+def check_protected_text(body, spans):
+    if not isinstance(spans,list) or any(not isinstance(s,str) or not s.strip() for s in spans):
+        raise ValueError("protect must list literal, nonempty source spans")
+    text = visible_text(body)
+    for span in spans:
+        # Match numerical boundaries too: 8 mV is not preserved by changing 8 to 18 mV.
+        left = ""
+        if span[0].isdigit():
+            left = r"(?<![A-Za-z0-9_.,+−-])"
+        elif span[0].isascii() and span[0].isalnum():
+            left = r"(?<![A-Za-z0-9_])"
+        right = r"(?![A-Za-z0-9_]|\.\d)" if span[-1].isascii() and span[-1].isalnum() else ""
+        if not re.search(left+re.escape(span)+right,text):
+            raise ValueError("Missing protected text in selected target: "+span)
 
 
 def revise(case_path, source_path, plan, out):
@@ -100,6 +146,7 @@ def revise(case_path, source_path, plan, out):
         raise ValueError("Every original page needs one role, claim, nonnegative seconds and source locator(s)")
     changed_trees = {}
     diff = []
+    protected_targets = []
     with ZipFile(source) as original:
         if any(name.startswith("_xmlsignatures/") for name in original.namelist()):
             raise ValueError("Editing a signed package invalidates its signature")
@@ -113,14 +160,34 @@ def revise(case_path, source_path, plan, out):
             if type(pn) is not int or pn not in base_pages or not op.get("reason"):
                 raise ValueError("Each edit needs a valid original page and a reason")
             slide = slides[pn-1]
-            notes = op.get("target", "shape") == "notes"
-            if op.get("target", "shape") not in ("notes", "shape"):
-                raise ValueError("Target must be shape or notes")
+            target = op.get("target", "shape")
+            notes = target == "notes"
+            if target not in ("notes", "shape", "table_cell"):
+                raise ValueError("Target must be shape, notes or table_cell")
             part = slide["notes_part"] if notes else slide["part"]
             if not part:
                 raise ValueError("No editable source notes part on this slide")
             if notes:
                 found = tree(part).xpath(".//p:sp[p:nvSpPr/p:nvPr/p:ph[@type='body']]/p:txBody", namespaces=NS)
+            elif target == "table_cell":
+                citation = op.get("evidence", {})
+                checks = check_evidence([citation], Path(case_path).parent, include_context=True)
+                if not citation.get("quote") or checks[0]["result"] != "pass":
+                    raise ValueError("Table correction requires a verifiable source excerpt and locator")
+                if not citation.get("locator") and not citation.get("page"):
+                    raise ValueError("Table correction needs a source line or page")
+                body = cell_body(tree(part), op)
+                if body is None:
+                    raise ValueError("Cell has no editable text body")
+                if "expected_cell" in op and op["expected_cell"] != visible_text(body):
+                    raise ValueError("Expected original cell text differs from the selected cell")
+                table=body.getparent().getparent().getparent()
+                matrix=[[visible_text(td.find("a:txBody",NS)) for td in tr.findall("a:tc",NS)]
+                        for tr in table.findall("a:tr",NS)]
+                alignment=check_table_binding(matrix,op,checks[0],Path(case_path).parent)
+                if alignment:
+                    op={**op,"verified_cell":alignment}
+                found = [body]
             else:
                 shape_id = op["shape_id"]
                 if type(shape_id) is not int or shape_id < 1:
@@ -129,8 +196,16 @@ def revise(case_path, source_path, plan, out):
                                          namespaces=NS, sid=str(shape_id))
             if len(found) != 1:
                 raise ValueError("Target must be one editable text body")
+            protected = op.get("protect", [])
+            check_protected_text(found[0], protected)
             replace_span(found[0], op["old"], op["new"])
+            if target=="table_cell" and alignment:
+                check_saved_value(visible_text(found[0]),alignment)
+            if protected:
+                protected_targets.append((found[0],protected))
             diff.append({**op, "native_slide_id": slide["slide_id"], "output_page": order.index(pn)+1, "part": part})
+        for body, spans in protected_targets:
+            check_protected_text(body, spans)
         if order != base_pages:
             entries = tree("ppt/presentation.xml").find(SLIDE_ID_LIST)
             nodes = list(entries)

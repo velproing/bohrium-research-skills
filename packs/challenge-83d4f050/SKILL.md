@@ -4,6 +4,11 @@ description: Create or edit an evidence-linked biological mechanism and pathway 
 ---
 
 ## Workflow
+
+For conditional observations, carry the precise source condition into the numbered legend and the edge record. Review both the arrow and its visible condition in the exported PDF.
+
+For a generated mechanism diagram, quote each relationship in context. Check `relations.json` for drawn versus withheld edges and resolve the specific passages in `relation_review.json`. An unknown direction must remain unknown until the source supports it. A zero-length review list covers only the grammar documented in EXAMPLE.md.
+
 1. Open `/input/case.json`, `/input/task.md`, all referenced attachments, and `artifacts/figure-workorder.json` if present. Read actual source pages/tables and review original figures. Match the audience, size, DPI, language, requested edits and output_contract. Work in /app/work and save actual final files under /app/output.
 2. Identify originals, changes requested, locators, contradictions and missing material. Write case_id, input status and an incomplete result before interpretation; then update it incrementally. Do not use a demonstration as case input.
 3. Lay out documented compartments, distinguish genes, proteins and complexes, and generate the relation legend from the exact drawing styles. Record gene vs protein identity, aliases and named compartments from the actual source. Check direction against the verb, distinguish spatial movement from modification, place a membrane-associated item only in the documented band, and trace each cross-band connection to the source.
@@ -17,3 +22,5 @@ description: Create or edit an evidence-linked biological mechanism and pathway 
 - Unavailable text extraction, missing pages, contradictory relationships or ambiguous units need an explicit exception and source location. A verified quote verifies the locator; review its scientific interpretation independently.
 - A missing renderer or unreadable projection leaves the case incomplete. Explicitly distinguish an actual render from checking that a file exists.
 - Allow up to 900 seconds and 64 model calls per case. Save early and use the remaining budget to inspect, fix and rerender.
+
+[本次提交的 GitHub 公开作品](https://github.com/velproing/bohrium-research-skills/tree/review-2026-12-10-r3/packs/challenge-83d4f050)

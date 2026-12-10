@@ -15,7 +15,16 @@ Earlier normalized `kind=bar` and `kind=diagram` specs remain accepted by the sa
 
 Use one main claim per role. State the experimental condition in the source-backed claim. All compared marks must share a measured field and unit. Verify marks in the graded preview; choose an appropriate alternate representation for incomparable scales or nonnumeric outcomes.
 
+## Source and display units
+
+In the normalized four-panel model, `magnitude.unit` identifies the source scale independently verified against the CSV header (e.g. `Noise [mV]`), cells in a named `magnitude.unit_column`, or a field-specific cited statement (e.g. `Noise was measured in mV.`). More than one declaration must agree. To display volts for a millivolt source, set `"unit":"mV", "display_unit":"V"`. Both label and geometry then use the converted values, while the source-map entries retain the original values, units and multiplier. Built-in conversions cover the explicit voltage, mass, length and time prefixes in units.py. Other units can be plotted without conversion if the source unit is documented. Handle compound conversions and nonlinear scales separately. For an edited SVG or generic legacy chart, compare existing text and mark geometry to the native data manually.
+
+## Direct comparisons
+
+For a quantitative result or conclusion, use the actual category labels and measured field. The demo's “The covered condition has lower measured noise.” resolves to Covered versus Open because there are exactly two categories. For additional categories state the comparator explicitly, e.g. “Covered has lower noise than Open.” Cite a full source comparison for the same two categories. “Open and Covered have equal noise” requires equal underlying numbers. `comparison_checks.json` names the two mark IDs, values, field, unit and direction for the claim and citation. A contradictory checked sentence stops the export. Unsupported comparative prose is withheld and recorded for source review. The rule checks direct ordering of displayed observations. Claims about statistical significance, temporal trends, uncertainty or causality require analysis of the original evidence.
+
 ## Editable input
+
 Call `python3 svg_edit.py --source input.svg --changes changes.json --out edited.svg --audit audit.json`. A changes file holds `{"operations":[{"id":"label-example","op":"text","old":"Observed","new":"Measured","evidence":"input.txt line 4"}]}`. Substitute the real ID, exact text and locator. Scalar attribute edits use op=attribute and a permitted attribute name. The audit checks the original hash, changed fields and semantic equality after reversible restoration. Then run `python3 run.py --case case.json --edited-svg edited.svg --audit audit.json --out output`. Link remaining unmodified elements to their sources from the original as required by the workorder.
 
 ## Dependencies and boundaries

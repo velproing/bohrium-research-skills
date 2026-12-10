@@ -88,7 +88,7 @@ def replace_across_runs(shape, old, new):
         runs[last].text=right
     return {'original':old,'replacement':new,'runs_touched':len(touched),'format_note':'replacement inherits first touched run formatting; unaffected runs retained'}
 
-def check_evidence(entries, base):
+def check_evidence(entries, base, *, complete_statement=False):
     checks=[]
     for e in entries:
         file=e.get('file') or e.get('source_file'); quote=e.get('quote'); page=e.get('page')
@@ -101,28 +101,52 @@ def check_evidence(entries, base):
             row['reason']='source location is outside the case directory'; checks.append(row); continue
         if not path.is_file(): row['reason']='source file not found'; checks.append(row); continue
         try:
+            bounds=None
             if path.suffix.lower()=='.pdf':
                 exe=shutil.which('pdftotext')
                 if not exe or not page: row['reason']='PDF quote verification requires pdftotext and page number'; checks.append(row); continue
                 q=subprocess.run([exe,'-f',str(int(page)),'-l',str(int(page)),'-layout',str(path),'-'],capture_output=True,timeout=30)
                 if q.returncode: row['reason']='PDF text extraction failed'; checks.append(row);continue
                 text=q.stdout.decode('utf-8',errors='replace')
+                context=text
             elif path.suffix.lower() in ('.txt','.md','.json','.csv'):
                 text=path.read_text(encoding='utf-8-sig')
+                context=text
                 locator=str(e.get('locator','')).strip()
                 row['locator']=locator
                 line_range=re.fullmatch(r'lines?\s+(\d+)(?:\s*[-–]\s*(\d+))?',locator,re.I)
                 if line_range:
                     lo=int(line_range[1]); hi=int(line_range[2] or lo)
-                    lines=text.splitlines()
+                    lines=text.splitlines(keepends=True)
                     if not 1<=lo<=hi<=len(lines):
                         row['result']='fail'; row['reason']='locator outside source'; checks.append(row); continue
-                    text='\n'.join(lines[lo-1:hi])
+                    start=sum(map(len,lines[:lo-1]))
+                    text=''.join(lines[lo-1:hi])
+                    bounds=(start,start+len(text))
                 elif locator:
                     row['locator_check']='Only document-level matching available for this locator.'
             else: row['reason']='source format requires manual verification'; checks.append(row);continue
-            row['result']='pass' if ' '.join(quote.split()) in ' '.join(text.split()) else 'fail'
+            snippet=' '.join(quote.split())
+            row['result']='pass' if snippet in ' '.join(text.split()) else 'fail'
             row['method']='exact text match after whitespace normalization'
+            if complete_statement and row['result']=='pass':
+                # Retain the original sentence boundaries, including wrapped PDF lines.
+                # Requiring the entire sentence avoids clipping a negation or qualifier.
+                lower,upper=bounds or (0,len(context))
+                start=0
+                matched=False
+                for stop in re.finditer(r'(?<=[。！？])|(?<=[.!?])\s+|\n\s*\n|\Z',context):
+                    sentence=context[start:stop.start()]
+                    lo=start+len(sentence)-len(sentence.lstrip())
+                    hi=start+len(sentence.rstrip())
+                    if lower<=lo<hi<=upper and ' '.join(sentence.split())==snippet:
+                        matched=True
+                        break
+                    start=stop.end()
+                if not matched or (path.suffix.lower()!='.pdf' and bounds is None):
+                    row['result']='fail'
+                    row['reason']='decision context needs a complete source statement and a precise page or line locator'
+                row['method']='complete source statement at cited location'
         except Exception as ex: row['reason']=str(ex)
         checks.append(row)
     return checks

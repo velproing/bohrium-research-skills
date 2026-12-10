@@ -15,7 +15,16 @@ Earlier normalized `kind=bar` and `kind=diagram` specs remain accepted by the sa
 
 Record gene vs protein identity, aliases and named compartments from the actual source. Check direction against the verb, distinguish spatial movement from modification, place a membrane-associated item only in the documented band, and trace each cross-band connection to the source.
 
+## Verify relationships
+
+For each proposed edge, cite the full source sentence at its actual page or lines. The helper checks a small grammar of direct active and passive statements, including simple English regulation and English/Chinese movement between named compartments. Set source-derived aliases on nodes or zones when the labels differ. An explicit reversal or different relation blocks generation. Ambiguous observations, qualified claims and unsupported wording produce a partial diagram with an on-page review notice. Inspect `relation_review.json` and the original passage. If additional evidence resolves a relation, cite it and regenerate. If its support depends on a complex statement or a source figure, inspect it in context, make the editorial decision explicitly and record the source and basis alongside any native edit. Keep unresolved directions visible in the review ledger. The generic legacy and existing-SVG edit paths require their own manual content check.
+
+## Conditional statements
+
+A direct source sentence can include a short experimental condition. For example, “Under amber illumination, the tagged reporter moves from the outer to the inner compartment.” uses the same transport edge as the demo. Cite that entire sentence at its physical page or lines. The renderer copies “Under amber illumination” to a numbered caption linked to the arrow and records it on the source-map entry. It also recognizes simple time or setting phrases such as “during imaging” and “在观察条件下，…”. Predictions, uncertain observations and clipped clauses stay in the review queue. Check conditions spanning other sentences in the original material. An optional edge `condition` must exactly match the extracted wording.
+
 ## Editable input
+
 Call `python3 svg_edit.py --source input.svg --changes changes.json --out edited.svg --audit audit.json`. A changes file holds `{"operations":[{"id":"label-example","op":"text","old":"Observed","new":"Measured","evidence":"input.txt line 4"}]}`. Substitute the real ID, exact text and locator. Scalar attribute edits use op=attribute and a permitted attribute name. The audit checks the original hash, changed fields and semantic equality after reversible restoration. Then run `python3 run.py --case case.json --edited-svg edited.svg --audit audit.json --out output`. Link remaining unmodified elements to their sources from the original as required by the workorder.
 
 ## Dependencies and boundaries

@@ -4,6 +4,11 @@ description: Create or edit an evidence-linked editable graphical abstract from 
 ---
 
 ## Workflow
+
+Inspect comparison_checks.json and the final PDF together. A direct comparison must agree with the two named categories, the sourced values and the complete cited statement. Address withheld or contradictory text before declaring the abstract complete.
+
+For data-scaled marks, `magnitude.unit` is the source unit. The helper checks a CSV column header, an explicitly named CSV unit column, or a verified measurement declaration. Set `display_unit` only when the requested figure calls for conversion. Confirm both source and displayed quantities in `source_map.json` and in the rendered PDF.
+
 1. Open `/input/case.json`, `/input/task.md`, all referenced attachments, and `artifacts/figure-workorder.json` if present. Read actual source pages/tables and review original figures. Match the audience, size, DPI, language, requested edits and output_contract. Work in /app/work and save actual final files under /app/output.
 2. Identify originals, changes requested, locators, contradictions and missing material. Write case_id, input status and an incomplete result before interpretation; then update it incrementally. Do not use a demonstration as case input.
 3. Compose four evidence-backed panels in reading order and encode quantitative results directly from original CSV records with a signed length axis and explicit units. Use one main claim per role. State the experimental condition in the source-backed claim. All compared marks must share a measured field and unit. Verify marks in the graded preview; choose an appropriate alternate representation for incomparable scales or nonnumeric outcomes.
@@ -17,3 +22,5 @@ description: Create or edit an evidence-linked editable graphical abstract from 
 - Unavailable text extraction, missing pages, contradictory relationships or ambiguous units need an explicit exception and source location. A verified quote verifies the locator; review its scientific interpretation independently.
 - A missing renderer or unreadable projection leaves the case incomplete. Explicitly distinguish an actual render from checking that a file exists.
 - Allow up to 900 seconds and 64 model calls per case. Save early and use the remaining budget to inspect, fix and rerender.
+
+[本次提交的 GitHub 公开作品](https://github.com/velproing/bohrium-research-skills/tree/review-2026-12-10-r3/packs/graphical-abstract-7030fff2)

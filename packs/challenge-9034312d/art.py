@@ -147,7 +147,18 @@ def port(box, side, frac=.5):
     return {'left':(x,y+h*frac),'right':(x+w,y+h*frac),'top':(x+w*frac,y),'bottom':(x+w*frac,y+h)}[side]
 
 
-def route(boxes, start, end, start_side, end_side):
+def shared_length(a, b, c, d):
+    """Length shared by two collinear orthogonal segments, excluding point crossings."""
+    for axis in (0, 1):
+        other = 1 - axis
+        if a[axis] == b[axis] == c[axis] == d[axis]:
+            lo, hi = sorted((a[other], b[other]))
+            left, right = sorted((c[other], d[other]))
+            return max(0, min(hi, right) - max(lo, left))
+    return 0
+
+
+def route(boxes, start, end, start_side, end_side, occupied=()):
     """Route from explicit side anchors around padded rectangles. Search cost favors fewer turns."""
     delta={'left':(-1,0),'right':(1,0),'top':(0,-1),'bottom':(0,1)}
     margin=12
@@ -155,8 +166,16 @@ def route(boxes, start, end, start_side, end_side):
         dx,dy=delta[side]; return (anchor[0]+dx*margin,anchor[1]+dy*margin)
     a,b=lead(start,start_side),lead(end,end_side)
     barriers=[(x-margin,y-margin,x+w+margin,y+h+margin) for x,y,w,h in boxes]
-    xs=sorted({a[0],b[0],*(v for r in barriers for v in [r[0],r[2]])})
-    ys=sorted({a[1],b[1],*(v for r in barriers for v in [r[1],r[3]])})
+    xs={a[0],b[0],*(v for r in barriers for v in [r[0],r[2]])}
+    ys={a[1],b[1],*(v for r in barriers for v in [r[1],r[3]])}
+    # Additional lanes near the rectilinear grid let independent connections diverge.
+    if occupied:
+        xs.update(x+offset for x in tuple(xs) for offset in (-8,8))
+        ys.update(y+offset for y in tuple(ys) for offset in (-8,8))
+    xs,ys=sorted(xs),sorted(ys)
+    @lru_cache(maxsize=None)
+    def overlap(p,q):
+        return sum(shared_length(p,q,c,d) for c,d in occupied)
     def clear(p,q):
         l,r=sorted((p[0],q[0])); t,bt=sorted((p[1],q[1]))
         return not any((l==r and x<l<X and max(t,y)<min(bt,Y)) or
@@ -184,6 +203,8 @@ def route(boxes, start, end, start_side, end_side):
             if i<0 or j<0 or i>=len(xs) or j>=len(ys): continue
             q=(xs[i],ys[j]); key=(q,axis)
             value=cost+abs(q[0]-p[0])+abs(q[1]-p[1])+(16 if d and d!=axis else 0)
+            if occupied:
+                value+=8*overlap(p,q)
             if value<best.get(key,float('inf')) and clear(p,q):
                 best[key]=value; prev[key]=(p,d); ticket+=1; heapq.heappush(heap,(value,ticket,q,axis))
     raise ValueError('no unobstructed route between requested ports')
