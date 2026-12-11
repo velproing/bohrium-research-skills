@@ -1,0 +1,295 @@
+{
+  "kind": "biological_mechanism_pathway",
+  "title": "Illustrative receptor response and feedback",
+  "width_mm": 180,
+  "zones": [
+    {
+      "id": "outside",
+      "label": "Extracellular space",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 1,
+        "quote": "The illustrative compartments are Extracellular space, Plasma membrane, Cytoplasm and Nucleus."
+      }
+    },
+    {
+      "id": "membrane",
+      "label": "Plasma membrane",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 1,
+        "quote": "The illustrative compartments are Extracellular space, Plasma membrane, Cytoplasm and Nucleus."
+      }
+    },
+    {
+      "id": "cyto",
+      "label": "Cytoplasm",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 1,
+        "quote": "The illustrative compartments are Extracellular space, Plasma membrane, Cytoplasm and Nucleus."
+      }
+    },
+    {
+      "id": "nucleus",
+      "label": "Nucleus",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 1,
+        "quote": "The illustrative compartments are Extracellular space, Plasma membrane, Cytoplasm and Nucleus."
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "L",
+      "label": "Ligand L",
+      "zone": "outside",
+      "type": "unknown",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 2,
+        "quote": "Ligand L is extracellular; Receptor R is located in the plasma membrane."
+      }
+    },
+    {
+      "id": "R",
+      "label": "Receptor R",
+      "zone": "membrane",
+      "type": "unknown",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 2,
+        "quote": "Ligand L is extracellular; Receptor R is located in the plasma membrane."
+      }
+    },
+    {
+      "id": "A",
+      "label": "Kinase A",
+      "zone": "cyto",
+      "type": "protein",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 3,
+        "quote": "Kinase A, Adaptor D, Kinase B, Kinase C and Inhibitor I are cytoplasmic proteins."
+      }
+    },
+    {
+      "id": "D",
+      "label": "Adaptor D",
+      "zone": "cyto",
+      "type": "protein",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 3,
+        "quote": "Kinase A, Adaptor D, Kinase B, Kinase C and Inhibitor I are cytoplasmic proteins."
+      }
+    },
+    {
+      "id": "B",
+      "label": "Kinase B",
+      "zone": "cyto",
+      "type": "protein",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 3,
+        "quote": "Kinase A, Adaptor D, Kinase B, Kinase C and Inhibitor I are cytoplasmic proteins."
+      }
+    },
+    {
+      "id": "C",
+      "label": "Kinase C",
+      "zone": "cyto",
+      "type": "protein",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 3,
+        "quote": "Kinase A, Adaptor D, Kinase B, Kinase C and Inhibitor I are cytoplasmic proteins."
+      }
+    },
+    {
+      "id": "I",
+      "label": "Inhibitor I",
+      "zone": "cyto",
+      "type": "protein",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 3,
+        "quote": "Kinase A, Adaptor D, Kinase B, Kinase C and Inhibitor I are cytoplasmic proteins."
+      }
+    },
+    {
+      "id": "Tc",
+      "label": "Factor T",
+      "zone": "cyto",
+      "type": "protein",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 4,
+        "quote": "Factor T is a protein observed in the cytoplasm and nucleus; Response G is a nuclear gene."
+      }
+    },
+    {
+      "id": "Tn",
+      "label": "Factor T",
+      "zone": "nucleus",
+      "type": "protein",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 4,
+        "quote": "Factor T is a protein observed in the cytoplasm and nucleus; Response G is a nuclear gene."
+      }
+    },
+    {
+      "id": "G",
+      "label": "Response G",
+      "zone": "nucleus",
+      "type": "gene",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 4,
+        "quote": "Factor T is a protein observed in the cytoplasm and nucleus; Response G is a nuclear gene."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "LR",
+      "from": "L",
+      "to": "R",
+      "type": "bind",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 5,
+        "quote": "Ligand L binds to Receptor R."
+      }
+    },
+    {
+      "id": "RA",
+      "from": "R",
+      "to": "A",
+      "type": "activate",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 6,
+        "quote": "Receptor R activates Kinase A and recruits Adaptor D."
+      }
+    },
+    {
+      "id": "RD",
+      "from": "R",
+      "to": "D",
+      "type": "recruit",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 6,
+        "quote": "Receptor R activates Kinase A and recruits Adaptor D."
+      }
+    },
+    {
+      "id": "DB",
+      "from": "D",
+      "to": "B",
+      "type": "activate",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 7,
+        "quote": "Adaptor D activates Kinase B; Kinase A, which is located in Cytoplasm, phosphorylates Kinase B."
+      }
+    },
+    {
+      "id": "AB",
+      "from": "A",
+      "to": "B",
+      "type": "modify",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 7,
+        "quote": "Adaptor D activates Kinase B; Kinase A, which is located in Cytoplasm, phosphorylates Kinase B."
+      },
+      "label": "phosphorylates"
+    },
+    {
+      "id": "BT",
+      "from": "B",
+      "to": "Tc",
+      "type": "activate",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 8,
+        "quote": "Kinase B activates Factor T and Kinase C."
+      },
+      "layout_assumption": "Factor T reaction sites are unspecified; the shown compartments are schematic."
+    },
+    {
+      "id": "BC",
+      "from": "B",
+      "to": "C",
+      "type": "activate",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 8,
+        "quote": "Kinase B activates Factor T and Kinase C."
+      }
+    },
+    {
+      "id": "travel",
+      "from": "Tc",
+      "to": "Tn",
+      "type": "transport",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 9,
+        "quote": "Factor T moves from Cytoplasm to Nucleus."
+      }
+    },
+    {
+      "id": "TG",
+      "from": "Tn",
+      "to": "G",
+      "type": "activate",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 10,
+        "quote": "Factor T activates Response G."
+      },
+      "layout_assumption": "Factor T reaction sites are unspecified; the shown compartments are schematic."
+    },
+    {
+      "id": "GI",
+      "from": "G",
+      "to": "I",
+      "type": "activate",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 11,
+        "quote": "Response G activates Inhibitor I and Inhibitor I inhibits Receptor R."
+      }
+    },
+    {
+      "id": "IR",
+      "from": "I",
+      "to": "R",
+      "type": "inhibit",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 11,
+        "quote": "Response G activates Inhibitor I and Inhibitor I inhibits Receptor R."
+      },
+      "feedback": true
+    },
+    {
+      "id": "CT",
+      "from": "C",
+      "to": "Tc",
+      "type": "modify",
+      "evidence": {
+        "file": "materials_complex.txt",
+        "line": 12,
+        "quote": "Kinase C ubiquitinates Factor T."
+      },
+      "label": "ubiquitinates",
+      "layout_assumption": "Factor T reaction sites are unspecified; the shown compartments are schematic."
+    }
+  ]
+}

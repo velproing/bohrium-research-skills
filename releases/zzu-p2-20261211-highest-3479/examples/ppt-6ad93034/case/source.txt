@@ -1,0 +1,6 @@
+Synthetic sensor bench: the purpose is to compare three operating conditions.
+The method has three steps: set the condition, read response and delay, then compare the tabulated values.
+The source table reports one illustrative observation per condition. No uncertainty or repeated measurement is available.
+Response increases from Low through Medium to High, while delay decreases across the same conditions.
+The example does not support statistical significance, a causal mechanism or extrapolation beyond the shown conditions.
+A follow-up experiment would need repeated measurements before evaluating precision.

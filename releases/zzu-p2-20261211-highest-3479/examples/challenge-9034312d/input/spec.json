@@ -1,0 +1,418 @@
+{
+  "kind": "apparatus_and_technical_route",
+  "title": "Flow apparatus and experimental route",
+  "width_mm": 240,
+  "parts": [
+    {
+      "id": "reservoir",
+      "label": "Feed reservoir",
+      "col": 0,
+      "row": 0,
+      "ports": {
+        "feed": {
+          "side": "right",
+          "direction": "out",
+          "fraction": 0.5
+        },
+        "returning": {
+          "side": "top",
+          "direction": "in",
+          "fraction": 0.5
+        }
+      },
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 1,
+        "quote": "Feed reservoir is a component in the apparatus inventory. "
+      }
+    },
+    {
+      "id": "pump",
+      "label": "Metering pump",
+      "col": 1,
+      "row": 0,
+      "ports": {
+        "feed": {
+          "side": "left",
+          "direction": "in",
+          "fraction": 0.5
+        },
+        "outlet": {
+          "side": "right",
+          "direction": "out",
+          "fraction": 0.5
+        }
+      },
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 2,
+        "quote": "Metering pump is a component in the apparatus inventory. Flow is 30 mL/min."
+      },
+      "annotations": [
+        "30 mL/min"
+      ]
+    },
+    {
+      "id": "reactor",
+      "label": "Temperature-controlled continuous-flow reaction vessel",
+      "col": 2,
+      "row": 0,
+      "ports": {
+        "feed": {
+          "side": "left",
+          "direction": "in",
+          "fraction": 0.5
+        },
+        "outlet": {
+          "side": "bottom",
+          "direction": "out",
+          "fraction": 0.5
+        },
+        "sensor": {
+          "side": "right",
+          "direction": "out",
+          "fraction": 0.3
+        },
+        "heater": {
+          "side": "right",
+          "direction": "in",
+          "fraction": 0.7
+        }
+      },
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 3,
+        "quote": "Temperature-controlled continuous-flow reaction vessel is a component in the apparatus inventory. Set point is 37 deg C."
+      },
+      "annotations": [
+        "37 deg C"
+      ]
+    },
+    {
+      "id": "separator",
+      "label": "Product separator",
+      "col": 2,
+      "row": 1,
+      "ports": {
+        "feed": {
+          "side": "top",
+          "direction": "in",
+          "fraction": 0.5
+        },
+        "waste": {
+          "side": "left",
+          "direction": "out",
+          "fraction": 0.5
+        },
+        "returning": {
+          "side": "bottom",
+          "direction": "out",
+          "fraction": 0.5
+        }
+      },
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 4,
+        "quote": "Product separator is a component in the apparatus inventory. "
+      }
+    },
+    {
+      "id": "waste",
+      "label": "Waste collection",
+      "col": 1,
+      "row": 1,
+      "ports": {
+        "feed": {
+          "side": "right",
+          "direction": "in",
+          "fraction": 0.5
+        }
+      },
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 5,
+        "quote": "Waste collection is a component in the apparatus inventory. "
+      }
+    },
+    {
+      "id": "analyzer",
+      "label": "Online analyzer",
+      "col": 3,
+      "row": 0,
+      "ports": {
+        "feed": {
+          "side": "left",
+          "direction": "in",
+          "fraction": 0.3
+        },
+        "data": {
+          "side": "bottom",
+          "direction": "out",
+          "fraction": 0.5
+        }
+      },
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 6,
+        "quote": "Online analyzer is a component in the apparatus inventory. "
+      }
+    },
+    {
+      "id": "controller",
+      "label": "Thermal controller",
+      "col": 3,
+      "row": 1,
+      "ports": {
+        "data": {
+          "side": "top",
+          "direction": "in",
+          "fraction": 0.5
+        },
+        "power": {
+          "side": "left",
+          "direction": "out",
+          "fraction": 0.5
+        }
+      },
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 7,
+        "quote": "Thermal controller is a component in the apparatus inventory. Output is 24 V."
+      },
+      "annotations": [
+        "24 V"
+      ]
+    }
+  ],
+  "pipes": [
+    {
+      "id": "feed",
+      "from": "reservoir.feed",
+      "to": "pump.feed",
+      "kind": "material",
+      "medium": "Feed",
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 8,
+        "quote": "The feed reservoir outlet supplies the metering pump inlet."
+      }
+    },
+    {
+      "id": "dose",
+      "from": "pump.outlet",
+      "to": "reactor.feed",
+      "kind": "material",
+      "medium": "Feed",
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 9,
+        "quote": "The pump outlet feeds the reaction vessel inlet."
+      }
+    },
+    {
+      "id": "product",
+      "from": "reactor.outlet",
+      "to": "separator.feed",
+      "kind": "material",
+      "medium": "Product",
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 10,
+        "quote": "The reaction vessel outlet discharges to the separator."
+      }
+    },
+    {
+      "id": "waste",
+      "from": "separator.waste",
+      "to": "waste.feed",
+      "kind": "material",
+      "medium": "Waste",
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 11,
+        "quote": "The separator waste outlet drains into waste collection."
+      }
+    },
+    {
+      "id": "recycle",
+      "from": "separator.returning",
+      "to": "reservoir.returning",
+      "kind": "material",
+      "medium": "Recycle",
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 12,
+        "quote": "The separator return outlet feeds back to the reservoir return inlet."
+      }
+    },
+    {
+      "id": "measure",
+      "from": "reactor.sensor",
+      "to": "analyzer.feed",
+      "kind": "information",
+      "medium": "Measurement",
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 13,
+        "quote": "The reaction vessel sensor transmits its measurement to the online analyzer."
+      }
+    },
+    {
+      "id": "control",
+      "from": "analyzer.data",
+      "to": "controller.data",
+      "kind": "information",
+      "medium": "Control",
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 14,
+        "quote": "The analyzer data output feeds the thermal controller."
+      }
+    },
+    {
+      "id": "heat",
+      "from": "controller.power",
+      "to": "reactor.heater",
+      "kind": "energy",
+      "medium": "Heating",
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 15,
+        "quote": "The thermal controller sends electrical energy to the reaction vessel heater."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "no": 10,
+      "stage": "Prepare",
+      "method": "Mix the feed",
+      "output": "Prepared feed",
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 16,
+        "quote": "Prepare: Mix the feed; output: Prepared feed."
+      }
+    },
+    {
+      "no": 20,
+      "stage": "Calibrate",
+      "method": "Calibrate the online analyzer",
+      "output": "Calibration record",
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 17,
+        "quote": "Calibrate: Calibrate the online analyzer; output: Calibration record."
+      }
+    },
+    {
+      "no": 30,
+      "stage": "Stabilize",
+      "method": "Set vessel temperature",
+      "output": "Stable thermal state",
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 18,
+        "quote": "Stabilize: Set vessel temperature; output: Stable thermal state."
+      }
+    },
+    {
+      "no": 40,
+      "stage": "Assay",
+      "method": "Acquire the measurement",
+      "output": "Measurement series",
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 19,
+        "quote": "Assay: Acquire the measurement; output: Measurement series."
+      },
+      "join": "all",
+      "join_condition": "successful Calibrate and Stabilize",
+      "join_evidence": {
+        "file": "protocol.txt",
+        "line": 23,
+        "quote": "Assay is enabled by successful Calibrate and Stabilize."
+      }
+    },
+    {
+      "no": 50,
+      "stage": "Archive",
+      "method": "Save the run record",
+      "output": "Archived record",
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 20,
+        "quote": "Archive: Save the run record; output: Archived record."
+      }
+    }
+  ],
+  "stage_links": [
+    {
+      "id": "prepare_calibrate",
+      "from": 10,
+      "to": 20,
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 21,
+        "quote": "Calibrate follows completion of Prepare."
+      }
+    },
+    {
+      "id": "prepare_stabilize",
+      "from": 10,
+      "to": 30,
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 22,
+        "quote": "Stabilize follows completion of Prepare."
+      }
+    },
+    {
+      "id": "calibrate_assay",
+      "from": 20,
+      "to": 40,
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 23,
+        "quote": "Assay is enabled by successful Calibrate and Stabilize."
+      }
+    },
+    {
+      "id": "stabilize_assay",
+      "from": 30,
+      "to": 40,
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 24,
+        "quote": "Assay is enabled by successful Calibrate and Stabilize."
+      }
+    },
+    {
+      "id": "assay_archive",
+      "from": 40,
+      "to": 50,
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 25,
+        "quote": "After Assay, Archive the record if the acceptance check passes."
+      },
+      "condition": "if the acceptance check passes"
+    },
+    {
+      "id": "repeat",
+      "from": 40,
+      "to": 20,
+      "evidence": {
+        "file": "protocol.txt",
+        "line": 26,
+        "quote": "Return from Assay to Calibrate if the acceptance check fails."
+      },
+      "kind": "return",
+      "condition": "if the acceptance check fails"
+    }
+  ],
+  "layout": {
+    "mode": "manual",
+    "legend": "compact"
+  }
+}

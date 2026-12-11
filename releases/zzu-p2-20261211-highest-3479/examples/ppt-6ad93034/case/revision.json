@@ -1,0 +1,172 @@
+{
+  "base_sha256": "12d8f4a0543ef599feb4f9d71823b5730526f8e2efa67d82e5b8700f44a47322",
+  "pages": [
+    {
+      "page": 1,
+      "role": "cover",
+      "claim": "Synthetic sensor bench: the purpose is to compare three operating conditions.",
+      "seconds": 30,
+      "evidence": [
+        {
+          "file": "source.txt",
+          "locator": "line 1",
+          "quote": "Synthetic sensor bench: the purpose is to compare three operating conditions."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "role": "method",
+      "claim": "The method has three steps: set the condition, read response and delay, then compare the tabulated values.",
+      "seconds": 50,
+      "evidence": [
+        {
+          "file": "source.txt",
+          "locator": "line 2",
+          "quote": "The method has three steps: set the condition, read response and delay, then compare the tabulated values."
+        },
+        {
+          "file": "source.txt",
+          "locator": "line 3",
+          "quote": "The source table reports one illustrative observation per condition. No uncertainty or repeated measurement is available."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "role": "response result",
+      "claim": "Response increases from Low through Medium to High, while delay decreases across the same conditions.",
+      "seconds": 60,
+      "evidence": [
+        {
+          "file": "source.txt",
+          "locator": "line 3",
+          "quote": "The source table reports one illustrative observation per condition. No uncertainty or repeated measurement is available."
+        },
+        {
+          "file": "source.txt",
+          "locator": "line 4",
+          "quote": "Response increases from Low through Medium to High, while delay decreases across the same conditions."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "role": "paired outcomes",
+      "claim": "Response increases from Low through Medium to High, while delay decreases across the same conditions.",
+      "seconds": 70,
+      "evidence": [
+        {
+          "file": "source.txt",
+          "locator": "line 3",
+          "quote": "The source table reports one illustrative observation per condition. No uncertainty or repeated measurement is available."
+        },
+        {
+          "file": "source.txt",
+          "locator": "line 4",
+          "quote": "Response increases from Low through Medium to High, while delay decreases across the same conditions."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "role": "limitations",
+      "claim": "The example does not support statistical significance, a causal mechanism or extrapolation beyond the shown conditions.",
+      "seconds": 50,
+      "evidence": [
+        {
+          "file": "source.txt",
+          "locator": "line 3",
+          "quote": "The source table reports one illustrative observation per condition. No uncertainty or repeated measurement is available."
+        },
+        {
+          "file": "source.txt",
+          "locator": "line 5",
+          "quote": "The example does not support statistical significance, a causal mechanism or extrapolation beyond the shown conditions."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "role": "conclusion",
+      "claim": "A follow-up experiment would need repeated measurements before evaluating precision.",
+      "seconds": 40,
+      "evidence": [
+        {
+          "file": "source.txt",
+          "locator": "line 4",
+          "quote": "Response increases from Low through Medium to High, while delay decreases across the same conditions."
+        },
+        {
+          "file": "source.txt",
+          "locator": "line 6",
+          "quote": "A follow-up experiment would need repeated measurements before evaluating precision."
+        }
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "page": 3,
+      "target": "chart_data",
+      "shape_id": 4,
+      "expected": {
+        "categories": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "series": [
+          "Response (mV)"
+        ],
+        "values": [
+          [
+            8.4,
+            12.6,
+            16.8
+          ]
+        ]
+      },
+      "reason": "Apply the corrected source readings in the original categories and units.",
+      "data": {
+        "file": "observations.csv",
+        "category": "Condition",
+        "columns": [
+          "Response (mV)"
+        ]
+      }
+    },
+    {
+      "page": 4,
+      "target": "table_cell",
+      "shape_id": 6,
+      "row": 3,
+      "column": 2,
+      "old": "12.60",
+      "new": "13.20",
+      "expected_cell": "12.60",
+      "reason": "Match the corrected source reading.",
+      "evidence": {
+        "file": "observations.csv",
+        "locator": "line 3",
+        "quote": "Medium,13.20,5.50"
+      }
+    },
+    {
+      "page": 4,
+      "target": "table_cell",
+      "shape_id": 6,
+      "row": 4,
+      "column": 2,
+      "old": "16.80",
+      "new": "17.40",
+      "expected_cell": "16.80",
+      "reason": "Match the corrected source reading.",
+      "evidence": {
+        "file": "observations.csv",
+        "locator": "line 4",
+        "quote": "High,17.40,4.75"
+      }
+    }
+  ]
+}

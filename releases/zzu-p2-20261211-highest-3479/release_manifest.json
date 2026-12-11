@@ -1,0 +1,361 @@
+{
+  "tag": "zzu-p2-20261211-highest-3479",
+  "source_delivery_sha256": "aff6858ee463da3ee317f2974c7d1c4e0f966e241edd92b09514b40102bd779f",
+  "files": {
+    "releases/zzu-p2-20261211-highest-3479/README.md": "30ce75fa43c22b2580c534776dbbc83ae3ce37fd1ca38351258a0f9b47b7deeb",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-83d4f050/art.py": "3af88873af941ab2379b3d7d18315dca904acca2f4dea3355043525a613c8f8a",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-83d4f050/clause_evidence.py": "698e901d8aa0506e54b16b6ee684ce4111b52809000f412ac1fee579c620c4f0",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-83d4f050/demo.py": "de416e23caadfa19814243b219c4a3c69fd3deb267515079284aded191ec076d",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-83d4f050/domain.py": "56c54d3bcc2e8f838a146e9f68d77f019dc812e464e8062fd780dab2c5f4bf30",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-83d4f050/EXAMPLE.md": "d3b55592c6358cb929625ea11b575ac79d498b5a62f6942a630c31ead2f19e7b",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-83d4f050/finalize.py": "ad9edc2898f6aa0d36117f7ec3e2dd8f003d0b6e9cbe5c734fe6de0d4ec3f342",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-83d4f050/GITHUB_URL.txt": "b8af16d84b23483599030f686f15b7dc8fa6348e049d356d105cccbfdef78526",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-83d4f050/legacy.py": "ed77c713955fc2479608a90f99acbf173f7768b62e6c18389369f768c20aea21",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-83d4f050/pathway_geometry.py": "6c5543e20f50a7a11c46cdf2124ffd0a0b93669b31b59749f5f9273dac884ce4",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-83d4f050/PUBLICATION.md": "b995044c33b660d9ea4366df7336a17da776587b62d0c339bb6c376119f6b46a",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-83d4f050/relation_evidence.py": "64f3129eaacaeb3483e63ca719d314c0a0d73dd941ed98981bee5108f98c1f13",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-83d4f050/run.py": "e76bc47cac8bddf000340407ede30b5c6c07a49ad666f94005168568484b2075",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-83d4f050/RUNTIME.md": "d9e01ab2937531e695beb6955ddeb6f73e08114fe73ca5ce7649a162bd747a0c",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-83d4f050/runtime_contract.py": "008d5d951e773b99c4153e620aa179291f94c351bf33a223ebf4fb7384d59ac2",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-83d4f050/SKILL.md": "99cf85a7aab19e1e4b65314258343f0b8207e679cd2306f99b3c48b2cbf6fd79",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-83d4f050/svg_edit.py": "090bd140185dc9a67d216575916c2eebd120b00f7ba2bf81c1852a1a75a7b523",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/art.py": "dac6433e7772f3b21d8c13498015e689401bc89643aa31f2d7a1889705533da4",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/demo.py": "789fc01c504f0728a45d605764898d99af4ca955bac06edb1f35841a6fc1e36d",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/domain.py": "fab37e5763f3b711943fb067dd9bb4ed25655c68acdbdbe61faeca498085e900",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/EXAMPLE.md": "83d2d98e4bb9d3372b996aafdef324d631ad30625f86e6144cd2df791d4ae1e7",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/finalize.py": "aad3ce246074a951a41dc8a8a921736ccff8d95f83523b2b17017c99e84f24ed",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/GITHUB_URL.txt": "5444840e385e91e5825246dd67bcc137815ed427c10470c3618972976d14a8c7",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/legacy.py": "8620508416a62f3063a9b61bc4c1e376a7a91a76e92af3d6749215ae3153e1b7",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/marker_export.py": "e739eba3124840fa8259ff8ebe2941c241039a31e8101362e59ac8b56a45a39c",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/precedence.py": "15a896349744831c1da19d5ac2aef4506be4899020b4ebb1c0ec40dadddb4e20",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/print_check.py": "30d2e5b3ee6fe8a3ec04fa10c24dc09dcdb405bf2eca44b24ef1dbfdfb1058a2",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/PUBLICATION.md": "da8a5870dfc818c8ae06050bb1e2a8a7b194b7c9d0e908e8a26255dd48f08377",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/run.py": "1c065e73cc12b45f064e54216278443fd765155d7111806019483a26cb57c324",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/RUNTIME.md": "786f90a97f3ccf013ab6b13d4cd3879b82126136c09f77d8ecee9064d3b63de1",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/runtime_contract.py": "008d5d951e773b99c4153e620aa179291f94c351bf33a223ebf4fb7384d59ac2",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/SKILL.md": "9e8f3bfd9ee5284d4c5c86301c4e271a5cddf9aa474f5c07e7e36555079d26da",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/stages.py": "20d586a0b46726e810a1bc1739ba33c094770e32beea37e98489ce99a5c89ed9",
+    "releases/zzu-p2-20261211-highest-3479/packs/challenge-9034312d/svg_edit.py": "81d6adb71fb2835f2e9138b04c6a0cdf843f5f401431aa620a7d82b75d43805b",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-6ad93034/cell_evidence.py": "2b84a5a8d27c5a1b1beafe187f9a73fdf4078c3d88c29a00cd880da9975e9a33",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-6ad93034/CHART_EDIT.md": "1d53a6861504cf19bac86151ba7131ae02f97f991ce0d2bb7c49132fed7542aa",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-6ad93034/chart_revision.py": "a87f33ac0cc9147aeab6d13c4bcdc4aee27191a9c48b542f8d9a1e806e09e24c",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-6ad93034/example.py": "4147d3cf1e9ad5cd0864702d88671177435e719ee0c1f6f8427ad816c2ebf945",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-6ad93034/exhibits.py": "40ce844a128d531600b99c212ff68bceba2e735bd4acd8bcfad3a82a9ef9366f",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-6ad93034/GENERATION.md": "69c1f828b558f27463f9e7eede760cb355e637060391f6289525e124aa475f07",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-6ad93034/GITHUB_URL.txt": "26b9a69ccded06dbe0b91bd37aa7bbf038bcbad9872950a3e71f77137d09096d",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-6ad93034/native_data.py": "0b7aa5e2f2d3f560a1a1519f42d2bc39ab8d260e3e21c308046c850303436f35",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-6ad93034/PUBLICATION.md": "a5d6692bef24f06d6d2896471db62ab8600b5e9d970f96eafdaba915d4fc0c6c",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-6ad93034/quality.py": "f34f8746304a4c0f573d21620db8e25a0e6702d7b44a00376678cbe65f7cec16",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-6ad93034/README.md": "8ec6da5ccaf1c60d51577c41a8ad86e2817f44f5d3899f80833f106c2ed1cd9c",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-6ad93034/revision.py": "fe6f8b939b7eff492a879544033b3cbde6a4aba138f88e7ac507b54befb72ba8",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-6ad93034/run.py": "36337011aed799bbd355350f25141fc1b41898e53d9f892ba69558a11a38f96a",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-6ad93034/SKILL.md": "3e421f2ee9f47fe8969f74ea174bb317e2ef7f2aa818b3a0e149a88232fa16ec",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-6ad93034/SUBMISSION.md": "1318f88ba169279fa79f43a90c9b9d7b91e6ea77e01aca3e52732ccedcb33de3",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/deck_io.py": "9aba82948a37029c6ed24009139528be6f03ae49cda60e545885be55bd6afb9c",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/demo.py": "484d5e943d970bc1f3f8ee8df43b0381b83aafa9a909a6919d6a3cec5bdaae66",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/EXAMPLE.md": "cf8f7b915e1a08536e1e2934a10a3be9a8f37c5378666849a10903b43b4bab80",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/finalize.py": "dd101960a6d94c83d264c32d35639f9540524014c0e1cdd144a12974f66e224e",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/GITHUB_URL.txt": "4ee002ce4e1db1217c151faea4e942e8276042fdd1db3852cf5752336dd2dd9c",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/native_chart.py": "6c3ec4cef2116e2c49de669b1cdf142c2897989c45719bc3b330a5ae8185f5aa",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/native_shapes.py": "235030f53807a890031ef5b4347a425e470d7e4f8570068aedf2228b550de477",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/paper_layout.py": "e220520f0b4ac6944d69a57d58d71d439cd2ea80c045c31de9abd1ddaea84fd1",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/PUBLICATION.md": "347114cc9adc20ba81fc14540f6166300c84b5c59de5a1c65dfec983cb29890d",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/regions.py": "5f124b793293b41b220586141aa8c5f33add0d26a8e9f87eed1391c8173d6ec9",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/REVIEW.md": "9c951cdb74cd3b867ebfb827fb50ad5521d2887c0884292b0b107f03f8a75638",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/run.py": "06554895ef651ea27fb3c2f94959049ca0bf8f9baac7d97f52bc9f41482feabb",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/RUNTIME.md": "b47e8bfc1c865ba65e7d464398c0b7dcf8ad9b3d2a73c45b2568e3c356c55658",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/runtime_contract.py": "008d5d951e773b99c4153e620aa179291f94c351bf33a223ebf4fb7384d59ac2",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/scientific_text.py": "c68b5ce8994e718de16c6ce19528baf04f15d4c03b7ad55305a8b88d036db783",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/SKILL.md": "1f2001d978e0b512c3e25f228fa51c860c101ecbbda955949cb2116e0e8e0f20",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/SUBMISSION.md": "d140e0a374f5b6710be83a095bf27b8df05dfbc7cf1fb27fd8c8e8514f390f13",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/summary_text.py": "d76d3c060864abe7e989e90026926ee83ba3ffb4e19b4f6b7fb6c0567374871d",
+    "releases/zzu-p2-20261211-highest-3479/packs/ppt-710fbc72/text_fit.py": "68c6f5f9cfb04efdc4a3d087c2eb495e61236f0e9c7000d14db3d4b87712ca44",
+    "releases/zzu-p2-20261211-highest-3479/examples/challenge-83d4f050/complex_final_reviewed/figure.pdf": "2e3d3ea7ffba4aef8277504e9a17ac18b81e7acd8f99499df931f8545f1c2130",
+    "releases/zzu-p2-20261211-highest-3479/examples/challenge-83d4f050/complex_final_reviewed/figure.png": "4d47577c22114a6dae6c9db8a2890621e918acb3f7ebb396e2d1a3cc635222e6",
+    "releases/zzu-p2-20261211-highest-3479/examples/challenge-83d4f050/complex_final_reviewed/figure.svg": "3a5e4808b8105735f653e4a4d209896d600d0e6ca1e70ea182bf341da8f4e83b",
+    "releases/zzu-p2-20261211-highest-3479/examples/challenge-83d4f050/input/materials_complex.txt": "246b9325151c5d30bb00fea30647d9c8a91b28880bcc5e52f90591177d6f1619",
+    "releases/zzu-p2-20261211-highest-3479/examples/challenge-83d4f050/input/spec_complex.json": "f984ffe2a3c1e313f39127e1b68074b42b7dc83ee8dabe6e0988758a7477fe9a",
+    "releases/zzu-p2-20261211-highest-3479/examples/challenge-83d4f050/README.md": "6fa505593d94061412d2507f6ab1d67ca1a35ceb9d38da6291232129f5315ac7",
+    "releases/zzu-p2-20261211-highest-3479/examples/challenge-9034312d/complete/figure.pdf": "c57616c7de07d03326a0e84fc57ad2e624cbcfd091ba1c408ea218933cdee170",
+    "releases/zzu-p2-20261211-highest-3479/examples/challenge-9034312d/complete/figure.png": "6f63fda178c0be6cfe5af6b36f5f799d4966241903f62e545a167097f0a5f3de",
+    "releases/zzu-p2-20261211-highest-3479/examples/challenge-9034312d/complete/figure.svg": "86643ea8843f5c56d7c2be447b9664b842939e30c92d7a67ef830784371eabce",
+    "releases/zzu-p2-20261211-highest-3479/examples/challenge-9034312d/input/case.json": "1c11d2b648f7908fcefa6d59bfb63c57c3a5e41c0bf59b74e2b98bf6c204f874",
+    "releases/zzu-p2-20261211-highest-3479/examples/challenge-9034312d/input/protocol.txt": "09d30d93d3ba8dbca6f70a2c77850238dad34dda0dfdb321671c533a6a73e036",
+    "releases/zzu-p2-20261211-highest-3479/examples/challenge-9034312d/input/spec.json": "47d3c39c7d1e94bc3b60c622992b55d658eb42104a1b2d46be24fe36e5049a7b",
+    "releases/zzu-p2-20261211-highest-3479/examples/challenge-9034312d/input/task.md": "19e8d6fc9fcdef99c6d88a25f40646efd95b81285f05a55520dcdab0220e5056",
+    "releases/zzu-p2-20261211-highest-3479/examples/challenge-9034312d/README.md": "1c9e2ff51a62b4c9052f1367bad84e54a2630820388b8a7eefac8e3e602ffc1d",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-6ad93034/case/measurements.tsv": "0b34ae3cff7f1fc0d3dd4441c97dd4cce447470d267da2cd4b38e7a603f77c50",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-6ad93034/case/observations.csv": "dcc8d53addb16c01669ee4158e24acd77029259830b5adc29329c5c2daa19240",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-6ad93034/case/pages.json": "f77f4888b0d8153eafcb8718f1f00f96fe4f6137a5b5a3b33300a6550b5b5559",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-6ad93034/case/revision.json": "c0189060393b07e544514b9debe05bfc0f3280de4022e0fbdc3c1dfd2f3d14d3",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-6ad93034/case/source.txt": "bd2c248eb7485a4ef48ad04749521df6369b702b830394ea2686307035b1141e",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-6ad93034/generation_candidate/presentation.pdf": "9d6839cd321addbb80387b403d4419d4c59f23e1c113925b74b594889cd3bb9b",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-6ad93034/generation_candidate/presentation.pptx": "e69b31e82bfec9de09ad026d28db9d1579e126cb436920e8c97313473091945c",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-6ad93034/README.md": "661e5000a66d072870890c68bda3d5a69307280d887f894d70c178c85cbafd9a",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-6ad93034/revision_candidate/presentation.pdf": "d48e77485ca08878ec5b0e286130f1de42a3aeda63234bf0d8dc1c370ad76f8e",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-6ad93034/revision_candidate/presentation.pptx": "d4bb029a017c449d0c4d763e0ded88f3876d7d79133795a83e8af28c6cc2ed5b",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-710fbc72/candidate/presentation.pdf": "15e8ef8d386848ad3dd97ba9d3cefd2c9bc618a5178ea228c2f0f2ca174e9551",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-710fbc72/candidate/presentation.pptx": "173ffac608d5ff0cfb42295d03c73256ce17c181ffe893196d0f0fad1f5be0d1",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-710fbc72/highest_distinct_final/plan.json": "202f3223653a0475ddf04c7eb5062ead177067c0cec04e4eead64afbc99165e9",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-710fbc72/highest_distinct_final/source.pptx": "1266b014d05cf1b0b12ff30f9d84d41d207cd630b2db9f3272a7ce731160fef7",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-710fbc72/highest_distinct_final/task.txt": "9c0461db103c2de098690b6d5e647edd881d547b339bc17affe26ccd589e0d81",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-710fbc72/highest_distinct_final/template.pptx": "1ea392ef7db4e29f2c2bd06ff0498004f143683e620627e05f1426cd3a6c8600",
+    "releases/zzu-p2-20261211-highest-3479/examples/ppt-710fbc72/README.md": "8893893411c3a520cec872c9c6964bb1225c3913bd6b8d2a218f20dbb6a693e9"
+  },
+  "publication_only_changes": [
+    {
+      "question": 3,
+      "file": "art.py",
+      "kind": "LF normalization only",
+      "before_sha256": "b993937138f8552e3e329d6c0ac72418524b2e9fb48885fd93daf35aa29c1069",
+      "after_sha256": "3af88873af941ab2379b3d7d18315dca904acca2f4dea3355043525a613c8f8a"
+    },
+    {
+      "question": 3,
+      "file": "domain.py",
+      "kind": "LF normalization only",
+      "before_sha256": "b726bac837f7303b566ef62893b739e0eca58ecb8dc9555cad4bb55e7e07b18e",
+      "after_sha256": "56c54d3bcc2e8f838a146e9f68d77f019dc812e464e8062fd780dab2c5f4bf30"
+    },
+    {
+      "question": 3,
+      "file": "EXAMPLE.md",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "ab7f535a43f6f180db1a2dc93aaf3a2cdbbe9dbede12e4f6bfb805fb66706ac6",
+      "after_sha256": "d3b55592c6358cb929625ea11b575ac79d498b5a62f6942a630c31ead2f19e7b"
+    },
+    {
+      "question": 3,
+      "file": "GITHUB_URL.txt",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "2305795da95b05dd46e295e636c71f0478356b7ca691d6dc5a7ed003e84c5baa",
+      "after_sha256": "b8af16d84b23483599030f686f15b7dc8fa6348e049d356d105cccbfdef78526"
+    },
+    {
+      "question": 3,
+      "file": "PUBLICATION.md",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "88e8043a58aac4d15373c95186402430b12c8ed5c04ca69635e124b8a1a36944",
+      "after_sha256": "b995044c33b660d9ea4366df7336a17da776587b62d0c339bb6c376119f6b46a"
+    },
+    {
+      "question": 3,
+      "file": "relation_evidence.py",
+      "kind": "LF normalization only",
+      "before_sha256": "c0868f3027b2bd09216feb564b5ccbd8d92d5efe1b6ddf5ce11f285693ecffb2",
+      "after_sha256": "64f3129eaacaeb3483e63ca719d314c0a0d73dd941ed98981bee5108f98c1f13"
+    },
+    {
+      "question": 3,
+      "file": "run.py",
+      "kind": "LF normalization only",
+      "before_sha256": "036f9bcd6c1bbf4f9f79accfa0daf5ec1b370918303235f2e5406d7115ef8eef",
+      "after_sha256": "e76bc47cac8bddf000340407ede30b5c6c07a49ad666f94005168568484b2075"
+    },
+    {
+      "question": 3,
+      "file": "RUNTIME.md",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "2147414cabbdf5e3e21e9099c46e16d2130838a1f993a83cefc43712dbb50985",
+      "after_sha256": "d9e01ab2937531e695beb6955ddeb6f73e08114fe73ca5ce7649a162bd747a0c"
+    },
+    {
+      "question": 3,
+      "file": "SKILL.md",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "6b02393f1664775f438f0871f0cca6d1bd6f7f8a4a3317badb1037c960727df8",
+      "after_sha256": "99cf85a7aab19e1e4b65314258343f0b8207e679cd2306f99b3c48b2cbf6fd79"
+    },
+    {
+      "question": 4,
+      "file": "art.py",
+      "kind": "LF normalization only",
+      "before_sha256": "24669c4beef831322e9781d8d74c791fb6ef4545f33065dfa0d9f7b02cdc1be6",
+      "after_sha256": "dac6433e7772f3b21d8c13498015e689401bc89643aa31f2d7a1889705533da4"
+    },
+    {
+      "question": 4,
+      "file": "domain.py",
+      "kind": "LF normalization only",
+      "before_sha256": "1fdde6617239e893f6b21e5b4ab3a39d343b584c4148b386d295d6d3526c0cae",
+      "after_sha256": "fab37e5763f3b711943fb067dd9bb4ed25655c68acdbdbe61faeca498085e900"
+    },
+    {
+      "question": 4,
+      "file": "EXAMPLE.md",
+      "kind": "LF normalization only",
+      "before_sha256": "3f0a23a1de2fd51d56b5c9c541e77e0c14d7d2dacaa0f1540635e7f09fa27e31",
+      "after_sha256": "83d2d98e4bb9d3372b996aafdef324d631ad30625f86e6144cd2df791d4ae1e7"
+    },
+    {
+      "question": 4,
+      "file": "GITHUB_URL.txt",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "ad7817ce66d47c8a42695c1596489deb320bc778c14b12aa19d2ac5ba585b4c1",
+      "after_sha256": "5444840e385e91e5825246dd67bcc137815ed427c10470c3618972976d14a8c7"
+    },
+    {
+      "question": 4,
+      "file": "precedence.py",
+      "kind": "LF normalization only",
+      "before_sha256": "9611b786a11e3efa2e5f17d2def570a4636eb38b20b5f27e41290d74372e1606",
+      "after_sha256": "15a896349744831c1da19d5ac2aef4506be4899020b4ebb1c0ec40dadddb4e20"
+    },
+    {
+      "question": 4,
+      "file": "print_check.py",
+      "kind": "LF normalization only",
+      "before_sha256": "0ad351895a92330f71bb1a1917eb216584bf775eaff4b145af84cf0d405593f2",
+      "after_sha256": "30d2e5b3ee6fe8a3ec04fa10c24dc09dcdb405bf2eca44b24ef1dbfdfb1058a2"
+    },
+    {
+      "question": 4,
+      "file": "PUBLICATION.md",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "62f00b9e6747fbed34857f729f1feb03261d95a87096d159f1e6d9b97235985c",
+      "after_sha256": "da8a5870dfc818c8ae06050bb1e2a8a7b194b7c9d0e908e8a26255dd48f08377"
+    },
+    {
+      "question": 4,
+      "file": "RUNTIME.md",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "0a8a9b1532e3695ce14688bb7a5e68530128668603e93c2294cab20a333177c8",
+      "after_sha256": "786f90a97f3ccf013ab6b13d4cd3879b82126136c09f77d8ecee9064d3b63de1"
+    },
+    {
+      "question": 4,
+      "file": "SKILL.md",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "13282a9bfc6ed453ac2b8fe78a0b737069574fb47e82460f468fd39379630d5f",
+      "after_sha256": "0060bc8eeaa7cdfa81a167167e2613be449d98fb10c267708f210651f7ed7975"
+    },
+    {
+      "question": 4,
+      "file": "stages.py",
+      "kind": "LF normalization only",
+      "before_sha256": "a8849f8fa0291ee64793d493e390378ff18d312ab710c678a9a19b194032b87a",
+      "after_sha256": "20d586a0b46726e810a1bc1739ba33c094770e32beea37e98489ce99a5c89ed9"
+    },
+    {
+      "question": 7,
+      "file": "CHART_EDIT.md",
+      "kind": "LF normalization only",
+      "before_sha256": "32415cc9c5fe4908ac27c4633b9578353131fb0bd1e5a3851b8a99342bc5bee5",
+      "after_sha256": "1d53a6861504cf19bac86151ba7131ae02f97f991ce0d2bb7c49132fed7542aa"
+    },
+    {
+      "question": 7,
+      "file": "chart_revision.py",
+      "kind": "LF normalization only",
+      "before_sha256": "e5a0cd9200b9e255513a3b8fdb6122b95ab30fab34f06bbe99c42c4f158368ba",
+      "after_sha256": "a87f33ac0cc9147aeab6d13c4bcdc4aee27191a9c48b542f8d9a1e806e09e24c"
+    },
+    {
+      "question": 7,
+      "file": "GENERATION.md",
+      "kind": "LF normalization only",
+      "before_sha256": "fe96cd06db8eb7a59f5bf8669d9cfa8f1cdbc78565086320ab3cd8dbcd6f61b1",
+      "after_sha256": "69c1f828b558f27463f9e7eede760cb355e637060391f6289525e124aa475f07"
+    },
+    {
+      "question": 7,
+      "file": "GITHUB_URL.txt",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "dea2dc7dd1902e1fd3c91989b19cc90f2d17fe916c15a7cd6cec1103f9a94e3b",
+      "after_sha256": "26b9a69ccded06dbe0b91bd37aa7bbf038bcbad9872950a3e71f77137d09096d"
+    },
+    {
+      "question": 7,
+      "file": "native_data.py",
+      "kind": "LF normalization only",
+      "before_sha256": "cd44b06d0431de4c6fe0f6f0343c4430e644eec70147fba37fb5d6a473967e52",
+      "after_sha256": "0b7aa5e2f2d3f560a1a1519f42d2bc39ab8d260e3e21c308046c850303436f35"
+    },
+    {
+      "question": 7,
+      "file": "PUBLICATION.md",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "c6d9ed919ddc44c0bd62a3d2c7887c036399899058ecf93ffeac5b5a5ae6c447",
+      "after_sha256": "a5d6692bef24f06d6d2896471db62ab8600b5e9d970f96eafdaba915d4fc0c6c"
+    },
+    {
+      "question": 7,
+      "file": "README.md",
+      "kind": "LF normalization only",
+      "before_sha256": "8ca7fce0ceec7f3a8bc1b815fe5761d1d238ddaca61dde94721fa1664039da7d",
+      "after_sha256": "05cadfb21b63d18be461f76dc0b590a3555e28213ec6091cf34c5f5c274ea5ce"
+    },
+    {
+      "question": 7,
+      "file": "run.py",
+      "kind": "LF normalization only",
+      "before_sha256": "d2d0f208d68d510596c155b8a63da62e953780323fee115028f14d644957886a",
+      "after_sha256": "36337011aed799bbd355350f25141fc1b41898e53d9f892ba69558a11a38f96a"
+    },
+    {
+      "question": 7,
+      "file": "SKILL.md",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "3e9c3ff83e5b87affd28920e0d397c00c7fa497548e68bb46a52f9c1ab002f34",
+      "after_sha256": "3e421f2ee9f47fe8969f74ea174bb317e2ef7f2aa818b3a0e149a88232fa16ec"
+    },
+    {
+      "question": 7,
+      "file": "SUBMISSION.md",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "7ebb4b245960e01ebbf77d208030653fac8eda67bd020c1cc23575eb9d7c0c1b",
+      "after_sha256": "1318f88ba169279fa79f43a90c9b9d7b91e6ea77e01aca3e52732ccedcb33de3"
+    },
+    {
+      "question": 9,
+      "file": "GITHUB_URL.txt",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "2305795da95b05dd46e295e636c71f0478356b7ca691d6dc5a7ed003e84c5baa",
+      "after_sha256": "4ee002ce4e1db1217c151faea4e942e8276042fdd1db3852cf5752336dd2dd9c"
+    },
+    {
+      "question": 9,
+      "file": "PUBLICATION.md",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "501f3357834a0fe21d0ac00f83f9a5987e67475a1c59c5f088f59962d4ff788f",
+      "after_sha256": "347114cc9adc20ba81fc14540f6166300c84b5c59de5a1c65dfec983cb29890d"
+    },
+    {
+      "question": 9,
+      "file": "RUNTIME.md",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "b1f132116877474c95e16ffb9fb3e3bf7176e547718a99dec64b2305719769ab",
+      "after_sha256": "b47e8bfc1c865ba65e7d464398c0b7dcf8ad9b3d2a73c45b2568e3c356c55658"
+    },
+    {
+      "question": 9,
+      "file": "SKILL.md",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "96daa53cd5f6f10bdc466300166339b55656b385d706c2ef2f316a58379aa999",
+      "after_sha256": "1f2001d978e0b512c3e25f228fa51c860c101ecbbda955949cb2116e0e8e0f20"
+    },
+    {
+      "question": 9,
+      "file": "SUBMISSION.md",
+      "kind": "publication wording/link and LF normalization",
+      "before_sha256": "07a33802c876bb49049f9baeb5fe95c2eaf4707aa5f408c873e2f572227dccb9",
+      "after_sha256": "d140e0a374f5b6710be83a095bf27b8df05dfbc7cf1fb27fd8c8e8514f390f13"
+    },
+    {
+      "question": 7,
+      "file": "README.md",
+      "kind": "clarify already-required installation dependencies; no implementation change",
+      "before_sha256": "05cadfb21b63d18be461f76dc0b590a3555e28213ec6091cf34c5f5c274ea5ce",
+      "after_sha256": "8ec6da5ccaf1c60d51577c41a8ad86e2817f44f5d3899f80833f106c2ed1cd9c"
+    },
+    {
+      "question": 4,
+      "file": "SKILL.md",
+      "kind": "clarify already-required installation dependencies; no implementation change",
+      "before_sha256": "0060bc8eeaa7cdfa81a167167e2613be449d98fb10c267708f210651f7ed7975",
+      "after_sha256": "9e8f3bfd9ee5284d4c5c86301c4e271a5cddf9aa474f5c07e7e36555079d26da"
+    }
+  ],
+  "implementation_unchanged": true,
+  "sensitive_scan": "passed"
+}

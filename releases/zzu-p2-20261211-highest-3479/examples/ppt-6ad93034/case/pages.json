@@ -1,0 +1,245 @@
+[
+  {
+    "role": "cover",
+    "claim": "Synthetic sensor bench: the purpose is to compare three operating conditions.",
+    "seconds": 30,
+    "notes": "Introduce the illustrative instrument example. Explain that this is software test data and not an experimental finding.",
+    "evidence": [
+      {
+        "file": "source.txt",
+        "locator": "line 1",
+        "quote": "Synthetic sensor bench: the purpose is to compare three operating conditions."
+      }
+    ],
+    "layout_index": 1,
+    "placeholders": {
+      "0": "Comparing response and delay",
+      "1": "Three conditions\nOne shared observation table\n\nSynthetic case\nFor software validation only"
+    },
+    "placeholder_boxes": {
+      "1": [
+        0.55,
+        1.55,
+        12.23,
+        5.1
+      ]
+    }
+  },
+  {
+    "role": "method",
+    "claim": "The method has three steps: set the condition, read response and delay, then compare the tabulated values.",
+    "seconds": 50,
+    "notes": "Walk through the measurement sequence, then point out the lack of repeated observations. The next slides show the original values.",
+    "evidence": [
+      {
+        "file": "source.txt",
+        "locator": "line 2",
+        "quote": "The method has three steps: set the condition, read response and delay, then compare the tabulated values."
+      },
+      {
+        "file": "source.txt",
+        "locator": "line 3",
+        "quote": "The source table reports one illustrative observation per condition. No uncertainty or repeated measurement is available."
+      }
+    ],
+    "layout_index": 1,
+    "placeholders": {
+      "0": "Use the same procedure for each condition",
+      "1": "Set the condition → Read response and delay → Compare source values\n\nOne illustrative observation per condition. No repeated measurements or uncertainty estimates."
+    },
+    "placeholder_boxes": {
+      "1": [
+        0.55,
+        1.55,
+        12.23,
+        5.1
+      ]
+    }
+  },
+  {
+    "role": "response result",
+    "claim": "Response increases from Low through Medium to High, while delay decreases across the same conditions.",
+    "seconds": 60,
+    "notes": "Read the axis in millivolts. Compare the original values without reporting a significance test. Next examine delay for the same conditions.",
+    "evidence": [
+      {
+        "file": "source.txt",
+        "locator": "line 3",
+        "quote": "The source table reports one illustrative observation per condition. No uncertainty or repeated measurement is available."
+      },
+      {
+        "file": "source.txt",
+        "locator": "line 4",
+        "quote": "Response increases from Low through Medium to High, while delay decreases across the same conditions."
+      }
+    ],
+    "layout_index": 1,
+    "placeholders": {
+      "0": "Response rises across the three conditions",
+      "1": "Each successive condition has a higher response in the source table.\n\nNo repeats or uncertainty estimates. The difference is descriptive."
+    },
+    "placeholder_boxes": {
+      "1": [
+        8.744100000000001,
+        1.55,
+        4.035900000000001,
+        5.1
+      ]
+    },
+    "exhibits": [
+      {
+        "type": "chart",
+        "chart_type": "column",
+        "box_inches": [
+          0.55,
+          1.55,
+          7.7049,
+          5.1
+        ],
+        "axis_title": "Response (mV)",
+        "font_pt": 16,
+        "number_format": "0.00",
+        "data": {
+          "file": "observations.csv",
+          "category": "Condition",
+          "columns": [
+            "Response (mV)"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "paired outcomes",
+    "claim": "Response increases from Low through Medium to High, while delay decreases across the same conditions.",
+    "seconds": 70,
+    "notes": "Use the common condition labels to connect the delay chart to both columns of the table. Both measures are descriptive and come from the same source rows.",
+    "evidence": [
+      {
+        "file": "source.txt",
+        "locator": "line 3",
+        "quote": "The source table reports one illustrative observation per condition. No uncertainty or repeated measurement is available."
+      },
+      {
+        "file": "source.txt",
+        "locator": "line 4",
+        "quote": "Response increases from Low through Medium to High, while delay decreases across the same conditions."
+      }
+    ],
+    "layout_index": 1,
+    "placeholders": {
+      "0": "Delay falls as response rises",
+      "1": ""
+    },
+    "placeholder_boxes": {
+      "1": [
+        0.55,
+        1.55,
+        12.23,
+        5.1
+      ]
+    },
+    "exhibits": [
+      {
+        "type": "chart",
+        "chart_type": "column",
+        "box_inches": [
+          0.55,
+          1.55,
+          5.8704,
+          5.1
+        ],
+        "axis_title": "Delay (ms)",
+        "font_pt": 16,
+        "number_format": "0.00",
+        "data": {
+          "file": "observations.csv",
+          "category": "Condition",
+          "columns": [
+            "Delay (ms)"
+          ]
+        }
+      },
+      {
+        "type": "table",
+        "box_inches": [
+          6.9096,
+          1.55,
+          5.8704,
+          3.8249999999999997
+        ],
+        "font_pt": 20,
+        "data": {
+          "file": "observations.csv",
+          "category": "Condition",
+          "columns": [
+            "Response (mV)",
+            "Delay (ms)"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "limitations",
+    "claim": "The example does not support statistical significance, a causal mechanism or extrapolation beyond the shown conditions.",
+    "seconds": 50,
+    "notes": "Explain why one observation cannot support precision estimates or statistical significance. Preserve the uncertainty rather than adding invented error bars.",
+    "evidence": [
+      {
+        "file": "source.txt",
+        "locator": "line 3",
+        "quote": "The source table reports one illustrative observation per condition. No uncertainty or repeated measurement is available."
+      },
+      {
+        "file": "source.txt",
+        "locator": "line 5",
+        "quote": "The example does not support statistical significance, a causal mechanism or extrapolation beyond the shown conditions."
+      }
+    ],
+    "layout_index": 1,
+    "placeholders": {
+      "0": "The observations have a narrow scope",
+      "1": "The table supports the displayed ordering across conditions.\n\nNo significance test\nNo causal conclusion\nNo extrapolation"
+    },
+    "placeholder_boxes": {
+      "1": [
+        0.55,
+        1.55,
+        12.23,
+        5.1
+      ]
+    }
+  },
+  {
+    "role": "conclusion",
+    "claim": "A follow-up experiment would need repeated measurements before evaluating precision.",
+    "seconds": 40,
+    "notes": "Close with the observed pattern, limited to the source table. Separate this description from the proposed follow-up study.",
+    "evidence": [
+      {
+        "file": "source.txt",
+        "locator": "line 4",
+        "quote": "Response increases from Low through Medium to High, while delay decreases across the same conditions."
+      },
+      {
+        "file": "source.txt",
+        "locator": "line 6",
+        "quote": "A follow-up experiment would need repeated measurements before evaluating precision."
+      }
+    ],
+    "layout_index": 1,
+    "placeholders": {
+      "0": "Repeat measurements to assess precision",
+      "1": "Response rises and delay falls across the listed conditions.\n\nA follow-up needs repeated measurements."
+    },
+    "placeholder_boxes": {
+      "1": [
+        0.55,
+        1.55,
+        12.23,
+        5.1
+      ]
+    }
+  }
+]

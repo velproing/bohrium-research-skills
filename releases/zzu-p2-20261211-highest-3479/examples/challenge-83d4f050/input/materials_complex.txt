@@ -1,0 +1,12 @@
+The illustrative compartments are Extracellular space, Plasma membrane, Cytoplasm and Nucleus.
+Ligand L is extracellular; Receptor R is located in the plasma membrane.
+Kinase A, Adaptor D, Kinase B, Kinase C and Inhibitor I are cytoplasmic proteins.
+Factor T is a protein observed in the cytoplasm and nucleus; Response G is a nuclear gene.
+Ligand L binds to Receptor R.
+Receptor R activates Kinase A and recruits Adaptor D.
+Adaptor D activates Kinase B; Kinase A, which is located in Cytoplasm, phosphorylates Kinase B.
+Kinase B activates Factor T and Kinase C.
+Factor T moves from Cytoplasm to Nucleus.
+Factor T activates Response G.
+Response G activates Inhibitor I and Inhibitor I inhibits Receptor R.
+Kinase C ubiquitinates Factor T.

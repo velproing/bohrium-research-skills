@@ -1,0 +1,26 @@
+Feed reservoir is a component in the apparatus inventory. 
+Metering pump is a component in the apparatus inventory. Flow is 30 mL/min.
+Temperature-controlled continuous-flow reaction vessel is a component in the apparatus inventory. Set point is 37 deg C.
+Product separator is a component in the apparatus inventory. 
+Waste collection is a component in the apparatus inventory. 
+Online analyzer is a component in the apparatus inventory. 
+Thermal controller is a component in the apparatus inventory. Output is 24 V.
+The feed reservoir outlet supplies the metering pump inlet.
+The pump outlet feeds the reaction vessel inlet.
+The reaction vessel outlet discharges to the separator.
+The separator waste outlet drains into waste collection.
+The separator return outlet feeds back to the reservoir return inlet.
+The reaction vessel sensor transmits its measurement to the online analyzer.
+The analyzer data output feeds the thermal controller.
+The thermal controller sends electrical energy to the reaction vessel heater.
+Prepare: Mix the feed; output: Prepared feed.
+Calibrate: Calibrate the online analyzer; output: Calibration record.
+Stabilize: Set vessel temperature; output: Stable thermal state.
+Assay: Acquire the measurement; output: Measurement series.
+Archive: Save the run record; output: Archived record.
+Calibrate follows completion of Prepare.
+Stabilize follows completion of Prepare.
+Assay is enabled by successful Calibrate and Stabilize.
+Assay is enabled by successful Calibrate and Stabilize.
+After Assay, Archive the record if the acceptance check passes.
+Return from Assay to Calibrate if the acceptance check fails.

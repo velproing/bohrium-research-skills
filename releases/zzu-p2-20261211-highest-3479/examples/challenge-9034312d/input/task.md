@@ -1,0 +1,1 @@
+Synthetic local workorder: draw all seven named components, all eight connections including recycle, three quantitative annotations with units, and five source-numbered stages with parallel branches and the acceptance return. Retain complete component names. Deliver editable SVG, PDF, PNG and source map. This is not an official case.

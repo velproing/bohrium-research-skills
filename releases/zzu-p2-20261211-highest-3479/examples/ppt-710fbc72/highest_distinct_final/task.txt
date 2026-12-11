@@ -1,0 +1,1 @@
+Transfer the complete six-slide source to the supplied template. Preserve groups/connectors, merged cells, rotated images, chart data, all notes and all content. Render all pages. The second variant requires a blank layout on the scope page, using its stated title/body regions. Synthetic engineering source only.

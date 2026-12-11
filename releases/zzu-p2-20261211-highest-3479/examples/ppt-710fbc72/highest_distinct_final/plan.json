@@ -1,0 +1,134 @@
+{
+  "source": "source.pptx",
+  "template": "template.pptx",
+  "slides": [
+    {
+      "source_slide": 1,
+      "layout": 1,
+      "evidence": [
+        {
+          "file": "source.pptx",
+          "page": 1
+        }
+      ],
+      "assign": [
+        {
+          "shape": 2,
+          "idx": 0,
+          "font_pt": 28
+        },
+        {
+          "shape": 3,
+          "idx": 1,
+          "font_pt": 24
+        }
+      ]
+    },
+    {
+      "source_slide": 2,
+      "layout": 1,
+      "evidence": [
+        {
+          "file": "source.pptx",
+          "page": 2
+        }
+      ],
+      "assign": [
+        {
+          "shape": 2,
+          "idx": 0,
+          "font_pt": 28
+        },
+        {
+          "shape": 3,
+          "idx": 1
+        }
+      ]
+    },
+    {
+      "source_slide": 3,
+      "layout": 1,
+      "evidence": [
+        {
+          "file": "source.pptx",
+          "page": 3
+        }
+      ],
+      "assign": [
+        {
+          "shape": 2,
+          "idx": 0,
+          "font_pt": 28
+        },
+        {
+          "shape": 3,
+          "idx": 1
+        }
+      ]
+    },
+    {
+      "source_slide": 4,
+      "layout": 1,
+      "evidence": [
+        {
+          "file": "source.pptx",
+          "page": 4
+        }
+      ],
+      "assign": [
+        {
+          "shape": 2,
+          "idx": 0,
+          "font_pt": 28
+        },
+        {
+          "shape": 3,
+          "idx": 1
+        }
+      ]
+    },
+    {
+      "source_slide": 5,
+      "layout": 1,
+      "evidence": [
+        {
+          "file": "source.pptx",
+          "page": 5
+        }
+      ],
+      "assign": [
+        {
+          "shape": 2,
+          "idx": 0,
+          "font_pt": 28
+        },
+        {
+          "shape": 3,
+          "idx": 1
+        }
+      ]
+    },
+    {
+      "source_slide": 6,
+      "layout": 1,
+      "evidence": [
+        {
+          "file": "source.pptx",
+          "page": 6
+        }
+      ],
+      "assign": [
+        {
+          "shape": 2,
+          "idx": 0,
+          "font_pt": 28
+        },
+        {
+          "shape": 3,
+          "idx": 1,
+          "font_pt": 24
+        }
+      ]
+    }
+  ]
+}
