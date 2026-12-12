@@ -1,0 +1,87 @@
+{
+  "case": "Original synthetic flow loop. Local comparison only.",
+  "baseline": 152403,
+  "comparison": "Identical source, spec and normalized 1000 × 700 viewBox. Both exported by PyMuPDF at 180 × 126 mm and 300 dpi.",
+  "before": {
+    "mapped_values_with_units": 0,
+    "directly_editable_node_label_ids": 0,
+    "legend_classes": 0,
+    "group_headings": 0,
+    "activation_threshold_visible": false,
+    "evidence_edges_with_from_and_to": 0
+  },
+  "after": {
+    "mapped_values_with_units": 6,
+    "directly_editable_node_label_ids": 6,
+    "legend_classes": 3,
+    "group_headings": 2,
+    "activation_threshold_visible": true,
+    "evidence_edges_with_from_and_to": 6
+  },
+  "improvements": [
+    "Source-linked table and conditional relationship captions",
+    "Selectable text and target-specific edit audit",
+    "Grouped orthogonal diagram using explicit endpoint geometry"
+  ],
+  "checks": {
+    "source_quotes": 14,
+    "verified_typed_relations": 6,
+    "edit_pixel_delta_bounds": [
+      266,
+      797,
+      525,
+      834
+    ],
+    "unchanged_outside_edited_label": true,
+    "reordered_rows_identical_svg": true,
+    "changed_row_rebuilt_units_and_class_legend": true,
+    "rejected_negative_tests": [
+      "wrong_quote",
+      "unknown_key",
+      "duplicate_key",
+      "missing_palette",
+      "bad_endpoint",
+      "ambiguous_class_color",
+      "missing_unit"
+    ],
+    "legacy_bar_smoke_test": true,
+    "binding_has_no_arrows": true,
+    "export": {
+      "svg_sha256": "54daa562d7106817d59296bbd02a3274972082ed637f6c0db53dd7fb01c54ef7",
+      "requested_dpi": 300,
+      "limitations": [],
+      "engine": "PyMuPDF",
+      "version": "1.28.2",
+      "pdf_mm": [
+        180.0,
+        126.0
+      ],
+      "png_colorspace": "DeviceRGB",
+      "fonts": [
+        {
+          "name": "Helvetica-Bold",
+          "embedded": true
+        },
+        {
+          "name": "Helvetica",
+          "embedded": true
+        }
+      ],
+      "pdf_min_text_pt": 7.65,
+      "pdf_min_line_pt": 0.867,
+      "png_pixels": [
+        2126,
+        1489
+      ],
+      "pdf_sha256": "ae1bd81ed0611568d771cda6e8d784bbed8970586f0b9fe63d47d83d2f230bc0",
+      "png_sha256": "08076ec24d3f119830e067a18a505688762e78e2589654944ec95c1cf03af766"
+    },
+    "example_create_and_edit": true,
+    "visual_review": "Compared rendered PDFs. Legacy proof omitted arrowheads and threshold. Revised proof preserves five arrows, one inhibitory bar, the threshold, the two circuit headings and all station readings. Only the intended node label changes between revisions."
+  },
+  "limitations": [
+    "One synthetic integration comparison, not a platform score prediction.",
+    "Requires human interpretation and verification against primary material. No universal nested layout or support for all native editors.",
+    "No CMYK prepress or non-Latin typeface certification."
+  ]
+}

@@ -1,0 +1,63 @@
+[
+  {
+    "id": "order",
+    "claim": "甲先读数，乙随后读数",
+    "role": "method",
+    "priority": 1,
+    "audience_score": 4.0,
+    "timing": {
+      "mode": "script",
+      "han_characters": 15,
+      "word_tokens": 0,
+      "estimated_seconds": 4,
+      "rehearsed_seconds": null,
+      "floor_seconds": 14,
+      "fixed_seconds": null,
+      "unspoken": false,
+      "conflict": null,
+      "spoken_minimum": 14
+    },
+    "evidence": [
+      {
+        "file": "study.txt",
+        "locator": "line 4",
+        "quote": "读数顺序为甲先乙后。"
+      }
+    ],
+    "selection_reason": "供复测人员核对流程",
+    "disposition": "Omitted under configured selection: Select a feasible ordered agenda, honoring required pages, context and timing"
+  },
+  {
+    "id": "before",
+    "claim": "校准前两台都高于上限",
+    "role": "result",
+    "priority": 4,
+    "audience_score": 25.0,
+    "timing": {
+      "mode": "script",
+      "han_characters": 15,
+      "word_tokens": 0,
+      "estimated_seconds": 4,
+      "rehearsed_seconds": null,
+      "floor_seconds": 14,
+      "fixed_seconds": null,
+      "unspoken": false,
+      "conflict": null,
+      "spoken_minimum": 14
+    },
+    "evidence": [
+      {
+        "file": "study.txt",
+        "locator": "line 2",
+        "quote": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。"
+      },
+      {
+        "file": "study.txt",
+        "locator": "line 6",
+        "quote": "校准前甲为0.14毫米，乙为0.17毫米。"
+      }
+    ],
+    "selection_reason": "在有空余时间时强调起点",
+    "disposition": "Omitted under configured selection: Select a feasible ordered agenda, honoring required pages, context and timing"
+  }
+]

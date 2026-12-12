@@ -1,0 +1,23 @@
+{
+  "status": "incomplete",
+  "artifacts": [
+    "figure.svg",
+    "figure.pdf",
+    "figure.png",
+    "edit_audit.json",
+    "data_map.json",
+    "annotation_check.json",
+    "chart_spec.json"
+  ],
+  "exceptions": [],
+  "source_preserved": true,
+  "unchanged_scientific_dom": true,
+  "evidence": {
+    "file": "definitions.txt",
+    "line": 8,
+    "quote": "Edit the title only to: Mean response by calibration condition",
+    "sha256": "5b4c2d010e355864a978f690c8b7d113ac04d5e87b3cd55f75c03056dc4992c3",
+    "scope": "located quotation; interpretation still requires review"
+  },
+  "review_required": "Inspect the real PDF/PNG, fonts and source; this helper does not perform scientific review"
+}

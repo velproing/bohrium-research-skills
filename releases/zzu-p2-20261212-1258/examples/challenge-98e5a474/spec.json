@@ -1,0 +1,187 @@
+{
+  "kind": "diagram",
+  "title": "Bench test | synthetic flow loop",
+  "width_mm": 180,
+  "canvas_height": 700,
+  "nodes": [
+    {
+      "id": "A",
+      "label": "Recirculation reservoir",
+      "group": "flow",
+      "row_key": "A",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 4,
+        "quote": "A recirculation reservoir feeds the metering pump."
+      },
+      "source": "materials.txt:4"
+    },
+    {
+      "id": "B",
+      "label": "Metering pump",
+      "group": "flow",
+      "row_key": "B",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 4,
+        "quote": "A recirculation reservoir feeds the metering pump."
+      },
+      "source": "materials.txt:4"
+    },
+    {
+      "id": "C",
+      "label": "Temperature sensor",
+      "group": "flow",
+      "row_key": "C",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 5,
+        "quote": "The metering pump transfers water to the temperature sensor."
+      },
+      "source": "materials.txt:5"
+    },
+    {
+      "id": "D",
+      "label": "Threshold relay",
+      "group": "control",
+      "row_key": "D",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 6,
+        "quote": "The temperature sensor activates a threshold relay only above 23.0 °C."
+      },
+      "source": "materials.txt:6"
+    },
+    {
+      "id": "E",
+      "label": "Speed controller",
+      "group": "control",
+      "row_key": "E",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 7,
+        "quote": "The threshold relay sends a signal to the speed controller."
+      },
+      "source": "materials.txt:7"
+    },
+    {
+      "id": "F",
+      "label": "Status recorder",
+      "group": "control",
+      "row_key": "F",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 9,
+        "quote": "The speed controller sends its output to the status recorder."
+      },
+      "source": "materials.txt:9"
+    }
+  ],
+  "edges": [
+    {
+      "id": "r1",
+      "from": "A",
+      "to": "B",
+      "type": "flow",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 4,
+        "quote": "A recirculation reservoir feeds the metering pump."
+      },
+      "source": "materials.txt:4"
+    },
+    {
+      "id": "r2",
+      "from": "B",
+      "to": "C",
+      "type": "transport",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 5,
+        "quote": "The metering pump transfers water to the temperature sensor."
+      },
+      "source": "materials.txt:5"
+    },
+    {
+      "id": "r3",
+      "from": "C",
+      "to": "D",
+      "type": "activate",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 6,
+        "quote": "The temperature sensor activates a threshold relay only above 23.0 °C."
+      },
+      "source": "materials.txt:6",
+      "condition": "only above 23.0 °C"
+    },
+    {
+      "id": "r4",
+      "from": "D",
+      "to": "E",
+      "type": "flow",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 7,
+        "quote": "The threshold relay sends a signal to the speed controller."
+      },
+      "source": "materials.txt:7"
+    },
+    {
+      "id": "r5",
+      "from": "E",
+      "to": "B",
+      "type": "inhibit",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 8,
+        "quote": "The speed controller inhibits the metering pump."
+      },
+      "source": "materials.txt:8"
+    },
+    {
+      "id": "r6",
+      "from": "E",
+      "to": "F",
+      "type": "flow",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 9,
+        "quote": "The speed controller sends its output to the status recorder."
+      },
+      "source": "materials.txt:9"
+    }
+  ],
+  "groups": [
+    {
+      "id": "flow",
+      "label": "Flow circuit",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 2,
+        "quote": "Flow circuit"
+      }
+    },
+    {
+      "id": "control",
+      "label": "Control circuit",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 3,
+        "quote": "Control circuit"
+      }
+    }
+  ],
+  "table": {
+    "file": "readings.csv",
+    "key": "station",
+    "value": "reading",
+    "unit": "unit",
+    "category": "channel",
+    "palette": {
+      "Temperature": "#006f75",
+      "Flow rate": "#2d56a6",
+      "Signal": "#944309"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "support": "order",
+    "question": "读数顺序怎样？",
+    "answer": "读数顺序为甲先乙后。",
+    "evidence": [
+      {
+        "file": "study.txt",
+        "locator": "line 4",
+        "quote": "读数顺序为甲先乙后。"
+      }
+    ],
+    "slide_number": null,
+    "support_type": "source-only",
+    "source_checks": [
+      {
+        "file": "study.txt",
+        "page": null,
+        "quote": "读数顺序为甲先乙后。",
+        "result": "pass",
+        "locator": "line 4",
+        "method": "exact text match after whitespace normalization",
+        "source_sha256": "c2d005b9193c5e1ba6587ad65923117e47c4688f67cfa9527fdf6382c31c3165",
+        "source_contexts": [
+          "读数顺序为甲先乙后。"
+        ]
+      }
+    ],
+    "source_located": true,
+    "answer_support": {
+      "status": "complete_source_excerpt",
+      "deliver_answer": true,
+      "numeric_checks": []
+    },
+    "presenter_notes_page": 5
+  },
+  {
+    "support": "limit",
+    "question": "有没有长期跟踪？",
+    "answer": "本轮没有重复测量，也没有长期跟踪。",
+    "evidence": [
+      {
+        "file": "study.txt",
+        "locator": "line 7",
+        "quote": "本轮没有重复测量，也没有长期跟踪。"
+      }
+    ],
+    "slide_number": 4,
+    "support_type": "slide",
+    "source_checks": [
+      {
+        "file": "study.txt",
+        "page": null,
+        "quote": "本轮没有重复测量，也没有长期跟踪。",
+        "result": "pass",
+        "locator": "line 7",
+        "method": "exact text match after whitespace normalization",
+        "source_sha256": "c2d005b9193c5e1ba6587ad65923117e47c4688f67cfa9527fdf6382c31c3165",
+        "source_contexts": [
+          "本轮没有重复测量，也没有长期跟踪。"
+        ]
+      }
+    ],
+    "source_located": true,
+    "answer_support": {
+      "status": "complete_source_excerpt",
+      "deliver_answer": true,
+      "numeric_checks": []
+    },
+    "presenter_notes_page": 4
+  }
+]

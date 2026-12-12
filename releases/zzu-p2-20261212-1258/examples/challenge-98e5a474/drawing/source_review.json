@@ -1,0 +1,28 @@
+{
+  "source_sha256": {
+    "readings.csv": "e4867b378da3cb7906aba4495fe3c8c6914030b22df42e8ea49389223661bc1a",
+    "materials.txt": "1a649a47bac09118a8060a985c3ca2a7a40e0a58c942bb668d3ab04be3cc1fec"
+  },
+  "unverified_locators": [],
+  "width_mm": 180.0,
+  "height_mm": 126.0,
+  "legend": {
+    "Temperature": "#006f75",
+    "Flow rate": "#2d56a6",
+    "Signal": "#944309"
+  },
+  "relations_in_legend": [
+    "flow",
+    "transport",
+    "activate",
+    "inhibit"
+  ],
+  "table": {
+    "file": "readings.csv",
+    "sha256": "e4867b378da3cb7906aba4495fe3c8c6914030b22df42e8ea49389223661bc1a",
+    "unused_row_keys": []
+  },
+  "nonjunction_crossings": [],
+  "shared_segments_to_review": [],
+  "note": "Quote presence and uniquely keyed data joins do not establish the scientific interpretation. Inspect directions and full source context."
+}

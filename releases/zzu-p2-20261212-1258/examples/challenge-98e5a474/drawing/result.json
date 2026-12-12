@@ -1,0 +1,112 @@
+{
+  "case_id": "synthetic-flow-loop",
+  "parse": {
+    "status": "ok"
+  },
+  "case_status": "complete",
+  "missing_information": [],
+  "verification": [
+    {
+      "check": "SVG export files created",
+      "result": "pass",
+      "detail": {
+        "svg_sha256": "54daa562d7106817d59296bbd02a3274972082ed637f6c0db53dd7fb01c54ef7",
+        "requested_dpi": 300,
+        "limitations": [],
+        "engine": "PyMuPDF",
+        "version": "1.28.2",
+        "pdf_mm": [
+          180.0,
+          126.0
+        ],
+        "png_colorspace": "DeviceRGB",
+        "fonts": [
+          {
+            "name": "Helvetica-Bold",
+            "embedded": true
+          },
+          {
+            "name": "Helvetica",
+            "embedded": true
+          }
+        ],
+        "pdf_min_text_pt": 7.65,
+        "pdf_min_line_pt": 0.867,
+        "png_pixels": [
+          2126,
+          1489
+        ],
+        "pdf_sha256": "ae1bd81ed0611568d771cda6e8d784bbed8970586f0b9fe63d47d83d2f230bc0",
+        "png_sha256": "08076ec24d3f119830e067a18a505688762e78e2589654944ec95c1cf03af766"
+      }
+    },
+    {
+      "check": "Rendered PDF inspection and source reconciliation",
+      "result": "pass",
+      "detail": "Compared rendered PDFs. Legacy proof omitted arrowheads and threshold. Revised proof preserves five arrows, one inhibitory bar, the threshold, the two circuit headings and all station readings. Only the intended node label changes between revisions."
+    }
+  ],
+  "artifacts": [
+    "figure.svg",
+    "data_map.json",
+    "source_review.json",
+    "entities.json",
+    "relations.json",
+    "figure.pdf",
+    "figure.png",
+    "export_checks.json"
+  ],
+  "uncertainty": [
+    "Synthetic inspection only. No colour-managed press proof was requested or performed."
+  ],
+  "change_log": [],
+  "editable_source": "figure.svg",
+  "export_artifact": [
+    "figure.pdf",
+    "figure.png"
+  ],
+  "status": "complete",
+  "compliance_checks": [
+    {
+      "check": "SVG export files created",
+      "result": "pass",
+      "detail": {
+        "svg_sha256": "54daa562d7106817d59296bbd02a3274972082ed637f6c0db53dd7fb01c54ef7",
+        "requested_dpi": 300,
+        "limitations": [],
+        "engine": "PyMuPDF",
+        "version": "1.28.2",
+        "pdf_mm": [
+          180.0,
+          126.0
+        ],
+        "png_colorspace": "DeviceRGB",
+        "fonts": [
+          {
+            "name": "Helvetica-Bold",
+            "embedded": true
+          },
+          {
+            "name": "Helvetica",
+            "embedded": true
+          }
+        ],
+        "pdf_min_text_pt": 7.65,
+        "pdf_min_line_pt": 0.867,
+        "png_pixels": [
+          2126,
+          1489
+        ],
+        "pdf_sha256": "ae1bd81ed0611568d771cda6e8d784bbed8970586f0b9fe63d47d83d2f230bc0",
+        "png_sha256": "08076ec24d3f119830e067a18a505688762e78e2589654944ec95c1cf03af766"
+      }
+    },
+    {
+      "check": "Rendered PDF inspection and source reconciliation",
+      "result": "pass",
+      "detail": "Compared rendered PDFs. Legacy proof omitted arrowheads and threshold. Revised proof preserves five arrows, one inhibitory bar, the threshold, the two circuit headings and all station readings. Only the intended node label changes between revisions."
+    }
+  ],
+  "exceptions": [],
+  "specification": "../spec.json"
+}

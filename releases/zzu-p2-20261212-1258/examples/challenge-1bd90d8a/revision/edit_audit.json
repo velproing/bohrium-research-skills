@@ -1,0 +1,24 @@
+{
+  "source": "figure.svg",
+  "source_sha256": "19b4b016836e4e3d1747cc3355211102f133fe7691da1e2fa4cd3a9e2d4e9feb",
+  "output": "edited-source.svg",
+  "output_sha256": "c9e5d689b09cfa04fb60917b646585f3f97dca8ef621307943f97274b2cba2bc",
+  "edits": [
+    {
+      "id": "chart-title",
+      "op": "text",
+      "old": "Calibration response",
+      "new": "Mean response by calibration condition",
+      "evidence": {
+        "file": "definitions.txt",
+        "line": 8,
+        "quote": "Edit the title only to: Mean response by calibration condition"
+      }
+    }
+  ],
+  "unchanged_structure_after_reversal": true,
+  "limitations": [
+    "Evidence locators are provided by caller, not independently verified.",
+    "DOM semantics were checked; XML byte identity and external resource availability are not guaranteed."
+  ]
+}

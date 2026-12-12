@@ -1,0 +1,8 @@
+{
+  "case_id": "SYNTHETIC-REVIEW",
+  "output_contract": [
+    "case_id",
+    "content_map",
+    "editable_source"
+  ]
+}

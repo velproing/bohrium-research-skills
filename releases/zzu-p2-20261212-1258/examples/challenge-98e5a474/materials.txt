@@ -1,0 +1,11 @@
+Bench test | synthetic flow loop
+Flow circuit
+Control circuit
+A recirculation reservoir feeds the metering pump.
+The metering pump transfers water to the temperature sensor.
+The temperature sensor activates a threshold relay only above 23.0 °C.
+The threshold relay sends a signal to the speed controller.
+The speed controller inhibits the metering pump.
+The speed controller sends its output to the status recorder.
+Display all measurements from readings.csv at the matching station, with category and unit.
+For the revised drawing, change only the label Status recorder to Event logger.

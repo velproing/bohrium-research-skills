@@ -1,0 +1,34 @@
+{
+  "original": {
+    "ids": [
+      "ask",
+      "test",
+      "outcome",
+      "before",
+      "next"
+    ],
+    "seconds": 120,
+    "notes": 5,
+    "table_cells": 0,
+    "stale_bridge": true,
+    "messages": [
+      "Agent must validate source evidence, visual layout, output contract and required preview before declaring complete."
+    ]
+  },
+  "improved": {
+    "ids": [
+      "ask",
+      "test",
+      "outcome",
+      "limit",
+      "next"
+    ],
+    "seconds": 120,
+    "notes": 5,
+    "table_cells": 9,
+    "stale_bridge": false,
+    "messages": [
+      "Agent must validate source evidence, visual layout, output contract and required preview before declaring complete."
+    ]
+  }
+}

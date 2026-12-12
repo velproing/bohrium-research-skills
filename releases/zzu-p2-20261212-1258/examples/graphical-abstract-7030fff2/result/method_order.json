@@ -1,0 +1,28 @@
+[
+  {
+    "id": "sequence-1",
+    "from": "step-p1",
+    "to": "step-p2",
+    "meaning": "protocol order only",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 6,
+      "quote": "Set baseline at 20 degrees C, apply step to 30 degrees C, then read drift at 60 s.",
+      "match": "pass"
+    },
+    "review": "Check sequence against protocol; adjacent steps do not prove causation."
+  },
+  {
+    "id": "sequence-2",
+    "from": "step-p2",
+    "to": "step-p3",
+    "meaning": "protocol order only",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 6,
+      "quote": "Set baseline at 20 degrees C, apply step to 30 degrees C, then read drift at 60 s.",
+      "match": "pass"
+    },
+    "review": "Check sequence against protocol; adjacent steps do not prove causation."
+  }
+]

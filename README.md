@@ -28,3 +28,8 @@
 ## 2026-12-11 第 3、4、7、9 题最高分基线改进
 
 [本轮四题最终作品与完整示例](https://github.com/velproing/bohrium-research-skills/tree/zzu-p2-20261211-highest-3479/releases/zzu-p2-20261211-highest-3479)。各题采用新的固定版本链接；历史版本保留。
+
+
+## 2026-12-12 第 1、2、5、8 题最高分基线改进
+
+[本轮四题最终作品与完整示例](https://github.com/velproing/bohrium-research-skills/tree/zzu-p2-20261212-1258/releases/zzu-p2-20261212-1258)。各题均使用该版本的专属目录，历史版本保留。

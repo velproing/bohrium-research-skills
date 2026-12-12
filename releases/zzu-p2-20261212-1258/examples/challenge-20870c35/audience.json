@@ -1,0 +1,37 @@
+{
+  "audience": "仪表复核委员会",
+  "goal": "复核会需判断校准后两台仪表在本轮是否均达标。",
+  "profile": "committee",
+  "role_weights": {
+    "context": 1,
+    "question": 3,
+    "method": 2,
+    "result": 5,
+    "limit": 3,
+    "decision": 3
+  },
+  "talk_seconds": 150,
+  "spoken_seconds": 120,
+  "qa_seconds": 30,
+  "reading_rates": {
+    "words_per_minute": 130,
+    "han_per_minute": 240
+  },
+  "selection_method": "Select a feasible ordered agenda, honoring required pages, context and timing",
+  "storyline": [
+    "question",
+    "method",
+    "result",
+    "limit",
+    "decision"
+  ],
+  "spoken_roles": [
+    "question",
+    "method",
+    "result",
+    "limit",
+    "decision"
+  ],
+  "fixed_count": 5,
+  "checks": []
+}

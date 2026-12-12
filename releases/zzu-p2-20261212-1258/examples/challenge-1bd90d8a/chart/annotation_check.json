@@ -1,0 +1,296 @@
+{
+  "checks": [
+    {
+      "check": "data, series, units, observed error bounds, sample-size fields",
+      "result": "pass",
+      "scope": "literal source binding; no inference of statistics"
+    },
+    {
+      "check": "source-to-SVG named marks and editable text",
+      "result": "pass"
+    },
+    {
+      "check": "saved SVG mark positions, bar widths and uncertainty endpoints",
+      "result": "pass",
+      "marks": 11,
+      "error_intervals": 11,
+      "max_residual_pt": 6.384367452483275e-07,
+      "tolerance_pt": 0.0001,
+      "axes": {
+        "plot_box": [
+          0.07401312258052603,
+          0.0472779902676399,
+          0.9203569944407506,
+          0.6630443617834523
+        ],
+        "x_limits": [
+          -0.55,
+          5.55
+        ],
+        "y_limits": [
+          -2.065,
+          3.765
+        ],
+        "x_scale": "linear",
+        "y_scale": "linear"
+      },
+      "source_row_column_to_marks": {
+        "2": {
+          "Condition": [
+            "mark-A-1"
+          ],
+          "Change (mV)": [
+            "mark-A-1"
+          ],
+          "Low (mV)": [
+            "mark-A-1"
+          ],
+          "High (mV)": [
+            "mark-A-1"
+          ],
+          "n": [
+            "mark-A-1"
+          ],
+          "Sensor": [
+            "mark-A-1"
+          ]
+        },
+        "4": {
+          "Condition": [
+            "mark-A-2"
+          ],
+          "Change (mV)": [
+            "mark-A-2"
+          ],
+          "Low (mV)": [
+            "mark-A-2"
+          ],
+          "High (mV)": [
+            "mark-A-2"
+          ],
+          "n": [
+            "mark-A-2"
+          ],
+          "Sensor": [
+            "mark-A-2"
+          ]
+        },
+        "6": {
+          "Condition": [
+            "mark-A-3"
+          ],
+          "Change (mV)": [
+            "mark-A-3"
+          ],
+          "Low (mV)": [
+            "mark-A-3"
+          ],
+          "High (mV)": [
+            "mark-A-3"
+          ],
+          "n": [
+            "mark-A-3"
+          ],
+          "Sensor": [
+            "mark-A-3"
+          ]
+        },
+        "8": {
+          "Condition": [
+            "mark-A-4"
+          ],
+          "Change (mV)": [
+            "mark-A-4"
+          ],
+          "Low (mV)": [
+            "mark-A-4"
+          ],
+          "High (mV)": [
+            "mark-A-4"
+          ],
+          "n": [
+            "mark-A-4"
+          ],
+          "Sensor": [
+            "mark-A-4"
+          ]
+        },
+        "10": {
+          "Condition": [
+            "mark-A-5"
+          ],
+          "Change (mV)": [
+            "mark-A-5"
+          ],
+          "Low (mV)": [
+            "mark-A-5"
+          ],
+          "High (mV)": [
+            "mark-A-5"
+          ],
+          "n": [
+            "mark-A-5"
+          ],
+          "Sensor": [
+            "mark-A-5"
+          ]
+        },
+        "12": {
+          "Condition": [
+            "mark-A-6"
+          ],
+          "Change (mV)": [
+            "mark-A-6"
+          ],
+          "Low (mV)": [
+            "mark-A-6"
+          ],
+          "High (mV)": [
+            "mark-A-6"
+          ],
+          "n": [
+            "mark-A-6"
+          ],
+          "Sensor": [
+            "mark-A-6"
+          ]
+        },
+        "3": {
+          "Condition": [
+            "mark-B-1"
+          ],
+          "Change (mV)": [
+            "mark-B-1"
+          ],
+          "SD (mV)": [
+            "mark-B-1"
+          ],
+          "n": [
+            "mark-B-1"
+          ],
+          "Sensor": [
+            "mark-B-1"
+          ]
+        },
+        "5": {
+          "Condition": [
+            "mark-B-2"
+          ],
+          "Change (mV)": [
+            "mark-B-2"
+          ],
+          "SD (mV)": [
+            "mark-B-2"
+          ],
+          "n": [
+            "mark-B-2"
+          ],
+          "Sensor": [
+            "mark-B-2"
+          ]
+        },
+        "9": {
+          "Condition": [
+            "mark-B-4"
+          ],
+          "Change (mV)": [
+            "mark-B-4"
+          ],
+          "SD (mV)": [
+            "mark-B-4"
+          ],
+          "n": [
+            "mark-B-4"
+          ],
+          "Sensor": [
+            "mark-B-4"
+          ]
+        },
+        "11": {
+          "Condition": [
+            "mark-B-5"
+          ],
+          "Change (mV)": [
+            "mark-B-5"
+          ],
+          "SD (mV)": [
+            "mark-B-5"
+          ],
+          "n": [
+            "mark-B-5"
+          ],
+          "Sensor": [
+            "mark-B-5"
+          ]
+        },
+        "13": {
+          "Condition": [
+            "mark-B-6"
+          ],
+          "Change (mV)": [
+            "mark-B-6"
+          ],
+          "SD (mV)": [
+            "mark-B-6"
+          ],
+          "n": [
+            "mark-B-6"
+          ],
+          "Sensor": [
+            "mark-B-6"
+          ]
+        }
+      },
+      "category_rotation_deg": 30,
+      "categories": [
+        "Reference buffer",
+        "Chilled sample",
+        "Dilution control",
+        "Ambient sample",
+        "Warm sample",
+        "Recovery check"
+      ]
+    },
+    {
+      "check": "PNG physical dimensions and resolution",
+      "result": "pass",
+      "pixels": [
+        1480,
+        1078
+      ],
+      "dpi": 200
+    },
+    {
+      "check": "scientific interpretation, error-bar meaning, labeling and final visual review",
+      "result": "needs review"
+    }
+  ],
+  "error_meanings": [
+    {
+      "series": "A",
+      "meaning": "95% CI",
+      "evidence": {
+        "file": "definitions.txt",
+        "line": 2,
+        "quote": "For Sensor A, Low and High are the supplied limits of the 95% CI for the mean.",
+        "sha256": "5b4c2d010e355864a978f690c8b7d113ac04d5e87b3cd55f75c03056dc4992c3",
+        "scope": "located quotation; interpretation still requires review"
+      }
+    },
+    {
+      "series": "B",
+      "meaning": "SD",
+      "evidence": {
+        "file": "definitions.txt",
+        "line": 3,
+        "quote": "For Sensor B, SD is a supplied standard deviation in mV. Show the mean plus and minus one SD.",
+        "sha256": "5b4c2d010e355864a978f690c8b7d113ac04d5e87b3cd55f75c03056dc4992c3",
+        "scope": "located quotation; interpretation still requires review"
+      }
+    }
+  ],
+  "significance": "not calculated or added",
+  "sample_size": "source-mapped where provided; common n shown or varying n explicitly noted; otherwise not supplied",
+  "font": "DejaVu Sans",
+  "matplotlib": "3.11.2"
+}

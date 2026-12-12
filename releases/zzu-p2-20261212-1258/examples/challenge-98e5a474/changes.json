@@ -1,0 +1,15 @@
+{
+  "operations": [
+    {
+      "id": "label-F-0",
+      "op": "text",
+      "old": "Status recorder",
+      "new": "Event logger",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 11,
+        "quote": "For the revised drawing, change only the label Status recorder to Event logger."
+      }
+    }
+  ]
+}

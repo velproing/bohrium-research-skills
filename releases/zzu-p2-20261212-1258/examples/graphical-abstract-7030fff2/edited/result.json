@@ -1,0 +1,291 @@
+{
+  "case_id": "sensor-bench-synthetic",
+  "parse": {
+    "status": "ok"
+  },
+  "status": "complete",
+  "case_status": "complete",
+  "exceptions": [],
+  "editable_source": "figure.svg",
+  "export_artifact": [
+    "figure.pdf",
+    "figure.png"
+  ],
+  "content_map": [
+    {
+      "id": "title-1",
+      "title": "Signal drift in three sensor assemblies after a temperature step from 20 to 30 degrees C",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 1,
+        "quote": "Signal drift in three sensor assemblies after a temperature step from 20 to 30 degrees C",
+        "match": "pass"
+      }
+    },
+    {
+      "id": "panel-problem",
+      "role": "problem",
+      "claim": "How does drift at 60 s differ across three sensor assemblies?",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 2,
+        "quote": "How does drift at 60 s differ across three sensor assemblies?",
+        "match": "pass"
+      }
+    },
+    {
+      "id": "panel-method",
+      "role": "method",
+      "claim": "Compare three assemblies after a step from 20 to 30 degrees C. Each group has six runs.",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 3,
+        "quote": "Compare three assemblies after a step from 20 to 30 degrees C. Each group has six runs.",
+        "match": "pass"
+      }
+    },
+    {
+      "id": "step-p1",
+      "role": "method operation",
+      "label": "Set baseline",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 6,
+        "quote": "Set baseline at 20 degrees C, apply step to 30 degrees C, then read drift at 60 s.",
+        "match": "pass"
+      }
+    },
+    {
+      "id": "step-p2",
+      "role": "method operation",
+      "label": "Apply step",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 6,
+        "quote": "Set baseline at 20 degrees C, apply step to 30 degrees C, then read drift at 60 s.",
+        "match": "pass"
+      }
+    },
+    {
+      "id": "sequence-1",
+      "from": "step-p1",
+      "to": "step-p2",
+      "meaning": "protocol order only",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 6,
+        "quote": "Set baseline at 20 degrees C, apply step to 30 degrees C, then read drift at 60 s.",
+        "match": "pass"
+      },
+      "review": "Check sequence against protocol; adjacent steps do not prove causation."
+    },
+    {
+      "id": "step-p3",
+      "role": "method operation",
+      "label": "Read drift at 60 s",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 6,
+        "quote": "Set baseline at 20 degrees C, apply step to 30 degrees C, then read drift at 60 s.",
+        "match": "pass"
+      }
+    },
+    {
+      "id": "sequence-2",
+      "from": "step-p2",
+      "to": "step-p3",
+      "meaning": "protocol order only",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 6,
+        "quote": "Set baseline at 20 degrees C, apply step to 30 degrees C, then read drift at 60 s.",
+        "match": "pass"
+      },
+      "review": "Check sequence against protocol; adjacent steps do not prove causation."
+    },
+    {
+      "id": "panel-result",
+      "role": "result",
+      "claim": "Only the dual-layer assembly has a negative mean drift at 60 s.",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 4,
+        "quote": "Only the dual-layer assembly has a negative mean drift at 60 s.",
+        "match": "pass"
+      }
+    },
+    {
+      "id": "length-scale",
+      "field": "Mean drift",
+      "unit": "mV",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 7,
+        "quote": "Points show mean drift in mV. Whiskers and brackets show the observed range for each group.",
+        "match": "pass"
+      },
+      "interval_type": "observed range",
+      "interval_evidence": {
+        "file": "materials.txt",
+        "line": 7,
+        "quote": "Points show mean drift in mV. Whiskers and brackets show the observed range for each group.",
+        "match": "pass"
+      },
+      "legend_group": "data-key"
+    },
+    {
+      "id": "mark-g1",
+      "table": "values.csv",
+      "record": 1,
+      "column": "drift [mV]",
+      "label_column": "condition",
+      "label": "Bare substrate reference assembly",
+      "value": "0.83",
+      "unit": "mV",
+      "unit_column": "unit",
+      "lower_column": "lower [mV]",
+      "upper_column": "upper [mV]",
+      "lower": "0.54",
+      "upper": "1.14",
+      "lower_x": 628.2,
+      "upper_x": 751.2,
+      "value_x": 687.65,
+      "zero_x": 517.5
+    },
+    {
+      "id": "mark-g2",
+      "table": "values.csv",
+      "record": 2,
+      "column": "drift [mV]",
+      "label_column": "condition",
+      "label": "Single-layer coated test assembly",
+      "value": "0.28",
+      "unit": "mV",
+      "unit_column": "unit",
+      "lower_column": "lower [mV]",
+      "upper_column": "upper [mV]",
+      "lower": "0.12",
+      "upper": "0.51",
+      "lower_x": 542.1,
+      "upper_x": 622.05,
+      "value_x": 574.9,
+      "zero_x": 517.5
+    },
+    {
+      "id": "mark-g3",
+      "table": "values.csv",
+      "record": 3,
+      "column": "drift [mV]",
+      "label_column": "condition",
+      "label": "Dual-layer coated test assembly",
+      "value": "-0.11",
+      "unit": "mV",
+      "unit_column": "unit",
+      "lower_column": "lower [mV]",
+      "upper_column": "upper [mV]",
+      "lower": "-0.28",
+      "upper": "0.07",
+      "lower_x": 460.1,
+      "upper_x": 531.85,
+      "value_x": 494.95,
+      "zero_x": 517.5
+    },
+    {
+      "id": "panel-conclusion",
+      "role": "conclusion",
+      "claim": "The dual-layer range includes zero. These short tests cannot establish long-term stability.",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 5,
+        "quote": "The dual-layer range includes zero. These short tests cannot establish long-term stability.",
+        "match": "pass"
+      }
+    },
+    {
+      "id": "heading-result",
+      "role": "edit",
+      "new": "3   Measurements",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 8,
+        "quote": "For an alternative heading, use Measurements in place of Result.",
+        "match": "pass"
+      }
+    }
+  ],
+  "compliance_checks": [
+    {
+      "check": "original materials for unchanged objects",
+      "result": "pass",
+      "scope": "Inherited records refer to the original. Apply change_log for edited objects."
+    },
+    {
+      "check": "rendered file and nonblank pixels",
+      "result": "pass",
+      "detail": {
+        "renderer": "PyMuPDF",
+        "pixels": [
+          2363,
+          1570
+        ],
+        "dpi": 300,
+        "pdf_fonts": [
+          "Times-Bold",
+          "Times-Roman"
+        ],
+        "pixel_check": "nonmonochrome"
+      }
+    },
+    {
+      "check": "PDF text extraction and page dimensions",
+      "result": "pass",
+      "page_count": 1,
+      "size_mm": [
+        200.0,
+        132.909
+      ],
+      "minimum_text_pt": 8.76,
+      "unmatched_runs": [],
+      "alerts": [],
+      "scope": "Screening only. Visually check alignment, color, glyph shapes, and source fidelity."
+    }
+  ],
+  "change_log": [
+    {
+      "id": "heading-result",
+      "op": "text",
+      "old": "3   Result",
+      "new": "3   Measurements",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 8,
+        "quote": "For an alternative heading, use Measurements in place of Result."
+      }
+    }
+  ],
+  "edit_preservation": {
+    "source_sha256": "f263e87ab9a84b6ef087d90f4f68ee429995a6d7a82675c128bc1ec5d0efa0e9",
+    "output_sha256": "27b1815c29db95aefab21c864d75b7721e6abe47cee730a79e1d830b4340f1ae",
+    "unchanged_structure_after_reversal": true
+  },
+  "artifact_sha256": {
+    "figure.svg": "27b1815c29db95aefab21c864d75b7721e6abe47cee730a79e1d830b4340f1ae",
+    "figure.pdf": "1ee2e50643cec3b22214284494f141925b6ab859c578f3519efa23e522679280",
+    "figure.png": "b9898684265f216a60b0521982b5e9c3767dc8658048bdeadb22665b437f4c0a",
+    "source_map.json": "3983efe1bfdab33cd177a66d1eb3ba60f7df2a60a54c2fd67b4dd33a7d029dbe"
+  },
+  "review_notes": {
+    "examined": [
+      "rendered baseline PDF",
+      "rendered candidate PDF",
+      "rendered edited PDF",
+      "grayscale print preview"
+    ],
+    "observations": [
+      "Baseline labels overrun the right edge of their result panel. The new layout keeps all group names, estimates and reported endpoints in distinct columns.",
+      "The two route arrows follow source order. The dual-layer mean is left of zero and its whisker crosses zero. The conclusion limits inference to short observations.",
+      "The point and range symbols remain distinguishable in grayscale. The PDF renderer selected Times fonts for this illustration."
+    ],
+    "limit": "One synthetic study in English. Target languages, fonts and semantic support still need review on each actual case."
+  }
+}

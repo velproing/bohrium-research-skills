@@ -1,0 +1,13 @@
+Condition,Sensor,Change (mV),Low (mV),High (mV),SD (mV),n
+Reference buffer,A,1.80,1.40,2.10,NA,6
+Reference buffer,B,1.20,NA,NA,0.30,8
+Chilled sample,A,-1.30,-1.80,-0.90,NA,6
+Chilled sample,B,-0.70,NA,NA,0.28,8
+Dilution control,A,0.85,0.53,1.27,NA,6
+Dilution control,B,NA,NA,NA,NA,NA
+Ambient sample,A,2.65,2.31,3.03,NA,6
+Ambient sample,B,1.81,NA,NA,0.45,8
+Warm sample,A,3.02,2.60,3.50,NA,6
+Warm sample,B,2.13,NA,NA,0.51,8
+Recovery check,A,0.20,-0.25,0.58,NA,6
+Recovery check,B,0.35,NA,NA,0.24,8

@@ -1,0 +1,483 @@
+[
+  {
+    "slide": 1,
+    "id": "ask",
+    "role": "question",
+    "claim": "两台仪表能否一起通过复核？",
+    "strength": "仅限本轮记录",
+    "selection_reason": "说明评委需要作出的决定",
+    "evidence": [
+      {
+        "file": "study.txt",
+        "locator": "line 1",
+        "quote": "复核会需判断校准后两台仪表在本轮是否均达标。"
+      },
+      {
+        "file": "study.txt",
+        "locator": "line 2",
+        "quote": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。"
+      }
+    ],
+    "seconds": 28,
+    "start_seconds": 0,
+    "end_seconds": 28,
+    "source_checks": [
+      {
+        "file": "study.txt",
+        "page": null,
+        "quote": "复核会需判断校准后两台仪表在本轮是否均达标。",
+        "result": "pass",
+        "locator": "line 1",
+        "method": "exact text match after whitespace normalization",
+        "source_sha256": "c2d005b9193c5e1ba6587ad65923117e47c4688f67cfa9527fdf6382c31c3165",
+        "source_contexts": [
+          "复核会需判断校准后两台仪表在本轮是否均达标。"
+        ]
+      },
+      {
+        "file": "study.txt",
+        "page": null,
+        "quote": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。",
+        "result": "pass",
+        "locator": "line 2",
+        "method": "exact text match after whitespace normalization",
+        "source_sha256": "c2d005b9193c5e1ba6587ad65923117e47c4688f67cfa9527fdf6382c31c3165",
+        "source_contexts": [
+          "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。"
+        ]
+      }
+    ],
+    "provided_context": [
+      {
+        "id": "threshold",
+        "target": "1",
+        "line": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。",
+        "seconds": 7,
+        "evidence": {
+          "file": "study.txt",
+          "locator": "line 2",
+          "quote": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。"
+        }
+      }
+    ],
+    "required_context": {},
+    "next_spoken": "test",
+    "transition": {
+      "to": "test",
+      "text": "先说明读数条件。",
+      "estimated_seconds": 2
+    },
+    "source_table": null,
+    "audience_score": 9.0,
+    "timing": {
+      "mode": "script",
+      "han_characters": 33,
+      "word_tokens": 0,
+      "estimated_seconds": 9,
+      "rehearsed_seconds": null,
+      "floor_seconds": 23,
+      "fixed_seconds": null,
+      "unspoken": false,
+      "conflict": null,
+      "spoken_minimum": 23,
+      "context_seconds": 7,
+      "review": "Slot covers estimated reading time; confirm with rehearsal"
+    }
+  },
+  {
+    "slide": 2,
+    "id": "test",
+    "role": "method",
+    "claim": "前后读数使用同一参考件",
+    "strength": "仅限本轮记录",
+    "selection_reason": "区分测量次数和仪表数量",
+    "evidence": [
+      {
+        "file": "study.txt",
+        "locator": "line 3",
+        "quote": "两台仪表在同一室温、同一参考件上接受校准前后各一次读数。"
+      }
+    ],
+    "seconds": 22,
+    "start_seconds": 28,
+    "end_seconds": 50,
+    "source_checks": [
+      {
+        "file": "study.txt",
+        "page": null,
+        "quote": "两台仪表在同一室温、同一参考件上接受校准前后各一次读数。",
+        "result": "pass",
+        "locator": "line 3",
+        "method": "exact text match after whitespace normalization",
+        "source_sha256": "c2d005b9193c5e1ba6587ad65923117e47c4688f67cfa9527fdf6382c31c3165",
+        "source_contexts": [
+          "两台仪表在同一室温、同一参考件上接受校准前后各一次读数。"
+        ]
+      }
+    ],
+    "provided_context": [],
+    "required_context": {},
+    "next_spoken": "outcome",
+    "transition": {
+      "to": "outcome",
+      "text": "现在把读数与复核上限逐一比较。",
+      "estimated_seconds": 4
+    },
+    "source_table": null,
+    "audience_score": 6.0,
+    "timing": {
+      "mode": "script",
+      "han_characters": 39,
+      "word_tokens": 0,
+      "estimated_seconds": 10,
+      "rehearsed_seconds": null,
+      "floor_seconds": 18,
+      "fixed_seconds": null,
+      "unspoken": false,
+      "conflict": null,
+      "spoken_minimum": 18,
+      "review": "Slot covers estimated reading time; confirm with rehearsal"
+    }
+  },
+  {
+    "slide": 3,
+    "id": "outcome",
+    "role": "result",
+    "claim": "甲达标，乙仍超过上限",
+    "strength": "仅限本轮记录",
+    "selection_reason": "逐台对照上限，避免只看平均值",
+    "evidence": [
+      {
+        "file": "study.txt",
+        "locator": "line 2",
+        "quote": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。"
+      },
+      {
+        "file": "study.txt",
+        "locator": "line 5",
+        "quote": "校准后甲为0.08毫米，乙为0.12毫米。"
+      },
+      {
+        "file": "study.txt",
+        "locator": "line 6",
+        "quote": "校准前甲为0.14毫米，乙为0.17毫米。"
+      },
+      {
+        "file": "values.csv",
+        "locator": "line 1",
+        "quote": "仪表,前 (mm),后 (mm)"
+      },
+      {
+        "file": "values.csv",
+        "locator": "line 2",
+        "quote": "甲,0.14,0.08"
+      },
+      {
+        "file": "values.csv",
+        "locator": "line 3",
+        "quote": "乙,0.17,0.12"
+      }
+    ],
+    "seconds": 26,
+    "start_seconds": 50,
+    "end_seconds": 76,
+    "source_checks": [
+      {
+        "file": "study.txt",
+        "page": null,
+        "quote": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。",
+        "result": "pass",
+        "locator": "line 2",
+        "method": "exact text match after whitespace normalization",
+        "source_sha256": "c2d005b9193c5e1ba6587ad65923117e47c4688f67cfa9527fdf6382c31c3165",
+        "source_contexts": [
+          "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。"
+        ]
+      },
+      {
+        "file": "study.txt",
+        "page": null,
+        "quote": "校准后甲为0.08毫米，乙为0.12毫米。",
+        "result": "pass",
+        "locator": "line 5",
+        "method": "exact text match after whitespace normalization",
+        "source_sha256": "c2d005b9193c5e1ba6587ad65923117e47c4688f67cfa9527fdf6382c31c3165",
+        "source_contexts": [
+          "校准后甲为0.08毫米，乙为0.12毫米。"
+        ]
+      },
+      {
+        "file": "study.txt",
+        "page": null,
+        "quote": "校准前甲为0.14毫米，乙为0.17毫米。",
+        "result": "pass",
+        "locator": "line 6",
+        "method": "exact text match after whitespace normalization",
+        "source_sha256": "c2d005b9193c5e1ba6587ad65923117e47c4688f67cfa9527fdf6382c31c3165",
+        "source_contexts": [
+          "校准前甲为0.14毫米，乙为0.17毫米。"
+        ]
+      },
+      {
+        "file": "values.csv",
+        "page": null,
+        "quote": "仪表,前 (mm),后 (mm)",
+        "result": "pass",
+        "locator": "line 1",
+        "method": "exact text match after whitespace normalization",
+        "source_sha256": "bd25af773d4637af65288e27821156758c3c6e54885f3af03ea591415586ece6",
+        "source_contexts": [
+          "仪表,前 (mm),后 (mm) 甲,0.14,0.08 乙,0.17,0.12"
+        ]
+      },
+      {
+        "file": "values.csv",
+        "page": null,
+        "quote": "甲,0.14,0.08",
+        "result": "pass",
+        "locator": "line 2",
+        "method": "exact text match after whitespace normalization",
+        "source_sha256": "bd25af773d4637af65288e27821156758c3c6e54885f3af03ea591415586ece6",
+        "source_contexts": [
+          "仪表,前 (mm),后 (mm) 甲,0.14,0.08 乙,0.17,0.12"
+        ]
+      },
+      {
+        "file": "values.csv",
+        "page": null,
+        "quote": "乙,0.17,0.12",
+        "result": "pass",
+        "locator": "line 3",
+        "method": "exact text match after whitespace normalization",
+        "source_sha256": "bd25af773d4637af65288e27821156758c3c6e54885f3af03ea591415586ece6",
+        "source_contexts": [
+          "仪表,前 (mm),后 (mm) 甲,0.14,0.08 乙,0.17,0.12"
+        ]
+      }
+    ],
+    "provided_context": [],
+    "required_context": {
+      "threshold": {
+        "slide": 1,
+        "id": "threshold",
+        "target": "1",
+        "line": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。",
+        "seconds": 7,
+        "evidence": {
+          "file": "study.txt",
+          "locator": "line 2",
+          "quote": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。"
+        }
+      }
+    },
+    "next_spoken": "limit",
+    "transition": {
+      "to": "limit",
+      "text": "一次读数能说明长期表现吗？",
+      "estimated_seconds": 3
+    },
+    "source_table": {
+      "slot": 2,
+      "file": "values.csv",
+      "sha256": "bd25af773d4637af65288e27821156758c3c6e54885f3af03ea591415586ece6",
+      "lines": [
+        1,
+        2,
+        3
+      ],
+      "columns_1_based": [
+        1,
+        2,
+        3
+      ],
+      "values": [
+        [
+          "仪表",
+          "前 (mm)",
+          "后 (mm)"
+        ],
+        [
+          "甲",
+          "0.14",
+          "0.08"
+        ],
+        [
+          "乙",
+          "0.17",
+          "0.12"
+        ]
+      ]
+    },
+    "audience_score": 30.0,
+    "timing": {
+      "mode": "script",
+      "han_characters": 44,
+      "word_tokens": 0,
+      "estimated_seconds": 11,
+      "rehearsed_seconds": null,
+      "floor_seconds": 17,
+      "fixed_seconds": null,
+      "unspoken": false,
+      "conflict": null,
+      "spoken_minimum": 17,
+      "review": "Slot covers estimated reading time; confirm with rehearsal"
+    }
+  },
+  {
+    "slide": 4,
+    "id": "limit",
+    "role": "limit",
+    "claim": "单次复核无法证明长期稳定",
+    "strength": "仅限本轮记录",
+    "selection_reason": "防止把一次达标解释为持续达标",
+    "evidence": [
+      {
+        "file": "study.txt",
+        "locator": "line 7",
+        "quote": "本轮没有重复测量，也没有长期跟踪。"
+      }
+    ],
+    "seconds": 22,
+    "start_seconds": 76,
+    "end_seconds": 98,
+    "source_checks": [
+      {
+        "file": "study.txt",
+        "page": null,
+        "quote": "本轮没有重复测量，也没有长期跟踪。",
+        "result": "pass",
+        "locator": "line 7",
+        "method": "exact text match after whitespace normalization",
+        "source_sha256": "c2d005b9193c5e1ba6587ad65923117e47c4688f67cfa9527fdf6382c31c3165",
+        "source_contexts": [
+          "本轮没有重复测量，也没有长期跟踪。"
+        ]
+      }
+    ],
+    "provided_context": [],
+    "required_context": {},
+    "next_spoken": "next",
+    "transition": {
+      "to": "next",
+      "text": "最后确认本轮复测安排。",
+      "estimated_seconds": 3
+    },
+    "source_table": null,
+    "audience_score": 3.0,
+    "timing": {
+      "mode": "script",
+      "han_characters": 36,
+      "word_tokens": 0,
+      "estimated_seconds": 9,
+      "rehearsed_seconds": null,
+      "floor_seconds": 17,
+      "fixed_seconds": null,
+      "unspoken": false,
+      "conflict": null,
+      "spoken_minimum": 17,
+      "review": "Slot covers estimated reading time; confirm with rehearsal"
+    }
+  },
+  {
+    "slide": 5,
+    "id": "next",
+    "role": "decision",
+    "claim": "本轮暂缓通过，安排乙复测",
+    "strength": "仅限本轮记录",
+    "selection_reason": "让评委能据此决定下一步",
+    "evidence": [
+      {
+        "file": "study.txt",
+        "locator": "line 2",
+        "quote": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。"
+      },
+      {
+        "file": "study.txt",
+        "locator": "line 5",
+        "quote": "校准后甲为0.08毫米，乙为0.12毫米。"
+      },
+      {
+        "file": "study.txt",
+        "locator": "line 8",
+        "quote": "复核组要求复测乙并保存两台仪表的原始读数。"
+      }
+    ],
+    "seconds": 22,
+    "start_seconds": 98,
+    "end_seconds": 120,
+    "source_checks": [
+      {
+        "file": "study.txt",
+        "page": null,
+        "quote": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。",
+        "result": "pass",
+        "locator": "line 2",
+        "method": "exact text match after whitespace normalization",
+        "source_sha256": "c2d005b9193c5e1ba6587ad65923117e47c4688f67cfa9527fdf6382c31c3165",
+        "source_contexts": [
+          "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。"
+        ]
+      },
+      {
+        "file": "study.txt",
+        "page": null,
+        "quote": "校准后甲为0.08毫米，乙为0.12毫米。",
+        "result": "pass",
+        "locator": "line 5",
+        "method": "exact text match after whitespace normalization",
+        "source_sha256": "c2d005b9193c5e1ba6587ad65923117e47c4688f67cfa9527fdf6382c31c3165",
+        "source_contexts": [
+          "校准后甲为0.08毫米，乙为0.12毫米。"
+        ]
+      },
+      {
+        "file": "study.txt",
+        "page": null,
+        "quote": "复核组要求复测乙并保存两台仪表的原始读数。",
+        "result": "pass",
+        "locator": "line 8",
+        "method": "exact text match after whitespace normalization",
+        "source_sha256": "c2d005b9193c5e1ba6587ad65923117e47c4688f67cfa9527fdf6382c31c3165",
+        "source_contexts": [
+          "复核组要求复测乙并保存两台仪表的原始读数。"
+        ]
+      }
+    ],
+    "provided_context": [],
+    "required_context": {
+      "threshold": {
+        "slide": 1,
+        "id": "threshold",
+        "target": "1",
+        "line": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。",
+        "seconds": 7,
+        "evidence": {
+          "file": "study.txt",
+          "locator": "line 2",
+          "quote": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。"
+        }
+      }
+    },
+    "next_spoken": "end",
+    "transition": {
+      "to": "end",
+      "text": "下面请各位提出问题。",
+      "estimated_seconds": 3
+    },
+    "source_table": null,
+    "audience_score": 12.0,
+    "timing": {
+      "mode": "script",
+      "han_characters": 36,
+      "word_tokens": 0,
+      "estimated_seconds": 9,
+      "rehearsed_seconds": null,
+      "floor_seconds": 17,
+      "fixed_seconds": null,
+      "unspoken": false,
+      "conflict": null,
+      "spoken_minimum": 17,
+      "review": "Slot covers estimated reading time; confirm with rehearsal"
+    }
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "kind": "source_chart",
+  "source": {
+    "file": "observations.csv",
+    "group_column": "Sensor"
+  },
+  "chart": "bar",
+  "title": "Calibration response",
+  "x": {
+    "column": "Condition",
+    "label": "Calibration condition"
+  },
+  "y": {
+    "label": "Change",
+    "unit": "mV"
+  },
+  "width_mm": 188,
+  "height_mm": 137,
+  "dpi": 200,
+  "missing": "gap",
+  "series": [
+    {
+      "id": "A",
+      "label": "Sensor A",
+      "group": "A",
+      "column": "Change (mV)",
+      "n_column": "n",
+      "error": {
+        "mode": "bounds",
+        "lower": "Low (mV)",
+        "upper": "High (mV)",
+        "meaning": "95% CI",
+        "evidence": {
+          "file": "definitions.txt",
+          "line": 2,
+          "quote": "For Sensor A, Low and High are the supplied limits of the 95% CI for the mean."
+        }
+      }
+    },
+    {
+      "id": "B",
+      "label": "Sensor B",
+      "group": "B",
+      "column": "Change (mV)",
+      "n_column": "n",
+      "error": {
+        "mode": "delta",
+        "column": "SD (mV)",
+        "meaning": "SD",
+        "evidence": {
+          "file": "definitions.txt",
+          "line": 3,
+          "quote": "For Sensor B, SD is a supplied standard deviation in mV. Show the mean plus and minus one SD."
+        }
+      }
+    }
+  ]
+}

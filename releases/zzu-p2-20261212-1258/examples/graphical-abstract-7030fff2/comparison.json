@@ -1,0 +1,90 @@
+{
+  "baseline": {
+    "printed_width_mm": 200.0,
+    "min_font_pt": 7.22,
+    "editable_rows": 3,
+    "ordered_step_edges": 0,
+    "displayed_ranges": 0,
+    "printed_ticks": 0,
+    "missing_text_runs": [],
+    "major_span_overlaps": 0,
+    "mapping_entries": 8,
+    "source_hashes": 0,
+    "label_overruns_of_original_result_panel": 3
+  },
+  "candidate": {
+    "printed_width_mm": 200.0,
+    "min_font_pt": 8.76,
+    "editable_rows": 3,
+    "ordered_step_edges": 2,
+    "displayed_ranges": 3,
+    "printed_ticks": 5,
+    "missing_text_runs": [],
+    "major_span_overlaps": 0,
+    "mapping_entries": 14,
+    "source_hashes": 2,
+    "independent_coordinate_checks_passed": 9
+  },
+  "edited": {
+    "printed_width_mm": 200.0,
+    "min_font_pt": 8.76,
+    "editable_rows": 3,
+    "ordered_step_edges": 2,
+    "displayed_ranges": 3,
+    "printed_ticks": 5,
+    "missing_text_runs": [],
+    "major_span_overlaps": 0,
+    "mapping_entries": 15,
+    "source_hashes": 2,
+    "independent_coordinate_checks_passed": 9
+  },
+  "scope": "Same invented sensor bench source files, same normalized spec, same 200 mm width and 300 dpi. Compares the helper from 152407 to the proposed helper. No human repair. No platform agent, hidden cases or score estimates.",
+  "repeated_svg_sha256": "f263e87ab9a84b6ef087d90f4f68ee429995a6d7a82675c128bc1ec5d0efa0e9",
+  "verified_original_unchanged": true,
+  "verified_audited_reversal": true,
+  "complete_original_mapping_after_edit": true,
+  "negative_controls": {
+    "wrong unit": [
+      "unit disagrees with source header: drift [mV]"
+    ],
+    "reversed bounds": [
+      "record 1: bounds do not bracket estimate; inspect source and statistic"
+    ],
+    "invented confidence": [
+      "quote the stated interval type verbatim, e.g. observed range; never infer confidence"
+    ],
+    "moved row": [
+      "record 1: category changed; check record position"
+    ],
+    "duplicate data record": [
+      "use distinct, positive 1-based data records"
+    ],
+    "wrong source": [
+      "evidence quote missing at its source location"
+    ]
+  },
+  "additional_render_checks": [
+    "original bundled demonstration",
+    "signed bars without bounds",
+    "qualitative without numbers"
+  ],
+  "limitations": [
+    "Label overruns measured with nominal Helvetica widths against the original result panel. PDF extraction does not establish pixel quality.",
+    "Scope, temporal order and conclusions require scientific review. A quoted passage alone does not establish entailment.",
+    "These are helper comparisons on illustrative data only. No comparison with the official baseline Agent or time-savings claim."
+  ],
+  "visual_review": {
+    "examined": [
+      "rendered baseline PDF",
+      "rendered candidate PDF",
+      "rendered edited PDF",
+      "grayscale print preview"
+    ],
+    "observations": [
+      "Baseline labels overrun the right edge of their result panel. The new layout keeps all group names, estimates and reported endpoints in distinct columns.",
+      "The two route arrows follow source order. The dual-layer mean is left of zero and its whisker crosses zero. The conclusion limits inference to short observations.",
+      "The point and range symbols remain distinguishable in grayscale. The PDF renderer selected Times fonts for this illustration."
+    ],
+    "limit": "One synthetic study in English. Target languages, fonts and semantic support still need review on each actual case."
+  }
+}

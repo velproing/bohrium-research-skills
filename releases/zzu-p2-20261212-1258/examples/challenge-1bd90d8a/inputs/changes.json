@@ -1,0 +1,15 @@
+{
+  "operations": [
+    {
+      "id": "chart-title",
+      "op": "text",
+      "old": "Calibration response",
+      "new": "Mean response by calibration condition",
+      "evidence": {
+        "file": "definitions.txt",
+        "line": 8,
+        "quote": "Edit the title only to: Mean response by calibration condition"
+      }
+    }
+  ]
+}

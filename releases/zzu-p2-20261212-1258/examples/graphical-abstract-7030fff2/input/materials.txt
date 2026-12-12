@@ -1,0 +1,9 @@
+Signal drift in three sensor assemblies after a temperature step from 20 to 30 degrees C
+How does drift at 60 s differ across three sensor assemblies?
+Compare three assemblies after a step from 20 to 30 degrees C. Each group has six runs.
+Only the dual-layer assembly has a negative mean drift at 60 s.
+The dual-layer range includes zero. These short tests cannot establish long-term stability.
+Set baseline at 20 degrees C, apply step to 30 degrees C, then read drift at 60 s.
+Points show mean drift in mV. Whiskers and brackets show the observed range for each group.
+For an alternative heading, use Measurements in place of Result.
+Synthetic exercise only. The table gives summary statistics, not actual device measurements.

@@ -1,0 +1,24 @@
+{
+  "source": "figure.svg",
+  "source_sha256": "f263e87ab9a84b6ef087d90f4f68ee429995a6d7a82675c128bc1ec5d0efa0e9",
+  "output": "figure.svg",
+  "output_sha256": "27b1815c29db95aefab21c864d75b7721e6abe47cee730a79e1d830b4340f1ae",
+  "edits": [
+    {
+      "id": "heading-result",
+      "op": "text",
+      "old": "3   Result",
+      "new": "3   Measurements",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 8,
+        "quote": "For an alternative heading, use Measurements in place of Result."
+      }
+    }
+  ],
+  "unchanged_structure_after_reversal": true,
+  "limitations": [
+    "Evidence locators require semantic review.",
+    "Checks cover DOM structure. XML bytes and external resources may differ."
+  ]
+}

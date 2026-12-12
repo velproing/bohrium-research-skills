@@ -1,0 +1,123 @@
+{
+  "case_id": "synthetic-flow-loop",
+  "parse": {
+    "status": "ok"
+  },
+  "case_status": "complete",
+  "missing_information": [],
+  "verification": [
+    {
+      "check": "SVG export files created",
+      "result": "pass",
+      "detail": {
+        "svg_sha256": "73b7599b855162ffadf9e68bec272f12ac6484fe2635b8b95cf8e5d8fd753145",
+        "requested_dpi": 300,
+        "limitations": [],
+        "engine": "PyMuPDF",
+        "version": "1.28.2",
+        "pdf_mm": [
+          180.0,
+          126.0
+        ],
+        "png_colorspace": "DeviceRGB",
+        "fonts": [
+          {
+            "name": "Helvetica-Bold",
+            "embedded": true
+          },
+          {
+            "name": "Helvetica",
+            "embedded": true
+          }
+        ],
+        "pdf_min_text_pt": 7.65,
+        "pdf_min_line_pt": 0.867,
+        "png_pixels": [
+          2126,
+          1489
+        ],
+        "pdf_sha256": "e9048dd225616e60cf1773068eb94a064a90c216298f837ee89694ab8f6447df",
+        "png_sha256": "9cb181d7f0b651fecb7ee87daab8ce121bf5690e7946c15fb1f712cc8b91c66a"
+      }
+    },
+    {
+      "check": "Rendered PDF inspection and source reconciliation",
+      "result": "pass",
+      "detail": "Compared rendered PDFs. Legacy proof omitted arrowheads and threshold. Revised proof preserves five arrows, one inhibitory bar, the threshold, the two circuit headings and all station readings. Only the intended node label changes between revisions."
+    }
+  ],
+  "artifacts": [
+    "figure.svg",
+    "edit_audit.json",
+    "figure.pdf",
+    "figure.png",
+    "export_checks.json"
+  ],
+  "uncertainty": [
+    "Synthetic inspection only. No colour-managed press proof was requested or performed."
+  ],
+  "change_log": [
+    {
+      "id": "label-F-0",
+      "op": "text",
+      "old": "Status recorder",
+      "new": "Event logger",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 11,
+        "quote": "For the revised drawing, change only the label Status recorder to Event logger.",
+        "match": "pass"
+      }
+    }
+  ],
+  "editable_source": "figure.svg",
+  "export_artifact": [
+    "figure.pdf",
+    "figure.png"
+  ],
+  "status": "complete",
+  "compliance_checks": [
+    {
+      "check": "SVG export files created",
+      "result": "pass",
+      "detail": {
+        "svg_sha256": "73b7599b855162ffadf9e68bec272f12ac6484fe2635b8b95cf8e5d8fd753145",
+        "requested_dpi": 300,
+        "limitations": [],
+        "engine": "PyMuPDF",
+        "version": "1.28.2",
+        "pdf_mm": [
+          180.0,
+          126.0
+        ],
+        "png_colorspace": "DeviceRGB",
+        "fonts": [
+          {
+            "name": "Helvetica-Bold",
+            "embedded": true
+          },
+          {
+            "name": "Helvetica",
+            "embedded": true
+          }
+        ],
+        "pdf_min_text_pt": 7.65,
+        "pdf_min_line_pt": 0.867,
+        "png_pixels": [
+          2126,
+          1489
+        ],
+        "pdf_sha256": "e9048dd225616e60cf1773068eb94a064a90c216298f837ee89694ab8f6447df",
+        "png_sha256": "9cb181d7f0b651fecb7ee87daab8ce121bf5690e7946c15fb1f712cc8b91c66a"
+      }
+    },
+    {
+      "check": "Rendered PDF inspection and source reconciliation",
+      "result": "pass",
+      "detail": "Compared rendered PDFs. Legacy proof omitted arrowheads and threshold. Revised proof preserves five arrows, one inhibitory bar, the threshold, the two circuit headings and all station readings. Only the intended node label changes between revisions."
+    }
+  ],
+  "exceptions": [],
+  "inherited_mapping": "../drawing/data_map.json",
+  "inherited_source": "../drawing/figure.svg"
+}

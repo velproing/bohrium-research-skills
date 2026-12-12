@@ -1,0 +1,56 @@
+{
+  "scope": "Independent local review of the synthetic sensor example only. Generated helper records remain unaltered.",
+  "checks": [
+    {
+      "what": "Matched the unrounded input records, units, n and uncertainty columns to the long-table rows and the wide control. Confirmed source file hashes.",
+      "observations": 11,
+      "missing": [
+        {
+          "row": 7,
+          "series": "Sensor B",
+          "condition": "Dilution control"
+        }
+      ]
+    },
+    {
+      "what": "Visually inspected both PNG files and the rendered initial and revised PDF pages. All six condition names are visible. No observed label truncation or legend collision. Both negative bars extend down from zero. Dark uncertainty strokes show their full spans.",
+      "pdf_mm": [
+        188,
+        137
+      ],
+      "png_dpi": 200
+    },
+    {
+      "what": "Re-read definitions.txt lines 2 through 6. Sensor A shows supplied 95% CI with n = 6. Sensor B shows the supplied SD with n = 8. The unobserved B condition remains blank. No significance inferred."
+    },
+    {
+      "what": "Verified the requested replacement in definitions.txt line 8 and both SVG documents. Identical source maps and unchanged non-title SVG structure after editing.",
+      "original_title": "Calibration response",
+      "new_title": "Mean response by calibration condition"
+    }
+  ],
+  "files_sha256": {
+    "chart/annotation_check.json": "b85ca13945035212203b4275ddb744bc54d24e276541c7718a9470f75a6aad6f",
+    "chart/chart_spec.json": "aca76bb98e928892e645b32192126a51b600484c55ad32e978fe1955fde96679",
+    "chart/data_map.json": "8967a85f4b80b0396a34f52cc72d4a7381bbe7654d45f83090a2decbffda2f14",
+    "chart/figure.pdf": "717163b12faab09298d75652a49ddb4e770a387b0b72c43ffb1005ea291368cb",
+    "chart/figure.png": "fc5387710fdc53a00281cfb113f521379ae5b8e3afe05fc03194bfec403fc049",
+    "chart/figure.svg": "19b4b016836e4e3d1747cc3355211102f133fe7691da1e2fa4cd3a9e2d4e9feb",
+    "chart/result.json": "ee2e0d8a363a8e888489441af541328f174e6f8be2405d4be575e63641179929",
+    "inputs/case.json": "cb927ff8570144cacc9c38e4b9fa716dba8f1690ff46deeeabe8d89921696ce7",
+    "inputs/changes.json": "410016336afa2591aa99a280bbdb185ae9774783ba92f9b49acd9922d1a6d879",
+    "inputs/definitions.txt": "5b4c2d010e355864a978f690c8b7d113ac04d5e87b3cd55f75c03056dc4992c3",
+    "inputs/observations.csv": "01b8ab139f08254faedccea98b448f237fa2b713bed2c286a435a5b7a6605767",
+    "inputs/spec.json": "aca76bb98e928892e645b32192126a51b600484c55ad32e978fe1955fde96679",
+    "README.md": "b66ba0baa69ae7c0cc3f78c9cd4ccc05adeb53426e7d8ad44a3a5e2c7163d868",
+    "revision/annotation_check.json": "b85ca13945035212203b4275ddb744bc54d24e276541c7718a9470f75a6aad6f",
+    "revision/chart_spec.json": "9f91edd1ffb11f0f8073e6e403c9968a5f2056f3380393a2674b0165a0d6d80b",
+    "revision/data_map.json": "8967a85f4b80b0396a34f52cc72d4a7381bbe7654d45f83090a2decbffda2f14",
+    "revision/edit_audit.json": "715dfc3b8ddd8aae2cfbf8ab43f0f12f8f2c7438259b3fd2c6134763bfcfad3b",
+    "revision/edit_result.json": "40ec8cdd47557fc19c952c24a6dc4381d8d284cdac85b2b48db0fbb7c5ef04f4",
+    "revision/edited-source.svg": "c9e5d689b09cfa04fb60917b646585f3f97dca8ef621307943f97274b2cba2bc",
+    "revision/figure.pdf": "e0e7c4c6d7ba6f46b416eaa098b1dca7f5366931d564b2666ffb0b2cf4b873f6",
+    "revision/figure.png": "af1a729a33be49fa22f7cc2881890371c2a5c9b9997df21ef92c50abaa1d25b3",
+    "revision/figure.svg": "c9e5d689b09cfa04fb60917b646585f3f97dca8ef621307943f97274b2cba2bc"
+  }
+}

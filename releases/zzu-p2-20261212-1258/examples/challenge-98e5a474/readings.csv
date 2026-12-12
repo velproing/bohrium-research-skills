@@ -1,0 +1,7 @@
+station,reading,unit,channel
+D,5.0,V,Signal
+C,23.5,°C,Temperature
+A,22.0,°C,Temperature
+B,3.00,L/min,Flow rate
+E,2.0,V,Signal
+F,1.5,V,Signal

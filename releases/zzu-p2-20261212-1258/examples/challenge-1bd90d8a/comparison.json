@@ -1,0 +1,126 @@
+{
+  "question": 2,
+  "scope": "Offline synthetic comparison against the preserved previously submitted renderer. No predicted or official score.",
+  "changes": [
+    "Restored named category ticks after axis initialization and verified literal names in the saved SVG. Measured tick extents and rotated when needed.",
+    "Enabled literal grouping of original long tables with source row and column lookup in both directions.",
+    "Checked complete bar extents and persisted uncertainty stems. Associated mixed error definitions and per-series n with named series. Preserved missing data and native title-only edits."
+  ],
+  "fair_control": "The two renderers received the same wide table, definition evidence, output size and requested title edit. Both also received the same original interleaved long table. The wide table was transposed without aggregation or rounding. Control and candidate raw mappings were compared. Both examples are synthetic.",
+  "measured": {
+    "old_long": [
+      "Grouped bars require 1 to 30 distinct category labels"
+    ],
+    "old_wide_chart": {
+      "saved_category_labels": 0,
+      "categories": 6,
+      "error_definitions_by_series": false,
+      "sample_sizes_by_series": false,
+      "source_values": 11
+    },
+    "old_wide_revision": {
+      "saved_category_labels": 0,
+      "categories": 6,
+      "error_definitions_by_series": false,
+      "sample_sizes_by_series": false,
+      "source_values": 11
+    },
+    "new_wide_chart": {
+      "saved_category_labels": 6,
+      "categories": 6,
+      "error_definitions_by_series": true,
+      "sample_sizes_by_series": true,
+      "source_values": 11
+    },
+    "new_wide_revision": {
+      "saved_category_labels": 6,
+      "categories": 6,
+      "error_definitions_by_series": true,
+      "sample_sizes_by_series": true,
+      "source_values": 11
+    },
+    "new_long_chart": {
+      "saved_category_labels": 6,
+      "categories": 6,
+      "error_definitions_by_series": true,
+      "sample_sizes_by_series": true,
+      "source_values": 11
+    },
+    "new_long_revision": {
+      "saved_category_labels": 6,
+      "categories": 6,
+      "error_definitions_by_series": true,
+      "sample_sizes_by_series": true,
+      "source_values": 11
+    },
+    "rejections": {
+      "unmapped_group": "Unmapped source group 'B' on row 3; account for all groups",
+      "duplicate_group": "Use one unique exact group string per series",
+      "unknown_group": "Missing source grouping column: unknown",
+      "cropped_edges": "Axis limits hide observations or error bounds",
+      "duplicate_categories": "Each category must be distinct within a series; never aggregate unrequested replicates",
+      "shifted_mark": "Saved SVG geometry disagrees with source for mark-A-1 left by 51.5084 pt",
+      "changed_interval": "Saved SVG geometry disagrees with source for mark-A-1 error x by 66.5843 pt",
+      "lost_category_name": "Saved SVG lacks the original category name at index 0"
+    },
+    "full_marks": 11,
+    "intervals": 11,
+    "max_error_pt": 6.384367452483275e-07,
+    "label_rotation": 30,
+    "long_wide_identical_formats": [
+      "SVG",
+      "PNG",
+      "PDF"
+    ]
+  },
+  "source_checks": {
+    "raw_records": 12,
+    "observed_values_unchanged": 11,
+    "missing_values_retained": 1,
+    "negative_values": 2,
+    "series": 2,
+    "title_only_edit_unchanged_dom": true
+  },
+  "regression": {
+    "line_case": "Irregular log coordinates with seven data marks, seven intervals, one gap, explicit source mapping and native title edit.",
+    "other_variants": [
+      "scatter",
+      "bar",
+      "xlsx",
+      "tsv"
+    ],
+    "previous_rejections_retested": [
+      "units",
+      "x-units",
+      "cropped-range",
+      "missing-policy",
+      "missing-column",
+      "unsupported-font",
+      "false-quote",
+      "wrong-error-meaning",
+      "reversed-bounds",
+      "nonpositive-log-limit",
+      "duplicate-series",
+      "lost-glyph",
+      "nonempty-output-preserved",
+      "contract-error-nonzero"
+    ],
+    "extra_positive_cases": [
+      "Grouped log line with interleaved rows, unequal x grids and explicit gap",
+      "Grouped log scatter with interleaved rows, unequal x grids and explicit gap"
+    ]
+  },
+  "visual_review": {
+    "what": "Visually inspected both PNG files and the rendered initial and revised PDF pages. All six condition names are visible. No observed label truncation or legend collision. Both negative bars extend down from zero. Dark uncertainty strokes show their full spans.",
+    "pdf_mm": [
+      188,
+      137
+    ],
+    "png_dpi": 200
+  },
+  "limitations": [
+    "Results apply to these local checks only. Multiple panels, arbitrary foreign edits and inferential statistics require independent work.",
+    "Saved SVG geometric checks cannot certify scientific meaning, viewer-specific font substitution or every possible legend collision.",
+    "The native edit helper handles a single exact title replacement. Other changes require reviewed native editing."
+  ]
+}

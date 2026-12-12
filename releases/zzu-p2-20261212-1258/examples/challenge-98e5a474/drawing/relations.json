@@ -1,0 +1,172 @@
+[
+  {
+    "id": "edge-r1",
+    "from": "A",
+    "to": "B",
+    "type": "flow",
+    "ports": [
+      "right",
+      "left"
+    ],
+    "points": [
+      [
+        308.0,
+        189.5
+      ],
+      [
+        378.0,
+        189.5
+      ]
+    ],
+    "caption": [],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 4,
+      "quote": "A recirculation reservoir feeds the metering pump.",
+      "match": "pass"
+    }
+  },
+  {
+    "id": "edge-r2",
+    "from": "B",
+    "to": "C",
+    "type": "transport",
+    "ports": [
+      "right",
+      "left"
+    ],
+    "points": [
+      [
+        622.0,
+        189.5
+      ],
+      [
+        692.0,
+        189.5
+      ]
+    ],
+    "caption": [],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 5,
+      "quote": "The metering pump transfers water to the temperature sensor.",
+      "match": "pass"
+    }
+  },
+  {
+    "id": "edge-r3",
+    "from": "C",
+    "to": "D",
+    "type": "activate",
+    "ports": [
+      "bottom",
+      "top"
+    ],
+    "points": [
+      [
+        814.0,
+        229
+      ],
+      [
+        814.0,
+        355
+      ]
+    ],
+    "caption": [
+      "Temperature sensor / Activation / Threshold relay    |    only above 23.0 °C"
+    ],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 6,
+      "quote": "The temperature sensor activates a threshold relay only above 23.0 °C.",
+      "match": "pass"
+    }
+  },
+  {
+    "id": "edge-r4",
+    "from": "D",
+    "to": "E",
+    "type": "flow",
+    "ports": [
+      "left",
+      "right"
+    ],
+    "points": [
+      [
+        692.0,
+        394.5
+      ],
+      [
+        622.0,
+        394.5
+      ]
+    ],
+    "caption": [],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 7,
+      "quote": "The threshold relay sends a signal to the speed controller.",
+      "match": "pass"
+    }
+  },
+  {
+    "id": "edge-r5",
+    "from": "E",
+    "to": "B",
+    "type": "inhibit",
+    "ports": [
+      "top",
+      "bottom"
+    ],
+    "points": [
+      [
+        500.0,
+        355
+      ],
+      [
+        500.0,
+        234.0
+      ]
+    ],
+    "caption": [],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 8,
+      "quote": "The speed controller inhibits the metering pump.",
+      "match": "pass"
+    }
+  },
+  {
+    "id": "edge-r6",
+    "from": "E",
+    "to": "F",
+    "type": "flow",
+    "ports": [
+      "left",
+      "right"
+    ],
+    "points": [
+      [
+        378.0,
+        394.5
+      ],
+      [
+        308.0,
+        394.5
+      ]
+    ],
+    "caption": [],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 9,
+      "quote": "The speed controller sends its output to the status recorder.",
+      "match": "pass"
+    }
+  }
+]

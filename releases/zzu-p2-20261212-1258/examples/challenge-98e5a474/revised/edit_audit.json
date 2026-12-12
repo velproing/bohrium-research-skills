@@ -1,0 +1,25 @@
+{
+  "source": "figure.svg",
+  "source_sha256": "54daa562d7106817d59296bbd02a3274972082ed637f6c0db53dd7fb01c54ef7",
+  "output": "edited.svg",
+  "output_sha256": "73b7599b855162ffadf9e68bec272f12ac6484fe2635b8b95cf8e5d8fd753145",
+  "edits": [
+    {
+      "id": "label-F-0",
+      "op": "text",
+      "old": "Status recorder",
+      "new": "Event logger",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 11,
+        "quote": "For the revised drawing, change only the label Status recorder to Event logger.",
+        "match": "pass"
+      }
+    }
+  ],
+  "unchanged_structure_after_reversal": true,
+  "limitations": [
+    "Structured quotes are matched, free text is unchecked. Review the interpretation of each edit.",
+    "DOM semantics were checked; XML byte identity and external resource availability are not guaranteed."
+  ]
+}

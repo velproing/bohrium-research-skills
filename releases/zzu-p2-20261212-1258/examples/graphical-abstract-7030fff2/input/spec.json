@@ -1,0 +1,127 @@
+{
+  "kind": "graphical_abstract",
+  "title": "Signal drift in three sensor assemblies after a temperature step from 20 to 30 degrees C",
+  "title_evidence": {
+    "file": "materials.txt",
+    "line": 1,
+    "quote": "Signal drift in three sensor assemblies after a temperature step from 20 to 30 degrees C"
+  },
+  "panels": [
+    {
+      "id": "problem",
+      "role": "problem",
+      "claim": "How does drift at 60 s differ across three sensor assemblies?",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 2,
+        "quote": "How does drift at 60 s differ across three sensor assemblies?"
+      }
+    },
+    {
+      "id": "method",
+      "role": "method",
+      "claim": "Compare three assemblies after a step from 20 to 30 degrees C. Each group has six runs.",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 3,
+        "quote": "Compare three assemblies after a step from 20 to 30 degrees C. Each group has six runs."
+      },
+      "steps": [
+        {
+          "id": "p1",
+          "label": "Set baseline",
+          "evidence": {
+            "file": "materials.txt",
+            "line": 6,
+            "quote": "Set baseline at 20 degrees C, apply step to 30 degrees C, then read drift at 60 s."
+          }
+        },
+        {
+          "id": "p2",
+          "label": "Apply step",
+          "evidence": {
+            "file": "materials.txt",
+            "line": 6,
+            "quote": "Set baseline at 20 degrees C, apply step to 30 degrees C, then read drift at 60 s."
+          }
+        },
+        {
+          "id": "p3",
+          "label": "Read drift at 60 s",
+          "evidence": {
+            "file": "materials.txt",
+            "line": 6,
+            "quote": "Set baseline at 20 degrees C, apply step to 30 degrees C, then read drift at 60 s."
+          }
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "role": "result",
+      "claim": "Only the dual-layer assembly has a negative mean drift at 60 s.",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 4,
+        "quote": "Only the dual-layer assembly has a negative mean drift at 60 s."
+      }
+    },
+    {
+      "id": "conclusion",
+      "role": "conclusion",
+      "claim": "The dual-layer range includes zero. These short tests cannot establish long-term stability.",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 5,
+        "quote": "The dual-layer range includes zero. These short tests cannot establish long-term stability."
+      }
+    }
+  ],
+  "width_mm": 200,
+  "magnitude": {
+    "label": "Mean drift",
+    "unit": "mV",
+    "unit_column": "unit",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 7,
+      "quote": "Points show mean drift in mV. Whiskers and brackets show the observed range for each group."
+    },
+    "interval": {
+      "label": "observed range",
+      "lower_column": "lower [mV]",
+      "upper_column": "upper [mV]",
+      "evidence": {
+        "file": "materials.txt",
+        "line": 7,
+        "quote": "Points show mean drift in mV. Whiskers and brackets show the observed range for each group."
+      }
+    },
+    "marks": [
+      {
+        "id": "g1",
+        "table": "values.csv",
+        "record": 1,
+        "column": "drift [mV]",
+        "label_column": "condition",
+        "expected_label": "Bare substrate reference assembly"
+      },
+      {
+        "id": "g2",
+        "table": "values.csv",
+        "record": 2,
+        "column": "drift [mV]",
+        "label_column": "condition",
+        "expected_label": "Single-layer coated test assembly"
+      },
+      {
+        "id": "g3",
+        "table": "values.csv",
+        "record": 3,
+        "column": "drift [mV]",
+        "label_column": "condition",
+        "expected_label": "Dual-layer coated test assembly"
+      }
+    ]
+  }
+}

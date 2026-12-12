@@ -1,0 +1,8 @@
+Synthetic demonstration. Values are illustrative mean changes in millivolts, not experimental findings.
+For Sensor A, Low and High are the supplied limits of the 95% CI for the mean.
+For Sensor B, SD is a supplied standard deviation in mV. Show the mean plus and minus one SD.
+The n column is the number of independent observations per observed mean. NA indicates unavailable data or an inapplicable field.
+These two uncertainty definitions differ. Do not compare their widths as equivalent or infer significance.
+Use all six conditions in table order. The Sensor B dilution result was not observed. Never substitute zero.
+Initial title: Calibration response
+Edit the title only to: Mean response by calibration condition

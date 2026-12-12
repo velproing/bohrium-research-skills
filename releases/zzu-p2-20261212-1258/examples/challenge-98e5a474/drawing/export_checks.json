@@ -1,0 +1,30 @@
+{
+  "svg_sha256": "54daa562d7106817d59296bbd02a3274972082ed637f6c0db53dd7fb01c54ef7",
+  "requested_dpi": 300,
+  "limitations": [],
+  "engine": "PyMuPDF",
+  "version": "1.28.2",
+  "pdf_mm": [
+    180.0,
+    126.0
+  ],
+  "png_colorspace": "DeviceRGB",
+  "fonts": [
+    {
+      "name": "Helvetica-Bold",
+      "embedded": true
+    },
+    {
+      "name": "Helvetica",
+      "embedded": true
+    }
+  ],
+  "pdf_min_text_pt": 7.65,
+  "pdf_min_line_pt": 0.867,
+  "png_pixels": [
+    2126,
+    1489
+  ],
+  "pdf_sha256": "ae1bd81ed0611568d771cda6e8d784bbed8970586f0b9fe63d47d83d2f230bc0",
+  "png_sha256": "08076ec24d3f119830e067a18a505688762e78e2589654944ec95c1cf03af766"
+}

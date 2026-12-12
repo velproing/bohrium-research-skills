@@ -1,0 +1,287 @@
+{
+  "profile": "committee",
+  "audience": "仪表复核委员会",
+  "goal": "复核会需判断校准后两台仪表在本轮是否均达标。",
+  "slide_count": 5,
+  "duration_seconds": 150,
+  "qa_seconds": 30,
+  "candidates": [
+    {
+      "id": "ask",
+      "role": "question",
+      "claim": "两台仪表能否一起通过复核？",
+      "placeholders": {
+        "0": "两台仪表能否一起通过复核？",
+        "1": "先看每台仪表的绝对偏差\n达标条件适用于两台仪表"
+      },
+      "layout_index": 1,
+      "selection_reason": "说明评委需要作出的决定",
+      "notes": "这次只判断本轮能否通过。两台仪表必须逐台满足同一个上限。",
+      "notes_mode": "script",
+      "min_seconds": 14,
+      "priority": 2,
+      "evidence": [
+        {
+          "file": "study.txt",
+          "locator": "line 1",
+          "quote": "复核会需判断校准后两台仪表在本轮是否均达标。"
+        }
+      ],
+      "strength": "仅限本轮记录",
+      "required": true,
+      "include_context": {
+        "threshold": "1"
+      },
+      "transitions": {
+        "test": "先说明读数条件。",
+        "outcome": "直接看校准后的两次读数。"
+      }
+    },
+    {
+      "id": "test",
+      "role": "method",
+      "claim": "前后读数使用同一参考件",
+      "placeholders": {
+        "0": "前后读数使用同一参考件",
+        "1": "室温条件一致\n每台仪表校准前后各读一次"
+      },
+      "layout_index": 1,
+      "selection_reason": "区分测量次数和仪表数量",
+      "notes": "这里比较的是同一参考件上的前后读数，测量条件保持一致。",
+      "notes_mode": "script",
+      "min_seconds": 14,
+      "priority": 2,
+      "evidence": [
+        {
+          "file": "study.txt",
+          "locator": "line 3",
+          "quote": "两台仪表在同一室温、同一参考件上接受校准前后各一次读数。"
+        }
+      ],
+      "strength": "仅限本轮记录",
+      "transition": "下一页先看两台仪表的读数顺序。",
+      "transitions": {
+        "order": "接下来说明读数顺序。",
+        "outcome": "现在把读数与复核上限逐一比较。"
+      }
+    },
+    {
+      "id": "order",
+      "role": "method",
+      "claim": "甲先读数，乙随后读数",
+      "placeholders": {
+        "0": "甲先读数，乙随后读数",
+        "1": "原始记录保留了读取顺序"
+      },
+      "layout_index": 1,
+      "selection_reason": "供复测人员核对流程",
+      "notes": "记录只给出先后顺序，没有给出间隔。",
+      "notes_mode": "script",
+      "min_seconds": 14,
+      "priority": 1,
+      "evidence": [
+        {
+          "file": "study.txt",
+          "locator": "line 4",
+          "quote": "读数顺序为甲先乙后。"
+        }
+      ],
+      "strength": "仅限本轮记录"
+    },
+    {
+      "id": "outcome",
+      "role": "result",
+      "claim": "甲达标，乙仍超过上限",
+      "placeholders": {
+        "0": "甲达标，乙仍超过上限",
+        "1": "甲降至 0.08 mm\n乙降至 0.12 mm"
+      },
+      "layout_index": 3,
+      "selection_reason": "逐台对照上限，避免只看平均值",
+      "notes": "表格按仪表分行。看最右列，甲已低于上限，乙仍然偏高。因此两台不能一起通过。",
+      "notes_mode": "script",
+      "min_seconds": 14,
+      "priority": 5,
+      "evidence": [
+        {
+          "file": "study.txt",
+          "locator": "line 2",
+          "quote": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。"
+        },
+        {
+          "file": "study.txt",
+          "locator": "line 5",
+          "quote": "校准后甲为0.08毫米，乙为0.12毫米。"
+        },
+        {
+          "file": "study.txt",
+          "locator": "line 6",
+          "quote": "校准前甲为0.14毫米，乙为0.17毫米。"
+        }
+      ],
+      "strength": "仅限本轮记录",
+      "requires_context": [
+        "threshold"
+      ],
+      "transitions": {
+        "limit": "一次读数能说明长期表现吗？",
+        "before": "再回顾校准前的偏差。"
+      },
+      "source_table": {
+        "file": "values.csv",
+        "slot": 2,
+        "columns": [
+          "仪表",
+          "前 (mm)",
+          "后 (mm)"
+        ],
+        "lines": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "before",
+      "role": "result",
+      "claim": "校准前两台都高于上限",
+      "placeholders": {
+        "0": "校准前两台都高于上限",
+        "1": "甲为 0.14 mm\n乙为 0.17 mm"
+      },
+      "layout_index": 1,
+      "selection_reason": "在有空余时间时强调起点",
+      "notes": "两台仪表的初始偏差都在上限以上。",
+      "notes_mode": "script",
+      "min_seconds": 14,
+      "priority": 4,
+      "evidence": [
+        {
+          "file": "study.txt",
+          "locator": "line 2",
+          "quote": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。"
+        },
+        {
+          "file": "study.txt",
+          "locator": "line 6",
+          "quote": "校准前甲为0.14毫米，乙为0.17毫米。"
+        }
+      ],
+      "strength": "仅限本轮记录",
+      "transitions": {
+        "limit": "再看观测范围。"
+      }
+    },
+    {
+      "id": "limit",
+      "role": "limit",
+      "claim": "单次复核无法证明长期稳定",
+      "placeholders": {
+        "0": "单次复核无法证明长期稳定",
+        "1": "未做重复测量\n长期表现仍待观察"
+      },
+      "layout_index": 1,
+      "selection_reason": "防止把一次达标解释为持续达标",
+      "notes": "我们能判断的是本轮读数。长期是否稳定，现有资料还回答不了。",
+      "notes_mode": "script",
+      "min_seconds": 14,
+      "priority": 0,
+      "evidence": [
+        {
+          "file": "study.txt",
+          "locator": "line 7",
+          "quote": "本轮没有重复测量，也没有长期跟踪。"
+        }
+      ],
+      "strength": "仅限本轮记录",
+      "transitions": {
+        "next": "最后确认本轮复测安排。"
+      }
+    },
+    {
+      "id": "next",
+      "role": "decision",
+      "claim": "本轮暂缓通过，安排乙复测",
+      "placeholders": {
+        "0": "本轮暂缓通过，安排乙复测",
+        "1": "复测乙并保留原始读数\n甲的原始读数也要归档"
+      },
+      "layout_index": 1,
+      "selection_reason": "让评委能据此决定下一步",
+      "notes": "建议暂缓通过。复测前请保留本轮两台仪表的原始读数，方便核对。",
+      "notes_mode": "script",
+      "min_seconds": 14,
+      "priority": 3,
+      "evidence": [
+        {
+          "file": "study.txt",
+          "locator": "line 2",
+          "quote": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。"
+        },
+        {
+          "file": "study.txt",
+          "locator": "line 5",
+          "quote": "校准后甲为0.08毫米，乙为0.12毫米。"
+        },
+        {
+          "file": "study.txt",
+          "locator": "line 8",
+          "quote": "复核组要求复测乙并保存两台仪表的原始读数。"
+        }
+      ],
+      "strength": "仅限本轮记录",
+      "required": true,
+      "requires_context": [
+        "threshold"
+      ],
+      "transitions": {
+        "end": "下面请各位提出问题。"
+      }
+    }
+  ],
+  "storyline": [
+    "question",
+    "method",
+    "result",
+    "limit",
+    "decision"
+  ],
+  "context_items": [
+    {
+      "id": "threshold",
+      "delivery": "visible",
+      "evidence": {
+        "file": "study.txt",
+        "locator": "line 2",
+        "quote": "仅当两台仪表的绝对偏差均不超过0.10毫米，才可通过本轮复核。"
+      },
+      "explain_seconds": 7
+    }
+  ],
+  "qa": [
+    {
+      "support": "order",
+      "question": "读数顺序怎样？",
+      "answer": "读数顺序为甲先乙后。",
+      "evidence": [
+        {
+          "file": "study.txt",
+          "locator": "line 4",
+          "quote": "读数顺序为甲先乙后。"
+        }
+      ]
+    },
+    {
+      "support": "limit",
+      "question": "有没有长期跟踪？",
+      "answer": "本轮没有重复测量，也没有长期跟踪。",
+      "evidence": [
+        {
+          "file": "study.txt",
+          "locator": "line 7",
+          "quote": "本轮没有重复测量，也没有长期跟踪。"
+        }
+      ]
+    }
+  ]
+}

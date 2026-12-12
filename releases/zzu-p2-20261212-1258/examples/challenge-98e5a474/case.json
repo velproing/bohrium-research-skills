@@ -1,0 +1,10 @@
+{
+  "case_id": "synthetic-flow-loop",
+  "output_contract": {
+    "editable_source": "SVG",
+    "export_artifact": "PDF and PNG",
+    "status": "review state",
+    "compliance_checks": "checks",
+    "exceptions": "missing data"
+  }
+}

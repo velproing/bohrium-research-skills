@@ -1,0 +1,392 @@
+[
+  {
+    "id": "group-flow",
+    "label": "Flow circuit",
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 2,
+      "quote": "Flow circuit",
+      "match": "pass"
+    }
+  },
+  {
+    "id": "group-control",
+    "label": "Control circuit",
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 3,
+      "quote": "Control circuit",
+      "match": "pass"
+    }
+  },
+  {
+    "id": "node-A",
+    "label": "Recirculation reservoir",
+    "group": "flow",
+    "box": [
+      64.0,
+      150,
+      244,
+      79
+    ],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 4,
+      "quote": "A recirculation reservoir feeds the metering pump.",
+      "match": "pass"
+    },
+    "measurement": {
+      "file": "readings.csv",
+      "record_including_header": 4,
+      "key": "A",
+      "columns": [
+        "station",
+        "reading",
+        "unit",
+        "channel"
+      ],
+      "value": "22.0",
+      "unit": "°C",
+      "category": "Temperature",
+      "color": "#006f75"
+    }
+  },
+  {
+    "id": "node-B",
+    "label": "Metering pump",
+    "group": "flow",
+    "box": [
+      378.0,
+      150,
+      244,
+      79
+    ],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 4,
+      "quote": "A recirculation reservoir feeds the metering pump.",
+      "match": "pass"
+    },
+    "measurement": {
+      "file": "readings.csv",
+      "record_including_header": 5,
+      "key": "B",
+      "columns": [
+        "station",
+        "reading",
+        "unit",
+        "channel"
+      ],
+      "value": "3.00",
+      "unit": "L/min",
+      "category": "Flow rate",
+      "color": "#2d56a6"
+    }
+  },
+  {
+    "id": "node-C",
+    "label": "Temperature sensor",
+    "group": "flow",
+    "box": [
+      692.0,
+      150,
+      244,
+      79
+    ],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 5,
+      "quote": "The metering pump transfers water to the temperature sensor.",
+      "match": "pass"
+    },
+    "measurement": {
+      "file": "readings.csv",
+      "record_including_header": 3,
+      "key": "C",
+      "columns": [
+        "station",
+        "reading",
+        "unit",
+        "channel"
+      ],
+      "value": "23.5",
+      "unit": "°C",
+      "category": "Temperature",
+      "color": "#006f75"
+    }
+  },
+  {
+    "id": "node-D",
+    "label": "Threshold relay",
+    "group": "control",
+    "box": [
+      692.0,
+      355,
+      244,
+      79
+    ],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 6,
+      "quote": "The temperature sensor activates a threshold relay only above 23.0 °C.",
+      "match": "pass"
+    },
+    "measurement": {
+      "file": "readings.csv",
+      "record_including_header": 2,
+      "key": "D",
+      "columns": [
+        "station",
+        "reading",
+        "unit",
+        "channel"
+      ],
+      "value": "5.0",
+      "unit": "V",
+      "category": "Signal",
+      "color": "#944309"
+    }
+  },
+  {
+    "id": "node-E",
+    "label": "Speed controller",
+    "group": "control",
+    "box": [
+      378.0,
+      355,
+      244,
+      79
+    ],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 7,
+      "quote": "The threshold relay sends a signal to the speed controller.",
+      "match": "pass"
+    },
+    "measurement": {
+      "file": "readings.csv",
+      "record_including_header": 6,
+      "key": "E",
+      "columns": [
+        "station",
+        "reading",
+        "unit",
+        "channel"
+      ],
+      "value": "2.0",
+      "unit": "V",
+      "category": "Signal",
+      "color": "#944309"
+    }
+  },
+  {
+    "id": "node-F",
+    "label": "Status recorder",
+    "group": "control",
+    "box": [
+      64.0,
+      355,
+      244,
+      79
+    ],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 9,
+      "quote": "The speed controller sends its output to the status recorder.",
+      "match": "pass"
+    },
+    "measurement": {
+      "file": "readings.csv",
+      "record_including_header": 7,
+      "key": "F",
+      "columns": [
+        "station",
+        "reading",
+        "unit",
+        "channel"
+      ],
+      "value": "1.5",
+      "unit": "V",
+      "category": "Signal",
+      "color": "#944309"
+    }
+  },
+  {
+    "id": "edge-r1",
+    "from": "A",
+    "to": "B",
+    "type": "flow",
+    "ports": [
+      "right",
+      "left"
+    ],
+    "points": [
+      [
+        308.0,
+        189.5
+      ],
+      [
+        378.0,
+        189.5
+      ]
+    ],
+    "caption": [],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 4,
+      "quote": "A recirculation reservoir feeds the metering pump.",
+      "match": "pass"
+    }
+  },
+  {
+    "id": "edge-r2",
+    "from": "B",
+    "to": "C",
+    "type": "transport",
+    "ports": [
+      "right",
+      "left"
+    ],
+    "points": [
+      [
+        622.0,
+        189.5
+      ],
+      [
+        692.0,
+        189.5
+      ]
+    ],
+    "caption": [],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 5,
+      "quote": "The metering pump transfers water to the temperature sensor.",
+      "match": "pass"
+    }
+  },
+  {
+    "id": "edge-r3",
+    "from": "C",
+    "to": "D",
+    "type": "activate",
+    "ports": [
+      "bottom",
+      "top"
+    ],
+    "points": [
+      [
+        814.0,
+        229
+      ],
+      [
+        814.0,
+        355
+      ]
+    ],
+    "caption": [
+      "Temperature sensor / Activation / Threshold relay    |    only above 23.0 °C"
+    ],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 6,
+      "quote": "The temperature sensor activates a threshold relay only above 23.0 °C.",
+      "match": "pass"
+    }
+  },
+  {
+    "id": "edge-r4",
+    "from": "D",
+    "to": "E",
+    "type": "flow",
+    "ports": [
+      "left",
+      "right"
+    ],
+    "points": [
+      [
+        692.0,
+        394.5
+      ],
+      [
+        622.0,
+        394.5
+      ]
+    ],
+    "caption": [],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 7,
+      "quote": "The threshold relay sends a signal to the speed controller.",
+      "match": "pass"
+    }
+  },
+  {
+    "id": "edge-r5",
+    "from": "E",
+    "to": "B",
+    "type": "inhibit",
+    "ports": [
+      "top",
+      "bottom"
+    ],
+    "points": [
+      [
+        500.0,
+        355
+      ],
+      [
+        500.0,
+        234.0
+      ]
+    ],
+    "caption": [],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 8,
+      "quote": "The speed controller inhibits the metering pump.",
+      "match": "pass"
+    }
+  },
+  {
+    "id": "edge-r6",
+    "from": "E",
+    "to": "F",
+    "type": "flow",
+    "ports": [
+      "left",
+      "right"
+    ],
+    "points": [
+      [
+        378.0,
+        394.5
+      ],
+      [
+        308.0,
+        394.5
+      ]
+    ],
+    "caption": [],
+    "source": "materials.txt",
+    "evidence": {
+      "file": "materials.txt",
+      "line": 9,
+      "quote": "The speed controller sends its output to the status recorder.",
+      "match": "pass"
+    }
+  }
+]

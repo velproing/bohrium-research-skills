@@ -1,0 +1,708 @@
+[
+  {
+    "id": "mark-A-1",
+    "file": "observations.csv",
+    "sheet": null,
+    "sha256": "01b8ab139f08254faedccea98b448f237fa2b713bed2c286a435a5b7a6605767",
+    "headers": [
+      "Condition",
+      "Sensor",
+      "Change (mV)",
+      "Low (mV)",
+      "High (mV)",
+      "SD (mV)",
+      "n"
+    ],
+    "row": 2,
+    "end_row": 2,
+    "column": "Change (mV)",
+    "raw": "1.80",
+    "series": "Sensor A",
+    "series_id": "A",
+    "plot_x": -0.2,
+    "x_column": "Condition",
+    "x_raw": "Reference buffer",
+    "status": "drawn",
+    "source_group": {
+      "column": "Sensor",
+      "raw": "A"
+    },
+    "error": {
+      "mode": "bounds",
+      "meaning": "95% CI",
+      "columns": {
+        "Low (mV)": "1.40",
+        "High (mV)": "2.10"
+      },
+      "lower": 1.4,
+      "upper": 2.1,
+      "svg_endpoints_pt": [
+        [
+          67.584337,
+          122.814107
+        ],
+        [
+          67.584337,
+          91.897529
+        ]
+      ],
+      "svg_stem_id": "mark-A-1-error-2"
+    },
+    "sample_size": {
+      "column": "n",
+      "raw": "6"
+    },
+    "native_svg_position_pt": [
+      67.5843375,
+      105.147491
+    ],
+    "normalized_plot_position": [
+      0.12682049142597446,
+      0.2707569210551598
+    ]
+  },
+  {
+    "id": "mark-A-2",
+    "file": "observations.csv",
+    "sheet": null,
+    "sha256": "01b8ab139f08254faedccea98b448f237fa2b713bed2c286a435a5b7a6605767",
+    "headers": [
+      "Condition",
+      "Sensor",
+      "Change (mV)",
+      "Low (mV)",
+      "High (mV)",
+      "SD (mV)",
+      "n"
+    ],
+    "row": 4,
+    "end_row": 4,
+    "column": "Change (mV)",
+    "raw": "-1.30",
+    "series": "Sensor A",
+    "series_id": "A",
+    "plot_x": 0.8,
+    "x_column": "Condition",
+    "x_raw": "Chilled sample",
+    "status": "drawn",
+    "source_group": {
+      "column": "Sensor",
+      "raw": "A"
+    },
+    "error": {
+      "mode": "bounds",
+      "meaning": "95% CI",
+      "columns": {
+        "Low (mV)": "-1.80",
+        "High (mV)": "-0.90"
+      },
+      "lower": -1.8,
+      "upper": -0.9,
+      "svg_endpoints_pt": [
+        [
+          147.989347,
+          264.147035
+        ],
+        [
+          147.989347,
+          224.397149
+        ]
+      ],
+      "svg_stem_id": "mark-A-2-error-2"
+    },
+    "sample_size": {
+      "column": "n",
+      "raw": "6"
+    },
+    "native_svg_position_pt": [
+      147.9893475,
+      242.063765
+    ],
+    "normalized_plot_position": [
+      0.2776986868556535,
+      0.6233191024065401
+    ]
+  },
+  {
+    "id": "mark-A-3",
+    "file": "observations.csv",
+    "sheet": null,
+    "sha256": "01b8ab139f08254faedccea98b448f237fa2b713bed2c286a435a5b7a6605767",
+    "headers": [
+      "Condition",
+      "Sensor",
+      "Change (mV)",
+      "Low (mV)",
+      "High (mV)",
+      "SD (mV)",
+      "n"
+    ],
+    "row": 6,
+    "end_row": 6,
+    "column": "Change (mV)",
+    "raw": "0.85",
+    "series": "Sensor A",
+    "series_id": "A",
+    "plot_x": 1.8,
+    "x_column": "Condition",
+    "x_raw": "Dilution control",
+    "status": "drawn",
+    "source_group": {
+      "column": "Sensor",
+      "raw": "A"
+    },
+    "error": {
+      "mode": "bounds",
+      "meaning": "95% CI",
+      "columns": {
+        "Low (mV)": "0.53",
+        "High (mV)": "1.27"
+      },
+      "lower": 0.53,
+      "upper": 1.27,
+      "svg_endpoints_pt": [
+        [
+          228.394358,
+          161.238997
+        ],
+        [
+          228.394358,
+          128.555757
+        ]
+      ],
+      "svg_stem_id": "mark-A-3-error-2"
+    },
+    "sample_size": {
+      "column": "n",
+      "raw": "6"
+    },
+    "native_svg_position_pt": [
+      228.3943575,
+      147.105704
+    ],
+    "normalized_plot_position": [
+      0.42857688228533264,
+      0.3788001701789699
+    ]
+  },
+  {
+    "id": "mark-A-4",
+    "file": "observations.csv",
+    "sheet": null,
+    "sha256": "01b8ab139f08254faedccea98b448f237fa2b713bed2c286a435a5b7a6605767",
+    "headers": [
+      "Condition",
+      "Sensor",
+      "Change (mV)",
+      "Low (mV)",
+      "High (mV)",
+      "SD (mV)",
+      "n"
+    ],
+    "row": 8,
+    "end_row": 8,
+    "column": "Change (mV)",
+    "raw": "2.65",
+    "series": "Sensor A",
+    "series_id": "A",
+    "plot_x": 2.8,
+    "x_column": "Condition",
+    "x_raw": "Ambient sample",
+    "status": "drawn",
+    "source_group": {
+      "column": "Sensor",
+      "raw": "A"
+    },
+    "error": {
+      "mode": "bounds",
+      "meaning": "95% CI",
+      "columns": {
+        "Low (mV)": "2.31",
+        "High (mV)": "3.03"
+      },
+      "lower": 2.31,
+      "upper": 3.03,
+      "svg_endpoints_pt": [
+        [
+          308.799368,
+          82.622556
+        ],
+        [
+          308.799368,
+          50.822647
+        ]
+      ],
+      "svg_stem_id": "mark-A-4-error-2"
+    },
+    "sample_size": {
+      "column": "n",
+      "raw": "6"
+    },
+    "native_svg_position_pt": [
+      308.7993675,
+      67.605932
+    ],
+    "normalized_plot_position": [
+      0.5794550777150117,
+      0.1740866455233297
+    ]
+  },
+  {
+    "id": "mark-A-5",
+    "file": "observations.csv",
+    "sheet": null,
+    "sha256": "01b8ab139f08254faedccea98b448f237fa2b713bed2c286a435a5b7a6605767",
+    "headers": [
+      "Condition",
+      "Sensor",
+      "Change (mV)",
+      "Low (mV)",
+      "High (mV)",
+      "SD (mV)",
+      "n"
+    ],
+    "row": 10,
+    "end_row": 10,
+    "column": "Change (mV)",
+    "raw": "3.02",
+    "series": "Sensor A",
+    "series_id": "A",
+    "plot_x": 3.8,
+    "x_column": "Condition",
+    "x_raw": "Warm sample",
+    "status": "drawn",
+    "source_group": {
+      "column": "Sensor",
+      "raw": "A"
+    },
+    "error": {
+      "mode": "bounds",
+      "meaning": "95% CI",
+      "columns": {
+        "Low (mV)": "2.60",
+        "High (mV)": "3.50"
+      },
+      "lower": 2.6,
+      "upper": 3.5,
+      "svg_endpoints_pt": [
+        [
+          389.204378,
+          69.814259
+        ],
+        [
+          389.204378,
+          30.064373
+        ]
+      ],
+      "svg_stem_id": "mark-A-5-error-2"
+    },
+    "sample_size": {
+      "column": "n",
+      "raw": "6"
+    },
+    "native_svg_position_pt": [
+      389.204378,
+      51.264312
+    ],
+    "normalized_plot_position": [
+      0.7303332740829296,
+      0.1320066427179996
+    ]
+  },
+  {
+    "id": "mark-A-6",
+    "file": "observations.csv",
+    "sheet": null,
+    "sha256": "01b8ab139f08254faedccea98b448f237fa2b713bed2c286a435a5b7a6605767",
+    "headers": [
+      "Condition",
+      "Sensor",
+      "Change (mV)",
+      "Low (mV)",
+      "High (mV)",
+      "SD (mV)",
+      "n"
+    ],
+    "row": 12,
+    "end_row": 12,
+    "column": "Change (mV)",
+    "raw": "0.20",
+    "series": "Sensor A",
+    "series_id": "A",
+    "plot_x": 4.8,
+    "x_column": "Condition",
+    "x_raw": "Recovery check",
+    "status": "drawn",
+    "source_group": {
+      "column": "Sensor",
+      "raw": "A"
+    },
+    "error": {
+      "mode": "bounds",
+      "meaning": "95% CI",
+      "columns": {
+        "Low (mV)": "-0.25",
+        "High (mV)": "0.58"
+      },
+      "lower": -0.25,
+      "upper": 0.58,
+      "svg_endpoints_pt": [
+        [
+          469.609388,
+          195.688898
+        ],
+        [
+          469.609388,
+          159.03067
+        ]
+      ],
+      "svg_stem_id": "mark-A-6-error-2"
+    },
+    "sample_size": {
+      "column": "n",
+      "raw": "6"
+    },
+    "native_svg_position_pt": [
+      469.6093885,
+      175.813955
+    ],
+    "normalized_plot_position": [
+      0.8812114704508475,
+      0.45272449852683994
+    ]
+  },
+  {
+    "id": "mark-B-1",
+    "file": "observations.csv",
+    "sheet": null,
+    "sha256": "01b8ab139f08254faedccea98b448f237fa2b713bed2c286a435a5b7a6605767",
+    "headers": [
+      "Condition",
+      "Sensor",
+      "Change (mV)",
+      "Low (mV)",
+      "High (mV)",
+      "SD (mV)",
+      "n"
+    ],
+    "row": 3,
+    "end_row": 3,
+    "column": "Change (mV)",
+    "raw": "1.20",
+    "series": "Sensor B",
+    "series_id": "B",
+    "plot_x": 0.2,
+    "x_column": "Condition",
+    "x_raw": "Reference buffer",
+    "status": "drawn",
+    "source_group": {
+      "column": "Sensor",
+      "raw": "B"
+    },
+    "error": {
+      "mode": "delta",
+      "meaning": "SD",
+      "columns": {
+        "SD (mV)": "0.30"
+      },
+      "lower": 0.8999999999999999,
+      "upper": 1.5,
+      "svg_endpoints_pt": [
+        [
+          99.746341,
+          144.897377
+        ],
+        [
+          99.746341,
+          118.397453
+        ]
+      ],
+      "svg_stem_id": "mark-B-1-error-2"
+    },
+    "sample_size": {
+      "column": "n",
+      "raw": "8"
+    },
+    "native_svg_position_pt": [
+      99.7463415,
+      131.647415
+    ],
+    "normalized_plot_position": [
+      0.18717176959784607,
+      0.3389947626070398
+    ]
+  },
+  {
+    "id": "mark-B-2",
+    "file": "observations.csv",
+    "sheet": null,
+    "sha256": "01b8ab139f08254faedccea98b448f237fa2b713bed2c286a435a5b7a6605767",
+    "headers": [
+      "Condition",
+      "Sensor",
+      "Change (mV)",
+      "Low (mV)",
+      "High (mV)",
+      "SD (mV)",
+      "n"
+    ],
+    "row": 5,
+    "end_row": 5,
+    "column": "Change (mV)",
+    "raw": "-0.70",
+    "series": "Sensor B",
+    "series_id": "B",
+    "plot_x": 1.2,
+    "x_column": "Condition",
+    "x_raw": "Chilled sample",
+    "status": "drawn",
+    "source_group": {
+      "column": "Sensor",
+      "raw": "B"
+    },
+    "error": {
+      "mode": "delta",
+      "meaning": "SD",
+      "columns": {
+        "SD (mV)": "0.28"
+      },
+      "lower": -0.98,
+      "upper": -0.41999999999999993,
+      "svg_endpoints_pt": [
+        [
+          180.151352,
+          227.930473
+        ],
+        [
+          180.151352,
+          203.19721
+        ]
+      ],
+      "svg_stem_id": "mark-B-2-error-2"
+    },
+    "sample_size": {
+      "column": "n",
+      "raw": "8"
+    },
+    "native_svg_position_pt": [
+      180.1513515,
+      215.563841
+    ],
+    "normalized_plot_position": [
+      0.33804996502752516,
+      0.55508126085466
+    ]
+  },
+  {
+    "id": "mark-B-3",
+    "file": "observations.csv",
+    "sheet": null,
+    "sha256": "01b8ab139f08254faedccea98b448f237fa2b713bed2c286a435a5b7a6605767",
+    "headers": [
+      "Condition",
+      "Sensor",
+      "Change (mV)",
+      "Low (mV)",
+      "High (mV)",
+      "SD (mV)",
+      "n"
+    ],
+    "row": 7,
+    "end_row": 7,
+    "column": "Change (mV)",
+    "raw": "NA",
+    "series": "Sensor B",
+    "series_id": "B",
+    "plot_x": 2.2,
+    "x_column": "Condition",
+    "x_raw": "Dilution control",
+    "status": "missing; gap, not zero",
+    "source_group": {
+      "column": "Sensor",
+      "raw": "B"
+    }
+  },
+  {
+    "id": "mark-B-4",
+    "file": "observations.csv",
+    "sheet": null,
+    "sha256": "01b8ab139f08254faedccea98b448f237fa2b713bed2c286a435a5b7a6605767",
+    "headers": [
+      "Condition",
+      "Sensor",
+      "Change (mV)",
+      "Low (mV)",
+      "High (mV)",
+      "SD (mV)",
+      "n"
+    ],
+    "row": 9,
+    "end_row": 9,
+    "column": "Change (mV)",
+    "raw": "1.81",
+    "series": "Sensor B",
+    "series_id": "B",
+    "plot_x": 3.2,
+    "x_column": "Condition",
+    "x_raw": "Ambient sample",
+    "status": "drawn",
+    "source_group": {
+      "column": "Sensor",
+      "raw": "B"
+    },
+    "error": {
+      "mode": "delta",
+      "meaning": "SD",
+      "columns": {
+        "SD (mV)": "0.45"
+      },
+      "lower": 1.36,
+      "upper": 2.2600000000000002,
+      "svg_endpoints_pt": [
+        [
+          340.961372,
+          124.580769
+        ],
+        [
+          340.961372,
+          84.830883
+        ]
+      ],
+      "svg_stem_id": "mark-B-4-error-2"
+    },
+    "sample_size": {
+      "column": "n",
+      "raw": "8"
+    },
+    "native_svg_position_pt": [
+      340.961372,
+      104.705826
+    ],
+    "normalized_plot_position": [
+      0.6398063568251221,
+      0.2696196247259699
+    ]
+  },
+  {
+    "id": "mark-B-5",
+    "file": "observations.csv",
+    "sheet": null,
+    "sha256": "01b8ab139f08254faedccea98b448f237fa2b713bed2c286a435a5b7a6605767",
+    "headers": [
+      "Condition",
+      "Sensor",
+      "Change (mV)",
+      "Low (mV)",
+      "High (mV)",
+      "SD (mV)",
+      "n"
+    ],
+    "row": 11,
+    "end_row": 11,
+    "column": "Change (mV)",
+    "raw": "2.13",
+    "series": "Sensor B",
+    "series_id": "B",
+    "plot_x": 4.2,
+    "x_column": "Condition",
+    "x_raw": "Warm sample",
+    "status": "drawn",
+    "source_group": {
+      "column": "Sensor",
+      "raw": "B"
+    },
+    "error": {
+      "mode": "delta",
+      "meaning": "SD",
+      "columns": {
+        "SD (mV)": "0.51"
+      },
+      "lower": 1.6199999999999999,
+      "upper": 2.6399999999999997,
+      "svg_endpoints_pt": [
+        [
+          421.366382,
+          113.097468
+        ],
+        [
+          421.366382,
+          68.047598
+        ]
+      ],
+      "svg_stem_id": "mark-B-5-error-2"
+    },
+    "sample_size": {
+      "column": "n",
+      "raw": "8"
+    },
+    "native_svg_position_pt": [
+      421.366382,
+      90.572533
+    ],
+    "normalized_plot_position": [
+      0.7906845522548012,
+      0.23322610871662983
+    ]
+  },
+  {
+    "id": "mark-B-6",
+    "file": "observations.csv",
+    "sheet": null,
+    "sha256": "01b8ab139f08254faedccea98b448f237fa2b713bed2c286a435a5b7a6605767",
+    "headers": [
+      "Condition",
+      "Sensor",
+      "Change (mV)",
+      "Low (mV)",
+      "High (mV)",
+      "SD (mV)",
+      "n"
+    ],
+    "row": 13,
+    "end_row": 13,
+    "column": "Change (mV)",
+    "raw": "0.35",
+    "series": "Sensor B",
+    "series_id": "B",
+    "plot_x": 5.2,
+    "x_column": "Condition",
+    "x_raw": "Recovery check",
+    "status": "drawn",
+    "source_group": {
+      "column": "Sensor",
+      "raw": "B"
+    },
+    "error": {
+      "mode": "delta",
+      "meaning": "SD",
+      "columns": {
+        "SD (mV)": "0.24"
+      },
+      "lower": 0.10999999999999999,
+      "upper": 0.59,
+      "svg_endpoints_pt": [
+        [
+          501.771392,
+          179.788944
+        ],
+        [
+          501.771392,
+          158.589005
+        ]
+      ],
+      "svg_stem_id": "mark-B-6-error-2"
+    },
+    "sample_size": {
+      "column": "n",
+      "raw": "8"
+    },
+    "native_svg_position_pt": [
+      501.77139250000005,
+      169.188974
+    ],
+    "normalized_plot_position": [
+      0.9415627486227192,
+      0.4356650381388699
+    ]
+  }
+]
